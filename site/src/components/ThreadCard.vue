@@ -15,13 +15,23 @@ const props = defineProps<{
   flash?: boolean;
   focused?: boolean;
 }>();
-const emit = defineEmits<{ read: [id: string] }>();
+const emit = defineEmits<{ read: [id: string]; "filter-tag": [tag: string] }>();
 
 const ai = computed(() => props.thread.ai || {});
 const first = computed(() => props.thread.messages[0] || ({} as Thread["messages"][0]));
 const title = computed(() => ai.value.title?.[props.lang] || props.thread.thread);
 const showOriginal = computed(() => props.lang !== "en" && title.value !== props.thread.thread);
-const tags = computed(() => [...new Set(props.thread.messages.flatMap((m) => m.tags || []))]);
+const tags = computed(() => [...new Set([
+  ...(ai.value.tags || []),
+  ...props.thread.messages.flatMap((m) => m.tags || []),
+])]);
+const statusLabel = computed(() => ({
+  open: props.strings.statusOpen,
+  answered: props.strings.statusAnswered,
+  action_required: props.strings.statusAction,
+  announced: props.strings.statusAnnounced,
+  unknown: props.strings.statusUnknown,
+}[ai.value.status || ""] || ai.value.status));
 const summary = computed(() => {
   const text = ai.value.summary?.[props.lang];
   if (text) return { text, isAi: true };
@@ -74,9 +84,9 @@ async function copyLink() {
     <div class="meta">
       {{ ai.category || first.category || "" }}
       <template v-if="ai.status">
-        · <span class="status" :class="`status-${ai.status}`">{{ ai.status }}</span>
+        · <span class="status" :class="`status-${ai.status}`">{{ statusLabel }}</span>
       </template>
-      <span v-for="tag in tags" :key="tag" class="tag">{{ tag }}</span>
+      <button v-for="tag in tags" :key="tag" class="tag tagbtn" @click="emit('filter-tag', tag)">{{ tag }}</button>
     </div>
     <p v-if="!summary.isAi" class="notice">{{ strings.noAi }}</p>
     <p><HighlightText :text="summary.text" :indices="highlights?.summary" /><span v-if="isMt" class="meta"> ({{ strings.mt }})</span></p>
@@ -107,6 +117,8 @@ html[data-theme="dark"] .status-open { color: #8ab4f8; }
 html[data-theme="dark"] .status-answered { color: #81c784; }
 html[data-theme="dark"] .status-action_required { color: #e0a458; }
 html[data-theme="dark"] .status-announced { color: #b39ddb; }
+.tagbtn { border: none; cursor: pointer; color: inherit; font: inherit; }
+.tagbtn:hover { text-decoration: underline; }
 .outcome { margin-top: 12px; padding: 10px 14px; background: var(--chip);
   border-radius: 8px; }
 body.reading .card { border: none; background: transparent; padding: 0; }

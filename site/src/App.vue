@@ -6,11 +6,13 @@ import { loadIndex, loadLegacyDigest, loadMonth, threadMonth, type DigestIndex }
 import { searchThreads } from "./lib/search";
 import { parseThreadHash, threadMatchesSlug, threadSlug } from "./lib/deeplink";
 import { shortcutAction } from "./lib/shortcuts";
+import { collectTags, filterActive, matchesFilter } from "./lib/filter";
 import { applyTheme, cycleTheme, type ThemeChoice } from "./lib/theme";
 import Toolbar from "./components/Toolbar.vue";
 import ThreadCard from "./components/ThreadCard.vue";
 import LinkNav from "./components/LinkNav.vue";
 import VisitorCount from "./components/VisitorCount.vue";
+import FilterBar from "./components/FilterBar.vue";
 
 // English is the default language.
 const lang = ref<Lang>("en");
@@ -23,6 +25,8 @@ const readingId = ref<string | null>(null);
 const themeChoice = ref<ThemeChoice>("light");
 const flashSlug = ref<string | null>(null);
 const focusedSlug = ref<string | null>(null);
+const selStatus = ref<string | null>(null);
+const selTag = ref<string | null>(null);
 
 const s = computed(() => STRINGS[lang.value]);
 const themeIcon = computed(() => (themeChoice.value === "dark" ? "☾" : "☀"));
@@ -30,15 +34,22 @@ const months = computed(() => index.value?.months || []);
 const allThreads = computed(() =>
   months.value.flatMap((m) => monthCache.value[m] || []),
 );
+const threadFilter = computed(() => ({ status: selStatus.value, tag: selTag.value }));
+const allTags = computed(() => collectTags(allThreads.value));
 const visible = computed(() => {
   if (readingId.value)
     return allThreads.value
       .filter((t) => t.messages[0]?.id === readingId.value)
       .map((thread) => ({ thread, highlights: {} as Record<string, number[]> }));
-  if (query.value.trim())
-    return searchThreads(allThreads.value, query.value, lang.value);
-  return (selMonth.value ? monthCache.value[selMonth.value] || [] : [])
-    .map((thread) => ({ thread, highlights: {} as Record<string, number[]> }));
+  const base = query.value.trim()
+    ? searchThreads(allThreads.value, query.value, lang.value)
+    : filterActive(threadFilter.value)
+      ? allThreads.value.map((thread) => ({ thread, highlights: {} as Record<string, number[]> }))
+      : (selMonth.value ? monthCache.value[selMonth.value] || [] : [])
+          .map((thread) => ({ thread, highlights: {} as Record<string, number[]> }));
+  return filterActive(threadFilter.value)
+    ? base.filter((h) => matchesFilter(h.thread, threadFilter.value))
+    : base;
 });
 const subtitle = computed(() => {
   if (!index.value) return loaded.value ? s.value.noData : s.value.loading;
@@ -56,11 +67,16 @@ watch(months, (m) => {
 watch(selMonth, async (m) => {
   if (m && !monthCache.value[m]) monthCache.value[m] = await loadMonth(m);
 });
-watch(query, async (q) => {
-  // Searching looks across all months: fetch any not yet loaded.
-  if (!q.trim()) return;
+async function loadAllMonths() {
   for (const m of months.value)
     if (!monthCache.value[m]) monthCache.value[m] = await loadMonth(m);
+}
+watch(query, (q) => {
+  // Searching looks across all months: fetch any not yet loaded.
+  if (q.trim()) loadAllMonths();
+});
+watch(threadFilter, (f) => {
+  if (filterActive(f)) loadAllMonths();
 });
 watch(readingId, (id) => document.body.classList.toggle("reading", !!id));
 
@@ -179,6 +195,12 @@ onMounted(async () => {
     :strings="s"
     @cycle-theme="onCycleTheme"
   />
+  <FilterBar
+    v-model:sel-status="selStatus"
+    v-model:sel-tag="selTag"
+    :tags="allTags"
+    :strings="s"
+  />
   <main>
     <p v-if="readingId">
       <button class="backbtn" @click="exitReading">{{ s.back }}</button>
@@ -194,8 +216,9 @@ onMounted(async () => {
       :flash="!!flashSlug && threadMatchesSlug(hit.thread, flashSlug)"
       :focused="focusedSlug === threadSlug(hit.thread)"
       @read="onRead"
+      @filter-tag="selTag = $event"
     />
-    <p v-if="loaded && index && !visible.length">{{ s.empty }}</p>
+    <p v-if="loaded && index && !visible.length">{{ query.trim() || filterActive(threadFilter) ? s.noResults : s.empty }}</p>
   </main>
   <LinkNav :strings="s" />
   <footer>
