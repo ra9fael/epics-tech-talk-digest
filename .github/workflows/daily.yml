@@ -1,7 +1,7 @@
 # EPICS Tech-talk daily digest -- $0 pipeline.
 # Runs once a day on GitHub Actions (free tier), fetches the official RSS,
-# merges new messages into data/messages.json, refreshes AI summaries in
-# data/ai-cache.json, and publishes the static site to GitHub Pages.
+# merges new messages into data/messages/YYYY-MM.json, refreshes AI
+# summaries in data/ai/YYYY-MM.json, and publishes the static site to GitHub Pages.
 # No server, no paid domain. GITHUB_TOKEN is issued automatically by
 # Actions -- nothing to buy or paste.
 #
@@ -93,7 +93,7 @@ jobs:
         if: steps.state.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
           mkdir -p site/dist/data
-          cp data/latest.json site/dist/data/latest.json
+          cp data/deploy/*.json site/dist/data/
       - name: Publish to GitHub Pages
         if: steps.state.outputs.changed == 'true' || github.event_name != 'schedule'
         uses: actions/upload-pages-artifact@v3
