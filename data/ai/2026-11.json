@@ -1,4 +1,89 @@
 {
+  "14fbb9f49349d2c24895f554c91c18baa121533e97afbfc038e7e96c8c88f218": {
+    "category": "Release",
+    "generated_at": "2026-12-14T20:19:20.425253+00:00",
+    "message_summaries": {
+      "DU0PR10MB932513C0A751B8364247F1EF974E2@DU0PR10MB9325.EURPRD10.PROD.OUTLOOK.COM": {
+        "de": "Gabriel Fedel listete die derzeit unterstützten Event-Generatoren und -Receiver auf, sagte, er kenne keine MRF-Hardware mit Ethernet-Schnittstelle, und begrüßte einen Beitrag, merkte aber an, dass ESS keine Hardware zum Testen habe.",
+        "en": "Gabriel Fedel listed currently supported event generators and receivers, said he was unaware of MRF Ethernet-interface hardware, and welcomed a contribution but noted ESS has no hardware to test it.",
+        "fr": "Gabriel Fedel a listé les générateurs et récepteurs d’événements actuellement pris en charge, dit qu’il ne connaissait pas de matériel MRF avec interface Ethernet, et a accueilli favorablement une contribution tout en précisant qu’ESS n’a pas de matériel pour la tester.",
+        "ja": "Gabriel Fedel は現在対応しているイベントジェネレータとレシーバを列挙し、Ethernet インターフェース付き MRF ハードウェアを認識していなかったと述べ、貢献を歓迎するが ESS にはテスト用ハードウェアがないと付け加えました。",
+        "ko": "Gabriel Fedel은 현재 지원되는 이벤트 제너레이터와 리시버를 나열하고, Ethernet 인터페이스가 있는 MRF 하드웨어를 알지 못했다고 말했으며, 기여를 환영하지만 ESS에는 테스트할 하드웨어가 없다고 덧붙였습니다.",
+        "ru": "Gabriel Fedel перечислил поддерживаемые генераторы и приёмники событий, сказал, что не знал об оборудовании MRF с Ethernet-интерфейсом, и приветствовал вклад, но отметил, что в ESS нет оборудования для тестирования.",
+        "zh": "Gabriel Fedel 列出了当前支持的事件发生器和接收器，表示不知道有带以太网接口的 MRF 硬件，欢迎贡献，但指出 ESS 没有硬件可测试。"
+      },
+      "DU0PR10MB9325E060F7EA35E6CC7FBBD197412@DU0PR10MB9325.EURPRD10.PROD.OUTLOOK.COM": {
+        "de": "Gabriel Fedel kündigte mrfioc2 2.8.0 an, nannte Links zu Quellcode und Dokumentation, dankte den Beitragenden und bat Fork-Maintainer, nicht zusammengeführte Funktionen an upstream zu übermitteln.",
+        "en": "Gabriel Fedel announced mrfioc2 2.8.0, listed source and documentation links, thanked contributors, and asked fork maintainers to submit unmerged features upstream.",
+        "fr": "Gabriel Fedel a annoncé mrfioc2 2.8.0, indiqué les liens vers le code source et la documentation, remercié les contributeurs et demandé aux mainteneurs de forks de soumettre les fonctionnalités non fusionnées vers l’upstream.",
+        "ja": "Gabriel Fedel が mrfioc2 2.8.0 を発表し、ソースとドキュメントのリンクを示して貢献者に感謝し、未マージ機能を upstream に提出するようフォークの保守者に依頼しました。",
+        "ko": "Gabriel Fedel이 mrfioc2 2.8.0을 발표하고 소스 및 문서 링크를 제시했으며 기여자들에게 감사를 표하고, 포크 유지관리자들에게 병합되지 않은 기능을 upstream에 제출해 달라고 요청했습니다.",
+        "ru": "Gabriel Fedel объявил о выпуске mrfioc2 2.8.0, привёл ссылки на исходный код и документацию, поблагодарил участников и попросил владельцев форков отправлять неслитые функции в upstream.",
+        "zh": "Gabriel Fedel 宣布 mrfioc2 2.8.0，给出源码和文档链接，感谢贡献者，并请分支维护者将未合并功能提交到上游。"
+      },
+      "PA4PR08MB62871385FFF9D6777551E1F0A14B2@PA4PR08MB6287.eurprd08.prod.outlook.com": {
+        "de": "Abdalla Ahmad sagte, SESAME steuere VME-EVG-230 und VME-EVR-230RF über Ethernet mit einem asynPortDriver-basierten Treiber, und hoffe, bald eine Version vorzubereiten.",
+        "en": "Abdalla Ahmad said SESAME controls VME-EVG-230 and VME-EVR-230RF over Ethernet with an asynPortDriver-based driver and hopes to prepare a version soon.",
+        "fr": "Abdalla Ahmad a indiqué que SESAME contrôle des VME-EVG-230 et VME-EVR-230RF via Ethernet avec un pilote basé sur asynPortDriver et espère préparer une version bientôt.",
+        "ja": "Abdalla Ahmad は、SESAME が asynPortDriver ベースのドライバで VME-EVG-230 と VME-EVR-230RF を Ethernet 経由で制御しており、近く版を用意したいと述べました。",
+        "ko": "Abdalla Ahmad는 SESAME가 asynPortDriver 기반 드라이버로 VME-EVG-230과 VME-EVR-230RF를 Ethernet을 통해 제어하고 있으며 곧 버전을 준비하겠다고 말했습니다.",
+        "ru": "Abdalla Ahmad сообщил, что SESAME управляет VME-EVG-230 и VME-EVR-230RF по Ethernet с помощью драйвера на основе asynPortDriver, и надеется вскоре подготовить версию.",
+        "zh": "Abdalla Ahmad 表示 SESAME 使用基于 asynPortDriver 的驱动通过以太网控制 VME-EVG-230 和 VME-EVR-230RF，并希望尽快准备一个版本。"
+      },
+      "PA4PR08MB6287D78C7C9464B236CD4AA2A14F2@PA4PR08MB6287.eurprd08.prod.outlook.com": {
+        "de": "Abdalla Ahmad fragte, ob mrfioc2 die Ethernet-Schnittstelle der MRF-Hardware unterstützen will, und merkte an, dass SESAME einen eigenen EPICS-Treiber über Ethernet verwendet.",
+        "en": "Abdalla Ahmad asked whether mrfioc2 plans to support MRF hardware’s Ethernet interface, noting SESAME uses an in-house EPICS driver over Ethernet.",
+        "fr": "Abdalla Ahmad a demandé si mrfioc2 prévoyait de prendre en charge l’interface Ethernet du matériel MRF, en précisant que SESAME utilise un pilote EPICS maison via Ethernet.",
+        "ja": "Abdalla Ahmad は、mrfioc2 が MRF ハードウェアの Ethernet インターフェースをサポートする予定があるか尋ね、SESAME では独自の EPICS ドライバで Ethernet 経由の制御を行っていると述べました。",
+        "ko": "Abdalla Ahmad는 mrfioc2가 MRF 하드웨어의 Ethernet 인터페이스 지원을 계획하는지 물었고, SESAME에서는 자체 EPICS 드라이버로 Ethernet을 통해 제어한다고 밝혔습니다.",
+        "ru": "Abdalla Ahmad спросил, планирует ли mrfioc2 поддерживать Ethernet-интерфейс оборудования MRF, отметив, что в SESAME используют собственный EPICS-драйвер через Ethernet.",
+        "zh": "Abdalla Ahmad 询问 mrfioc2 是否计划支持 MRF 硬件的以太网接口，并指出 SESAME 使用自研 EPICS 驱动通过以太网控制。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "Es wird keine endgültige Entscheidung und keine zusammengeführte Ethernet-Unterstützung genannt; Gabriel hielt eine Integration für sinnvoll, aber ESS fehlt Testhardware, und Abdalla sagte, er hoffe, bald eine Version vorzubereiten.",
+      "en": "No final decision or merged Ethernet support is stated; Gabriel said integration would be good but ESS lacks test hardware, and Abdalla said he hopes to prepare a version soon.",
+      "fr": "Aucune décision finale ni prise en charge Ethernet fusionnée n’est indiquée ; Gabriel a jugé l’intégration souhaitable mais ESS manque de matériel de test, et Abdalla a dit espérer préparer une version bientôt.",
+      "ja": "最終決定やマージ済みの Ethernet 対応は述べられていません。Gabriel は統合が望ましいが ESS にはテスト用ハードウェアがないと述べ、Abdalla は近く版を用意したいと述べました。",
+      "ko": "최종 결정이나 병합된 Ethernet 지원은 언급되지 않았습니다. Gabriel은 통합하면 좋겠지만 ESS에는 테스트 하드웨어가 없다고 했고, Abdalla는 곧 버전을 준비하겠다고 말했습니다.",
+      "ru": "Окончательное решение или объединённая поддержка Ethernet не указаны; Gabriel сказал, что интеграция была бы полезной, но в ESS нет тестового оборудования, а Abdalla сообщил, что надеется вскоре подготовить версию.",
+      "zh": "未说明最终决定或已合并的以太网支持；Gabriel 表示集成会很好，但 ESS 缺少测试硬件，Abdalla 表示希望尽快准备一个版本。"
+    },
+    "status": "open",
+    "summary": {
+      "de": "Gabriel Fedel kündigte die Veröffentlichung von mrfioc2 2.8.0 an, mit Fehlerbehebungen und neuen Funktionen, teilweise für die neueste MRF-Firmware, und bat Maintainer nicht zusammengeführter Forks, Pull Requests gegen upstream zu öffnen. Abdalla Ahmad fragte, ob Unterstützung für die Ethernet-Schnittstelle der MRF-Hardware geplant sei, und sagte, SESAME nutze einen eigenen asynPortDriver-basierten EPICS-Treiber zur Steuerung von VME-EVG-230 und VME-EVR-230RF über Ethernet. Gabriel listete die derzeit unterstützte Hardware auf und sagte, Ethernet-Unterstützung wäre gut zu integrieren, aber ESS habe keine Hardware zum Testen; Abdalla antwortete, er hoffe, bald eine Version vorzubereiten.",
+      "en": "Gabriel Fedel announced mrfioc2 2.8.0, noting fixes and new features including support for the latest MRF firmware, and asked fork maintainers to open pull requests upstream. Abdalla Ahmad asked whether MRF hardware Ethernet interface support is planned, saying SESAME uses an in-house asynPortDriver-based EPICS driver over Ethernet for VME-EVG-230 and VME-EVR-230RF. Gabriel listed currently supported hardware and said Ethernet support would be good to integrate, but ESS has no hardware to test it; Abdalla said he hopes to prepare a version soon.",
+      "fr": "Gabriel Fedel a annoncé la publication de mrfioc2 2.8.0, avec des correctifs et de nouvelles fonctionnalités, dont certaines pour les derniers firmwares MRF, et a demandé aux mainteneurs de forks non fusionnés d’ouvrir des pull requests vers l’upstream. Abdalla Ahmad a demandé si la prise en charge de l’interface Ethernet du matériel MRF était prévue, indiquant que SESAME utilise un pilote EPICS maison basé sur asynPortDriver pour contrôler des VME-EVG-230 et VME-EVR-230RF via Ethernet. Gabriel a listé le matériel actuellement pris en charge et a estimé qu’intégrer le support Ethernet serait utile, mais qu’ESS n’a pas de matériel pour le tester ; Abdalla a répondu qu’il espérait préparer une version bientôt.",
+      "ja": "Gabriel Fedel が mrfioc2 2.8.0 のリリースを発表し、修正と新機能（一部は最新の MRF ファームウェア向け）を含むと説明して、未マージのフォークを持つ人に upstream への pull request を依頼しました。Abdalla Ahmad は MRF ハードウェアの Ethernet インターフェース対応の予定を尋ね、SESAME では VME-EVG-230 と VME-EVR-230RF を asynPortDriver ベースの独自 EPICS ドライバで Ethernet 経由で制御していると述べました。Gabriel は現在対応しているハードウェアを列挙し、Ethernet 対応を統合するのは良いが ESS にはテスト用ハードウェアがないと述べ、Abdalla は近く版を用意したいと答えました。",
+      "ko": "Gabriel Fedel이 mrfioc2 2.8.0 릴리스을 발표하며 수정 사항과 새 기능(일부는 최신 MRF 펌웨어용)을 포함한다고 밝히고, 병합되지 않은 포크가 있는 사람들에게 upstream에 pull request를 열어 달라고 요청했습니다. Abdalla Ahmad는 MRF 하드웨어의 Ethernet 인터페이스 지원 계획이 있는지 물었고, SESAME에서는 VME-EVG-230과 VME-EVR-230RF를 asynPortDriver 기반 자체 EPICS 드라이버로 Ethernet을 통해 제어한다고 말했습니다. Gabriel은 현재 지원하는 하드웨어를 나열하고 Ethernet 지원을 통합하면 좋겠지만 ESS에는 테스트할 하드웨어가 없다고 했으며, Abdalla는 곧 버전을 준비하겠다고 답했습니다.",
+      "ru": "Gabriel Fedel объявил о выпуске mrfioc2 2.8.0 с исправлениями и новыми функциями, часть из которых предназначена для последней прошивки MRF, и попросил владельцев неслитых форков открывать pull request в upstream. Abdalla Ahmad спросил, планируется ли поддержка Ethernet-интерфейса оборудования MRF, отметив, что в SESAME используют собственный EPICS-драйвер на основе asynPortDriver для управления VME-EVG-230 и VME-EVR-230RF по Ethernet. Gabriel перечислил поддерживаемое оборудование и сказал, что поддержку Ethernet было бы хорошо интегрировать, но в ESS нет оборудования для тестирования; Abdalla ответил, что надеется вскоре подготовить версию.",
+      "zh": "Gabriel Fedel 宣布 mrfioc2 2.8.0 发布，包含修复和新功能（部分面向最新 MRF 固件），并请仍有未合并分支的维护者向上游提交 pull request。Abdalla Ahmad 询问是否计划支持 MRF 硬件的以太网接口，并表示 SESAME 使用基于 asynPortDriver 的自研 EPICS 驱动通过以太网控制 VME-EVG-230 和 VME-EVR-230RF。Gabriel 列出了当前支持的硬件，称集成以太网支持会很好，但 ESS 没有硬件可测试；Abdalla 表示希望尽快准备一个版本。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "mrfioc2",
+      "MRF",
+      "ethernet",
+      "VME",
+      "release"
+    ],
+    "title": {
+      "de": "mrfioc2 2.8.0 veröffentlicht",
+      "en": "mrfioc2 2.8.0 released",
+      "fr": "mrfioc2 2.8.0 publié",
+      "ja": "mrfioc2 2.8.0 リリース",
+      "ko": "mrfioc2 2.8.0 출시",
+      "ru": "Выпущен mrfioc2 2.8.0",
+      "zh": "mrfioc2 2.8.0 已发布"
+    }
+  },
   "33a7fa2d32aacff96146f1f01ac0a1c3d38ec33e604fbc83c69c556797b138fb": {
     "category": "Question",
     "generated_at": "2026-12-14T19:01:58.192088+00:00",

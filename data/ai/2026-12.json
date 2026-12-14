@@ -239,6 +239,73 @@
       "zh": "设备驱动报告"
     }
   },
+  "d66dda23fd83035cbb460c3853c8223e5bb2d25f6018cd72a4060d53c921be69": {
+    "category": "Question",
+    "generated_at": "2026-12-14T20:15:17.151677+00:00",
+    "message_summaries": {
+      "0b0773a01e8a0890a0afac3054f9629c@barc.gov.in": {
+        "de": "Sandeep Bharade beschreibt die eingebetteten PARAS-PVA/CA-Frontends und stellt vier Fragen zur Platzierung von TLS, zur Interoperabilität mit Secure PVAccess, zum Umgang mit CA und zu TLS auf eingeschränkten Zielen.",
+        "en": "Sandeep Bharade describes PARAS embedded PVA/CA frontends and asks four questions about where to place TLS, Secure PVAccess interoperability, CA handling, and TLS on constrained targets.",
+        "fr": "Sandeep Bharade décrit les frontends PVA/CA embarqués PARAS et pose quatre questions sur l’emplacement de TLS, l’interopérabilité avec Secure PVAccess, le traitement de CA et TLS sur des cibles contraintes.",
+        "ja": "Sandeep Bharade 氏は PARAS の組み込み PVA/CA フロントエンドを説明し、TLS をどこに置くか、Secure PVAccess との相互運用、CA の扱い、制約のあるターゲットでの TLS について 4 つの質問をしています。",
+        "ko": "Sandeep Bharade는 PARAS 임베디드 PVA/CA 프런트엔드를 소개하고 TLS 배치 위치, Secure PVAccess 상호 운용성, CA 처리, 제한된 대상에서의 TLS에 관한 네 가지 질문을 했습니다.",
+        "ru": "Sandeep Bharade описывает встраиваемые PVA/CA-фронтенды PARAS и задаёт четыре вопроса о размещении TLS, совместимости с Secure PVAccess, работе с CA и TLS на ограниченных целевых платформах.",
+        "zh": "Sandeep Bharade 介绍 PARAS 嵌入式 PVA/CA 前端，并提出四个问题：TLS 应放在哪一层、与 Secure PVAccess 的互操作、CA 的处理方式，以及资源受限目标上的 TLS。"
+      },
+      "E9EF8B84-BA00-42C8-8C62-5904B1931FA5@slac.stanford.edu": {
+        "de": "Greg White antwortet, dass TLS-Terminierung am Gateway standortspezifisch ist, verweist auf die SPVA-Entwurfsspezifikation und die Secure-EPICS-Kollaboration und sagt, dass Identitäts-Passthrough und Secret-Speicherung auf eingeschränkten Endpunkten noch im Fluss sind.",
+        "en": "Greg White replies that gateway TLS termination is site-specific, points to the SPVA draft specification and Secure EPICS collaboration, and says identity passthrough and secret storage on constrained endpoints are still evolving.",
+        "fr": "Greg White répond que la terminaison TLS au gateway dépend du site, renvoie à la spécification brouillon SPVA et à la collaboration Secure EPICS, et indique que le passthrough d’identité et le stockage des secrets sur les endpoints contraints évoluent encore.",
+        "ja": "Greg White 氏は、ゲートウェイでの TLS 終端はサイト依存であり、SPVA 草案仕様と Secure EPICS コラボレーションを示し、ID パススルーと制約されたエンドポイントでの秘密情報保管は依然として進展中だと述べています。",
+        "ko": "Greg White는 게이트웨이 TLS 종료는 사이트별 사안이라며 SPVA 초안 사양과 Secure EPICS 협업을 언급했고, ID 패스스루와 제한된 엔드포인트의 비밀 저장은 여전히 진화 중이라고 말했습니다.",
+        "ru": "Greg White отвечает, что завершение TLS на шлюзе зависит от сайта, ссылается на черновую спецификацию SPVA и сотрудничество Secure EPICS и говорит, что передача идентичности и хранение секретов на ограниченных конечных точках всё ещё развиваются.",
+        "zh": "Greg White 回复称，网关处终止 TLS 因站点而异，并指向 SPVA 草案规范和 Secure EPICS 协作，同时表示身份透传和受限端点上的密钥存储仍在演进。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "Es wird keine abschließende Schlussfolgerung genannt; Greg White empfiehlt den Beitritt zur Secure-EPICS-Kollaboration und merkt an, dass mehrere verwandte Fragen noch im Fluss sind.",
+      "en": "No final conclusion is stated; Greg White recommends joining the Secure EPICS collaboration and notes that several related questions are still evolving.",
+      "fr": "Aucune conclusion finale n’est indiquée ; Greg White recommande de rejoindre la collaboration Secure EPICS et note que plusieurs questions connexes évoluent encore.",
+      "ja": "最終的な結論は示されておらず、Greg White 氏は Secure EPICS コラボレーションへの参加を勧め、関連するいくつかの問題は依然として進展中だと述べています。",
+      "ko": "최종 결론은 제시되지 않았으며, Greg White는 Secure EPICS 협업 참여를 권고하고 관련 질문 몇 가지가 여전히 진화 중이라고 언급했습니다.",
+      "ru": "Окончательный вывод не указан; Greg White рекомендует присоединиться к сотрудничеству Secure EPICS и отмечает, что несколько связанных вопросов всё ещё развиваются.",
+      "zh": "未给出最终结论；Greg White 建议加入 Secure EPICS 协作，并指出若干相关问题仍在演进。"
+    },
+    "status": "open",
+    "summary": {
+      "de": "Sandeep Bharade fragt, auf welcher Ebene TLS für Ende-zu-Ende-Sicherheit in den eingebetteten PARAS-PVA/CA-Frontends implementiert werden sollte, einschließlich Gateway-Terminierung, Interoperabilität mit Secure PVAccess, CA-Einschränkungen und TLS auf IOC-Klasse-Mikrocontrollern. Greg White, PI des Secure-EPICS-Projekts, antwortet, dass TLS-Terminierung am Gateway eine standortspezifische Entscheidung sei, empfiehlt die Implementierung des SPVA-Entwurfsprotokolls und den Beitritt zur Secure-EPICS-Kollaboration und merkt an, dass Identitäts-Passthrough und Secret-Speicherung auf eingeschränkten Endpunkten weiterhin im Fluss sind. Eine abschließende Schlussfolgerung wird nicht genannt.",
+      "en": "Sandeep Bharade asks where TLS should be implemented for end-to-end security in PARAS embedded PVA/CA frontends, covering gateway termination, Secure PVAccess interoperability, CA restrictions, and TLS on microcontroller-class IOCs. Greg White, PI of the Secure EPICS project, replies that gateway TLS termination is a site-specific decision, recommends implementing the SPVA draft protocol and joining the Secure EPICS collaboration, and notes that identity passthrough and constrained endpoint secret storage remain evolving issues. No final conclusion is stated.",
+      "fr": "Sandeep Bharade demande à quel niveau implémenter TLS pour une sécurité de bout en bout dans les frontends PVA/CA embarqués PARAS, notamment la terminaison au gateway, l’interopérabilité avec Secure PVAccess, les restrictions de CA et TLS sur des IOC de classe microcontrôleur. Greg White, PI du projet Secure EPICS, répond que la terminaison TLS au gateway est une décision propre à chaque site, recommande d’implémenter le protocole SPVA en brouillon et de rejoindre la collaboration Secure EPICS, et note que le passthrough d’identité et le stockage des secrets sur les endpoints contraints restent des sujets en évolution. Aucune conclusion finale n’est indiquée.",
+      "ja": "Sandeep Bharade 氏は、PARAS の組み込み PVA/CA フロントエンドでエンドツーエンドの安全性を得るために TLS をどの層で実装すべきか、ゲートウェイでの終端、Secure PVAccess との相互運用、CA の制限、マイコン級 IOC 上の TLS について質問しています。Secure EPICS プロジェクトの PI である Greg White 氏は、ゲートウェイでの TLS 終端は各サイトの判断であり、SPVA 草案プロトコルの実装と Secure EPICS コラボレーションへの参加を勧め、ID パススルーや制約されたエンドポイントでの秘密情報保管は依然として進展中の課題だと述べています。最終的な結論は示されていません。",
+      "ko": "Sandeep Bharade는 PARAS 임베디드 PVA/CA 프런트엔드에서 종단 간 보안을 위해 TLS를 어느 계층에 구현해야 하는지, 게이트웨이 종료, Secure PVAccess 상호 운용성, CA 제한, 마이크로컨트롤러급 IOC의 TLS를 포함해 질문했습니다. Secure EPICS 프로젝트 PI인 Greg White는 게이트웨이에서의 TLS 종료는 사이트별 결정이라며 SPVA 초안 프로토콜 구현과 Secure EPICS 협업 참여를 권고했고, ID 패스스루와 제한된 엔드포인트의 비밀 저장은 여전히 진화 중인 문제라고 언급했습니다. 최종 결론은 제시되지 않았습니다.",
+      "ru": "Sandeep Bharade спрашивает, на каком уровне реализовывать TLS для сквозной безопасности во встраиваемых PVA/CA-фронтендах PARAS, включая завершение TLS на шлюзе, совместимость с Secure PVAccess, ограничения CA и TLS на IOC класса микроконтроллеров. Greg White, руководитель проекта Secure EPICS, отвечает, что завершение TLS на шлюзе — решение конкретного сайта, рекомендует реализовать черновой протокол SPVA и присоединиться к сотрудничеству Secure EPICS, а также отмечает, что передача идентичности и хранение секретов на ограниченных конечных точках остаются развивающимися вопросами. Окончательный вывод не указан.",
+      "zh": "Sandeep Bharade 询问在 PARAS 嵌入式 PVA/CA 前端中应在哪一层实现 TLS 以获得端到端安全，涉及网关终止、Secure PVAccess 互操作、CA 限制以及微控制器级 IOC 上的 TLS。Secure EPICS 项目负责人 Greg White 回复称，网关处终止 TLS 是各站点自行决定的问题，建议实现 SPVA 草案协议并加入 Secure EPICS 协作，同时指出身份透传和资源受限端点的密钥存储仍是演进中的问题。邮件未给出最终结论。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "PVA",
+      "TLS",
+      "Secure PVAccess",
+      "Channel Access",
+      "embedded IOC"
+    ],
+    "title": {
+      "de": "Ende-zu-Ende-Sicherheit mit Secure PVA bei eingebetteten PVA/CA-IOCs",
+      "en": "Secure PVA end-to-end security with embedded PVA/CA IOCs",
+      "fr": "Sécurité de bout en bout Secure PVA avec des IOC PVA/CA embarqués",
+      "ja": "組み込み PVA/CA IOC における Secure PVA のエンドツーエンドセキュリティ",
+      "ko": "임베디드 PVA/CA IOC를 위한 Secure PVA 종단 간 보안",
+      "ru": "Сквозная безопасность Secure PVA с встраиваемыми IOC PVA/CA",
+      "zh": "嵌入式 PVA/CA IOC 的 Secure PVA 端到端安全"
+    }
+  },
   "dc4214fdaf2bdbfde40b9629983a668a18aac808f8e4188a9ed9d6cc39a9d076": {
     "category": "Release",
     "generated_at": "2026-12-14T18:50:30.318157+00:00",
