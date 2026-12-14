@@ -34,27 +34,27 @@ const LANGS = [["zh","中文"],["en","English"],["ja","日本語"],["ko","한국
 // excerpt of the original mail, and the notice below says so in the
 // selected language -- switching language must never look like a no-op.
 const STRINGS = {
-  zh: {title:"EPICS Tech-talk 每日简报", updated:"更新", topics:"个主题", messages:"封邮件", total:"共",
+  zh: {chain:"邮件链（英文原文摘录）", title:"EPICS Tech-talk 每日简报", updated:"更新", topics:"个主题", messages:"封邮件", total:"共",
        originals:"原文见每条链接", outcome:"结论：", loading:"加载中…", empty:"暂无数据。",
        noData:"还没有数据：先手动 Run workflow 跑一次。",
        noAi:"AI 摘要暂不可用，以下为英文原文摘录。", mt:"机翻"},
-  en: {title:"EPICS Tech-talk Daily Digest", updated:"updated", topics:"topics", messages:"messages", total:"",
+  en: {chain:"Message chain (original excerpts)", title:"EPICS Tech-talk Daily Digest", updated:"updated", topics:"topics", messages:"messages", total:"",
        originals:"originals linked per message", outcome:"Outcome: ", loading:"Loading…", empty:"No data yet.",
        noData:"No data yet: run the workflow once manually.",
        noAi:"AI summary unavailable; showing an excerpt of the original English mail.", mt:"machine translation"},
-  ja: {title:"EPICS Tech-talk デイリーダイジェスト", updated:"更新", topics:"件のトピック", messages:"件のメール", total:"全",
+  ja: {chain:"メールチェーン（英語原文の抜粋）", title:"EPICS Tech-talk デイリーダイジェスト", updated:"更新", topics:"件のトピック", messages:"件のメール", total:"全",
        originals:"原文は各リンク先", outcome:"結論：", loading:"読み込み中…", empty:"データがありません。",
        noData:"まだデータがありません：ワークフローを一度手動実行してください。",
        noAi:"AI 要約は利用できません。以下は英語原文の抜粋です。", mt:"機械翻訳"},
-  ko: {title:"EPICS Tech-talk 일일 다이제스트", updated:"업데이트", topics:"개 주제", messages:"개 메일", total:"총",
+  ko: {chain:"메일 체인 (영어 원문 발췌)", title:"EPICS Tech-talk 일일 다이제스트", updated:"업데이트", topics:"개 주제", messages:"개 메일", total:"총",
        originals:"원문은 각 링크 참조", outcome:"결론: ", loading:"로딩 중…", empty:"데이터가 없습니다.",
        noData:"아직 데이터가 없습니다: 워크플로를 한 번 수동 실행하세요.",
        noAi:"AI 요약을 사용할 수 없어 영어 원문 발췌를 표시합니다.", mt:"기계 번역"},
-  fr: {title:"EPICS Tech-talk — Résumé quotidien", updated:"mis à jour le", topics:"sujets", messages:"messages", total:"",
+  fr: {chain:"Chaîne de messages (extraits originaux en anglais)", title:"EPICS Tech-talk — Résumé quotidien", updated:"mis à jour le", topics:"sujets", messages:"messages", total:"",
        originals:"originaux liés à chaque message", outcome:"Conclusion : ", loading:"Chargement…", empty:"Aucune donnée.",
        noData:"Aucune donnée : lancez le workflow une fois manuellement.",
        noAi:"Résumé IA indisponible ; extrait du courriel original en anglais ci-dessous.", mt:"traduction automatique"},
-  de: {title:"EPICS Tech-talk Tagesdigest", updated:"aktualisiert", topics:"Themen", messages:"Nachrichten", total:"",
+  de: {chain:"Nachrichtenverlauf (englische Originalauszüge)", title:"EPICS Tech-talk Tagesdigest", updated:"aktualisiert", topics:"Themen", messages:"Nachrichten", total:"",
        originals:"Originale je Nachricht verlinkt", outcome:"Ergebnis: ", loading:"Laden…", empty:"Keine Daten.",
        noData:"Noch keine Daten: Workflow einmal manuell ausführen.",
        noAi:"KI-Zusammenfassung nicht verfügbar; unten ein Auszug aus der englischen Originalmail.", mt:"maschinelle Übersetzung"},
@@ -95,7 +95,7 @@ function render(){
       ${sum.isAi ? "" : `<p class="notice">${esc(s.noAi)}</p>`}
       <p>${esc(sum.text)}${isMt ? ` <span class="meta">(${esc(s.mt)})</span>` : ""}</p>
       ${outcome && outcome !== "not stated" ? `<p class="outcome"><strong>${esc(s.outcome)}</strong>${esc(outcome)}</p>` : ""}
-      <ol class="chain">${chain}</ol></section>`;
+      <p class="meta" style="margin-top:12px">${esc(s.chain)}</p><ol class="chain">${chain}</ol></section>`;
   }).join("") || `<p>${esc(s.empty)}</p>`;
 }
 document.getElementById("langs").innerHTML =
@@ -110,7 +110,7 @@ render();
   // Local preview from the repo root falls back to the bundled sample.
   for (const url of ["data/latest.json", "../data/sample-digest-2026-12-08.json"]) {
     try {
-      const r = await fetch(url);
+      const r = await fetch(url, {cache: "no-store"});
       if (r.ok) { digest = await r.json(); break; }
     } catch (e) { /* try next */ }
   }
