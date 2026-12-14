@@ -144,7 +144,9 @@ async function copyLink() {
 .cardhead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
   color: var(--muted); font-size: .9rem; margin-bottom: 8px; padding-right: 170px; }
 .cardhead strong { color: var(--text); }
-.cardhead .latest { margin-left: auto; }
+.cardhead .latest { flex: 1 1 100%; display: flex; flex-wrap: wrap;
+  align-items: center; gap: 4px 8px; }
+.cardhead .avatar { margin-right: 2px; }
 .people { margin: 10px 0 0; }
 .card h2 { font-size: 1.25rem; line-height: 1.45; margin: 0 0 6px; }
 .titlelink { color: inherit; }

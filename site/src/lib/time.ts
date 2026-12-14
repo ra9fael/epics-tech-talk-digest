@@ -64,9 +64,9 @@ export function intervalText(prevDate: string, date: string): string {
   if (isNaN(diffMin) || diffMin < 0) return "";
   if (diffMin < 60) return `${diffMin}m`;
   const hours = Math.floor(diffMin / 60);
-  if (hours < 48) return `${hours}h${diffMin % 60 ? `${diffMin % 60}m` : ""}`;
+  if (hours < 48) return `${hours}h${diffMin % 60 ? ` ${diffMin % 60}m` : ""}`;
   const days = Math.floor(hours / 24);
-  return `${days}d${hours % 24 ? `${hours % 24}h` : ""}`;
+  return `${days}d${hours % 24 ? ` ${hours % 24}h` : ""}`;
 }
 
 export function dayKey(dateStr: string): string {

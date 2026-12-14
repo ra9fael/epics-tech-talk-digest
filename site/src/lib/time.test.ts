@@ -34,9 +34,9 @@ describe("time/author", () => {
   });
 
   it("formats reply intervals compactly", () => {
-    expect(intervalText("2026-12-14T11:02:00Z", "2026-12-14T14:20:00Z")).toBe("3h18m");
+    expect(intervalText("2026-12-14T11:02:00Z", "2026-12-14T14:20:00Z")).toBe("3h 18m");
     expect(intervalText("2026-12-14T11:00:00Z", "2026-12-14T11:45:00Z")).toBe("45m");
-    expect(intervalText("2026-12-12T11:00:00Z", "2026-12-14T15:00:00Z")).toBe("2d4h");
+    expect(intervalText("2026-12-12T11:00:00Z", "2026-12-14T15:00:00Z")).toBe("2d 4h");
   });
 
   it("labels today/yesterday dividers", () => {

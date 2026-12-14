@@ -58,22 +58,56 @@ const visible = computed(() => {
   // defaulting to latest reply first.
   return query.value.trim() ? filtered : sortHits(filtered, selSort.value);
 });
-// Date dividers while browsing (not searching/reading), keyed by each
-// thread's latest message day so the sort order stays visible.
-const rows = computed(() => {
-  const out: Array<{ divider?: string; hit?: (typeof visible.value)[number] }> = [];
-  let prevDay = "";
+// Date dividers while browsing (not searching/reading/filtering), keyed
+// by each thread's latest message day so the sort order stays visible.
+// Day groups older than 7 days start collapsed (Ren, 2026-12-15) so the
+// list does not grow unbounded; clicking a divider toggles its group,
+// and a deep-linked or keyboard-focused thread forces its day open.
+const dayToggles = ref<Record<string, boolean>>({});
+function dayOpen(key: string): boolean {
+  if (key in dayToggles.value) return dayToggles.value[key];
+  const ageDays = (Date.now() - Date.parse(`${key}T12:00:00`)) / 86400000;
+  return ageDays <= 7;
+}
+function toggleDay(key: string) {
+  dayToggles.value = { ...dayToggles.value, [key]: !dayOpen(key) };
+}
+type Row = {
+  divider?: string; dayKey?: string; count?: number; collapsed?: boolean;
+  hit?: (typeof visible.value)[number];
+};
+const rows = computed<Row[]>(() => {
+  const browsing = !readingId.value && !query.value.trim()
+    && !filterActive(threadFilter.value);
+  if (!browsing) return visible.value.map((hit) => ({ hit }));
+  const dayOf = (hit: (typeof visible.value)[number]) => {
+    const msgs = hit.thread.messages;
+    return dayKey(msgs[msgs.length - 1]?.date || "");
+  };
+  const counts = new Map<string, number>();
+  const forcedOpen = new Set<string>();
   for (const hit of visible.value) {
-    if (!readingId.value && !query.value.trim()) {
-      const msgs = hit.thread.messages;
-      const date = msgs[msgs.length - 1]?.date || "";
-      const key = dayKey(date);
-      if (key && key !== prevDay) {
-        out.push({ divider: dayLabel(date, lang.value, s.value.today, s.value.yesterday) });
-        prevDay = key;
-      }
+    const key = dayOf(hit);
+    counts.set(key, (counts.get(key) || 0) + 1);
+    if ((flashSlug.value && threadMatchesSlug(hit.thread, flashSlug.value))
+      || focusedSlug.value === threadSlug(hit.thread)) forcedOpen.add(key);
+  }
+  const out: Row[] = [];
+  let prevDay = "";
+  let collapsed = false;
+  for (const hit of visible.value) {
+    const msgs = hit.thread.messages;
+    const date = msgs[msgs.length - 1]?.date || "";
+    const key = dayOf(hit);
+    if (key && key !== prevDay) {
+      collapsed = !forcedOpen.has(key) && !dayOpen(key);
+      out.push({
+        divider: dayLabel(date, lang.value, s.value.today, s.value.yesterday),
+        dayKey: key, count: counts.get(key), collapsed,
+      });
+      prevDay = key;
     }
-    out.push({ hit });
+    if (!collapsed) out.push({ hit });
   }
   return out;
 });
@@ -237,7 +271,13 @@ onMounted(async () => {
       <button class="backbtn" @click="exitReading">{{ s.back }}</button>
     </p>
     <template v-for="(row, i) in rows" :key="i">
-      <h3 v-if="row.divider" class="datedivider">{{ row.divider }}</h3>
+      <h3 v-if="row.divider" class="datedivider">
+        <button class="daytoggle" :aria-expanded="!row.collapsed"
+          @click="row.dayKey && toggleDay(row.dayKey)">
+          {{ row.collapsed ? "▸" : "▾" }} {{ row.divider }}
+          <span class="daycount">({{ row.count }})</span>
+        </button>
+      </h3>
       <ThreadCard
         v-else-if="row.hit"
         :thread="row.hit.thread"
@@ -275,4 +315,8 @@ body.reading footer { display: none; }
 .shortcuts { margin-top: 8px; font-size: .82rem; }
 .datedivider { font-size: .95rem; color: var(--muted); margin: 22px 0 12px;
   border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+.daytoggle { border: none; background: none; color: inherit; font: inherit;
+  cursor: pointer; padding: 0; }
+.daytoggle:hover { color: var(--accent); }
+.daycount { font-size: .85em; }
 </style>

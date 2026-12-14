@@ -106,7 +106,7 @@ ol.chain::before { content: ""; position: absolute; left: 5px; top: 8px; bottom:
 ol.chain li { margin: 0 0 14px; position: relative; }
 ol.chain li::before { content: ""; position: absolute; left: -17px; top: 9px;
   width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.nodehead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+.nodehead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px;
   font-size: .92rem; }
 .gap { background: var(--chip); border-radius: 999px; padding: 0 8px;
   font-size: .78rem; color: var(--muted); }
