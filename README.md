@@ -20,6 +20,7 @@ official EPICS site. Live site: https://ra9fael.github.io/epics-tech-talk-digest
 | `data/ai-cache.json`（运行后生成，提交） | AI 摘要缓存，按主题的邮件 ID 集合做键；没变过的主题不重复调用，不浪费免费额度 |
 | `data/sample-digest-2026-12-08.json` | 12 月 2–8 日 7 封真数据的样例输出，标题、作者、日期、链接逐封对过 epics.anl.gov |
 | `site/index.html` | 最小可用简报页：读 `data/latest.json`，中/英/日/韩/法/德切换（有 AI 摘要时），每个主题按前后顺序列邮件链并链回原文。之后可换成你自己的原型站页面 |
+| `feed.xml`（运行后生成，**不提交**） | 本站的订阅 RSS：最近 50 个主题的英文摘要，每条直达 `#thread/msgNNNNN` 主题卡；脚本写进 `site/public/`，Vite 构建自动带入 dist，workflow 不用改。fork 时用环境变量 `EPICS_DIGEST_SITE_URL` 改站点地址 |
 | `data/latest.json`（运行后生成，**不提交**） | 部署时现生成的简报数据，`site/index.html` 就读它；工作流发布前把它复制进 `site/data/`。已写进 `.gitignore`，不再有每天一个 `digest-日期.json` 的快照文件 |
 
 ## 数据怎么流（2026-12-14 定版）

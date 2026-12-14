@@ -81,11 +81,14 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
-from email.utils import parsedate_to_datetime
+from email.utils import format_datetime, parsedate_to_datetime
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
 FULL_TEXT_RSS = "https://epics.anl.gov/tech-talk/rss.php"
+# Public site URL, used for deep links in the outbound RSS feed.
+# Forks override with EPICS_DIGEST_SITE_URL.
+DEFAULT_SITE_URL = "https://ra9fael.github.io/epics-tech-talk-digest/"
 HEADERS_RSS = "https://epics.anl.gov/tech-talk/rss.xml"
 
 SANDBASE_BASE_URL = "https://api.sandbase.ai/v1"
@@ -761,8 +764,71 @@ def write_sharded(out_dir: Path, subdir: str, legacy_name: str,
 
 
 
+def message_slug(message: dict) -> str:
+    """Archive message number (msg01124) -- mirrors site/src/lib/deeplink.ts."""
+    base = (message.get("link") or "").rstrip("/").split("/")[-1]
+    slug = re.sub(r"\.(php|html?)$", "", base, flags=re.I)
+    return slug or message.get("id", "")
+
+
+def build_feed_xml(digest: dict, site_url: str = DEFAULT_SITE_URL,
+                   limit: int = 50) -> str:
+    """Outbound RSS 2.0 feed of the latest threads, so readers can
+    subscribe to the digest itself. Each item deep-links to the thread
+    card (#thread/msgNNNNN); the guid includes the last message slug, so
+    a thread with a new reply reappears as an updated item."""
+    site_url = site_url.rstrip("/") + "/"
+    esc = lambda text: html.escape(str(text or ""), quote=True)
+    items = []
+    for thread in digest.get("threads", [])[:limit]:
+        msgs = thread.get("messages", [])
+        if not msgs:
+            continue
+        ai = thread.get("ai") or {}
+        title = (ai.get("title") or {}).get("en") or thread.get("thread", "")
+        summary = ((ai.get("summary") or {}).get("en")
+                   or msgs[-1].get("summary_no_ai", ""))
+        outcome = ai.get("outcome")
+        if isinstance(outcome, dict):
+            outcome = outcome.get("en", "")
+        desc = summary
+        if outcome and outcome != "not stated":
+            desc += f"\nOutcome: {outcome}"
+        desc += f"\nOriginal: {msgs[-1].get('link', '')}"
+        slug = message_slug(msgs[0])
+        try:
+            pub = format_datetime(parse_date(msgs[-1].get("date", "")))
+        except Exception:
+            pub = ""
+        cats = "".join(f"<category>{esc(c)}</category>"
+                       for c in dict.fromkeys(
+                           [ai.get("category") or msgs[0].get("category", "")]
+                           + [t for m in msgs for t in m.get("tags", [])])
+                       if c)
+        items.append(
+            "<item>"
+            f"<title>{esc(title)}</title>"
+            f"<link>{esc(site_url + '#thread/' + slug)}</link>"
+            f'<guid isPermaLink="false">{esc(slug + ":" + message_slug(msgs[-1]))}</guid>'
+            + (f"<pubDate>{esc(pub)}</pubDate>" if pub else "")
+            + cats
+            + f"<description>{esc(desc)}</description>"
+            "</item>")
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0"><channel>'
+        "<title>EPICS Tech-talk Daily Digest</title>"
+        f"<link>{esc(site_url)}</link>"
+        "<description>Daily digest of the EPICS Tech-talk mailing list: "
+        "thread chains with AI summaries in 7 languages. Summaries are "
+        "AI-generated; original messages are authoritative.</description>"
+        "<language>en</language>"
+        + "".join(items)
+        + "</channel></rss>\n")
+
+
 def run_pipeline(items: list, out_dir, date_str: str, env=None,
-                 transport=None, sleep=time.sleep) -> dict:
+                 transport=None, sleep=time.sleep, feed_path=None) -> dict:
     """Merge RSS items into the store, build the site digest, write state.
 
     Committed state: messages.json + ai-cache.json (written only when
@@ -828,6 +894,18 @@ def run_pipeline(items: list, out_dir, date_str: str, env=None,
     (out_dir / "latest.json").write_text(
         json.dumps(digest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
+    # Outbound RSS feed. Written to data/deploy/feed.xml and, when
+    # feed_path is given (main passes site/public/feed.xml), into the
+    # Vite public dir so the build copies it to dist/feed.xml -- the
+    # workflow needs no extra copy step for it. Gitignored either way.
+    env = os.environ if env is None else env
+    feed_xml = build_feed_xml(
+        digest, env.get("EPICS_DIGEST_SITE_URL", DEFAULT_SITE_URL))
+    (deploy_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
+    if feed_path is not None:
+        feed_path = Path(feed_path)
+        feed_path.parent.mkdir(parents=True, exist_ok=True)
+        feed_path.write_text(feed_xml, encoding="utf-8")
     print(f"{date_str}: {len(new_ids)} new, {len(updated_ids)} refreshed, "
           f"{digest['message_count']} stored, "
           f"{digest['thread_count']} threads -> {out_dir}")
@@ -845,7 +923,9 @@ def main(argv) -> int:
     date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     if "--date" in argv:
         date_str = argv[argv.index("--date") + 1]
-    run_pipeline(fetch_items(), out_dir, date_str)
+    site_public = Path(__file__).resolve().parent.parent / "site" / "public"
+    run_pipeline(fetch_items(), out_dir, date_str,
+                 feed_path=site_public / "feed.xml")
     return 0
 
 
@@ -1015,6 +1095,12 @@ def run_tests() -> int:
         assert index["months"] == ["2026-12"] and index["thread_count"] == 1
         month = json.loads((out / "deploy" / "2026-12.json").read_text())
         assert month["threads"][0]["thread"] == "GALIL motor homing?"
+        feed = ET.fromstring((out / "deploy" / "feed.xml").read_text())
+        item = feed.find("./channel/item")
+        assert item.findtext("title") == "GALIL motor homing?"
+        assert item.findtext("link").endswith("#thread/old"), item.findtext("link")
+        assert item.findtext("guid") == "old:new"
+        assert "example.invalid/new" in item.findtext("description")
         assert not list(out.glob("digest-*.json"))
         assert not (out / "threads.json").exists()
     print("all offline tests passed")

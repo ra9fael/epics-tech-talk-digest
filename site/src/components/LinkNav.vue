@@ -12,6 +12,7 @@ const NAV: Array<[keyof UiStrings, Array<[string, string]>]> = [
   ["navLists", [
     ["Tech-talk archive", "https://epics.anl.gov/tech-talk/"],
     ["Tech-talk subscribe (Mailman)", "https://mailman.aps.anl.gov/mailman/listinfo/tech-talk"],
+    ["Digest RSS feed", "feed.xml"],
   ]],
   ["navCode", [
     ["epics-base (GitHub)", "https://github.com/epics-base/epics-base"],

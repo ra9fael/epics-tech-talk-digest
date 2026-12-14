@@ -7,3 +7,4 @@ __pycache__/
 *.pyc
 site/node_modules/
 site/dist/
+site/public/feed.xml
