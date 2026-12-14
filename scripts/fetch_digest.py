@@ -89,7 +89,7 @@ HEADERS_RSS = "https://epics.anl.gov/tech-talk/rss.xml"
 
 SANDBASE_BASE_URL = "https://api.sandbase.ai/v1"
 SANDBASE_FREE_MODEL = "deepseek/deepseek-v4.1-flash:free"
-AI_LANGUAGES = ["en", "zh", "ja", "ko", "fr", "de"]  # tier 0 + tier 1
+AI_LANGUAGES = ["en", "zh", "ja", "ko", "fr", "de", "ru"]  # tier 0 + tier 1
 AI_CATEGORIES = {"Release", "Question", "Announcement", "Survey", "Discussion"}
 AI_STATUSES = {"open", "answered", "announced", "action_required", "unknown"}
 
@@ -391,7 +391,7 @@ def thread_cache_key(thread: dict) -> str:
     changes the key, so the thread is re-summarised; an unchanged thread
     hits the cache and costs no API call."""
     ids = sorted(m.get("id", "") for m in thread.get("messages", []))
-    material = "v3\n" + "\n".join(ids) + "\n" + normalise_subject(thread.get("thread", ""))
+    material = "v4\n" + "\n".join(ids) + "\n" + normalise_subject(thread.get("thread", ""))
     return hashlib.sha256(material.encode("utf-8")).hexdigest()
 
 
@@ -413,17 +413,17 @@ def build_ai_prompt(thread: dict) -> list:
         "Every language field must actually be written in that language "
         "(zh = Simplified Chinese), not copied English:\n"
         '{"title": {"en": "thread title, original wording", "zh": "translated title", '
-        '"ja": "...", "ko": "...", "fr": "...", "de": "..."}, '
+        '"ja": "...", "ko": "...", "fr": "...", "de": "...", "ru": "..."}, '
         '"summary": {"en": "2-3 sentences", "zh": "2-3 sentences in Simplified Chinese", '
-        '"ja": "...", "ko": "...", "fr": "...", "de": "..."}, '
+        '"ja": "...", "ko": "...", "fr": "...", "de": "...", "ru": "..."}, '
         '"messages": [{"i": 1, "summary": {"en": "one sentence: what this '
         'message adds", "zh": "...", "ja": "...", "ko": "...", "fr": "...", '
-        '"de": "..."}}], '
+        '"de": "...", "ru": "..."}}], '
         '"category": "Release|Question|Announcement|Survey|Discussion", '
         '"tags": ["short", "tags"], '
         '"status": "open|answered|announced|action_required|unknown", '
         '"outcome": {"en": "one sentence, or not stated", "zh": "...", '
-        '"ja": "...", "ko": "...", "fr": "...", "de": "..."}}'
+        '"ja": "...", "ko": "...", "fr": "...", "de": "...", "ru": "..."}}'
         "\nThe messages array must have exactly one entry per numbered "
         "message above, in order, with matching i values."
     )
@@ -504,7 +504,7 @@ def parse_ai_response(text: str) -> dict:
         "summary": clean_summary,
         "message_summaries": message_summaries,
         # Tier 1 summaries are machine translation; label them as such.
-        "summary_mt_languages": ["ja", "ko", "fr", "de"],
+        "summary_mt_languages": ["ja", "ko", "fr", "de", "ru"],
         "category": category,
         "tags": clean_tags,
         "status": status,
@@ -813,7 +813,7 @@ def run_tests() -> int:
     assert parsed["summary"]["zh"] == "summary-zh"
     assert parsed["title"]["zh"] == "title-zh"
     assert parsed["message_summaries"][1]["summary"]["zh"] == "msg2-zh"
-    assert parsed["summary_mt_languages"] == ["ja", "ko", "fr", "de"]
+    assert parsed["summary_mt_languages"] == ["ja", "ko", "fr", "de", "ru"]
     try:
         parse_ai_response('{"summary": {"en": "only english"}}')
         raise AssertionError("missing languages must be rejected")

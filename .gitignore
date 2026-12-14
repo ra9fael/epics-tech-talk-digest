@@ -4,3 +4,5 @@ data/latest.json
 site/data/
 __pycache__/
 *.pyc
+site/node_modules/
+site/dist/

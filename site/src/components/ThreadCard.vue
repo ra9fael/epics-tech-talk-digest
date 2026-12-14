@@ -1,0 +1,78 @@
+<script setup lang="ts">
+import { computed } from "vue";
+import type { Lang, Thread } from "../types";
+import type { UiStrings } from "../i18n";
+import MessageChain from "./MessageChain.vue";
+
+const props = defineProps<{
+  thread: Thread;
+  lang: Lang;
+  strings: UiStrings;
+  reading: boolean;
+}>();
+const emit = defineEmits<{ read: [id: string] }>();
+
+const ai = computed(() => props.thread.ai || {});
+const first = computed(() => props.thread.messages[0] || ({} as Thread["messages"][0]));
+const title = computed(() => ai.value.title?.[props.lang] || props.thread.thread);
+const showOriginal = computed(() => props.lang !== "en" && title.value !== props.thread.thread);
+const tags = computed(() => [...new Set(props.thread.messages.flatMap((m) => m.tags || []))]);
+const summary = computed(() => {
+  const text = ai.value.summary?.[props.lang];
+  if (text) return { text, isAi: true };
+  const msgs = props.thread.messages;
+  return { text: msgs[msgs.length - 1]?.summary_no_ai || "", isAi: false };
+});
+const isMt = computed(
+  () => summary.value.isAi && (ai.value.summary_mt_languages || []).includes(props.lang),
+);
+const outcome = computed(() => {
+  const o = ai.value.outcome;
+  if (!o) return "";
+  return typeof o === "string" ? o : o[props.lang] || o.en || "";
+});
+</script>
+
+<template>
+  <section class="card">
+    <button v-if="!reading" class="readbtn" @click="emit('read', first.id)">
+      {{ strings.read }}
+    </button>
+    <h2>{{ title }}</h2>
+    <div v-if="showOriginal" class="meta">{{ thread.thread }}</div>
+    <div class="meta">
+      {{ ai.category || first.category || "" }}
+      <template v-if="ai.status">
+        · <span class="status" :class="`status-${ai.status}`">{{ ai.status }}</span>
+      </template>
+      <span v-for="tag in tags" :key="tag" class="tag">{{ tag }}</span>
+    </div>
+    <p v-if="!summary.isAi" class="notice">{{ strings.noAi }}</p>
+    <p>{{ summary.text }}<span v-if="isMt" class="meta"> ({{ strings.mt }})</span></p>
+    <p v-if="outcome && outcome !== 'not stated'" class="outcome">
+      <strong>{{ strings.outcome }}</strong>{{ outcome }}
+    </p>
+    <MessageChain :thread="thread" :lang="lang" :label="strings.chain" />
+  </section>
+</template>
+
+<style scoped>
+.card { background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px 22px; margin: 0 0 18px; }
+.card h2 { font-size: 1.25rem; line-height: 1.45; margin: 0 0 6px; }
+.readbtn { float: right; border: 1px solid var(--border); background: transparent;
+  color: var(--muted); border-radius: 999px; padding: 2px 12px; cursor: pointer;
+  font-size: .85rem; }
+.status { font-weight: 700; }
+.status-open { color: #2456a6; } .status-answered { color: #2e7d32; }
+.status-action_required { color: #b26a00; } .status-announced { color: #6a4fa3; }
+html[data-theme="dark"] .status-open { color: #8ab4f8; }
+html[data-theme="dark"] .status-answered { color: #81c784; }
+html[data-theme="dark"] .status-action_required { color: #e0a458; }
+html[data-theme="dark"] .status-announced { color: #b39ddb; }
+.outcome { margin-top: 12px; padding: 10px 14px; background: var(--chip);
+  border-radius: 8px; }
+body.reading .card { border: none; background: transparent; padding: 0; }
+@media print { .card { border: none; border-bottom: 1px solid #ccc; border-radius: 0; }
+  .readbtn { display: none; } }
+</style>
