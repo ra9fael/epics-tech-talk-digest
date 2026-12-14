@@ -4,7 +4,7 @@ import type { Lang, Thread } from "../types";
 import type { UiStrings } from "../i18n";
 import { threadSlug, threadUrl } from "../lib/deeplink";
 import {
-  absoluteTime, cleanAuthor, fullTime, participants, relativeTime,
+  absoluteTime, cleanAuthor, dayKey, fullTime, participants, relativeTime,
 } from "../lib/time";
 import AuthorAvatar from "./AuthorAvatar.vue";
 import MessageChain from "./MessageChain.vue";
@@ -58,6 +58,10 @@ const peopleLine = computed(() =>
   people.value.slice(0, 6).join(" → ")
   + (people.value.length > 6 ? ` +${people.value.length - 6}` : ""));
 const fill = (tpl: string, n: number) => tpl.replace("{n}", String(n));
+// Threads whose latest message arrived today (local time) get a
+// marker + accent edge so they stand out from older cards.
+const updatedToday = computed(() =>
+  !!last.value.date && dayKey(last.value.date) === dayKey(new Date().toISOString()));
 const copied = ref(false);
 async function copyLink() {
   const url = threadUrl(slug.value);
@@ -77,7 +81,7 @@ async function copyLink() {
 </script>
 
 <template>
-  <section class="card" :id="`thread-${slug}`" :data-slug="slug" :class="{ flash, focused }">
+  <section class="card" :id="`thread-${slug}`" :data-slug="slug" :class="{ flash, focused, 'today-card': updatedToday }">
     <span class="cardbtns">
       <button class="readbtn" @click="copyLink">
         {{ copied ? strings.copied : strings.copyLink }}
@@ -112,12 +116,11 @@ async function copyLink() {
       </a>
     </h2>
     <div v-if="showOriginal" class="meta">{{ thread.thread }}</div>
-    <div class="meta">
+    <div class="meta metaline">
+      <span v-if="updatedToday" class="todaybadge">{{ strings.updatedToday }}</span>
       <span v-if="isNew" class="newbadge">{{ strings.newBadge }}</span>
-      {{ ai.category || first.category || "" }}
-      <template v-if="ai.status">
-        · <span class="status" :class="`status-${ai.status}`">{{ statusLabel }}</span>
-      </template>
+      <span v-if="ai.category || first.category">{{ ai.category || first.category }}</span>
+      <span v-if="ai.status" class="status" :class="`status-${ai.status}`">{{ statusLabel }}</span>
       <button v-for="tag in tags" :key="tag" class="tag tagbtn" @click="emit('filter-tag', tag)">{{ tag }}</button>
     </div>
     <p v-if="!summary.isAi" class="notice">{{ strings.noAi }}</p>
@@ -158,7 +161,12 @@ html[data-theme="dark"] .status-answered { color: #81c784; }
 html[data-theme="dark"] .status-action_required { color: #e0a458; }
 html[data-theme="dark"] .status-announced { color: #b39ddb; }
 .newbadge { background: var(--accent); color: var(--bg); border-radius: 4px;
-  padding: 0 6px; margin-right: 6px; font-size: .75rem; font-weight: 700; }
+  padding: 0 6px; font-size: .75rem; font-weight: 700; }
+.metaline { display: flex; flex-wrap: wrap; align-items: center;
+  gap: 8px 14px; line-height: 1.6; margin: 4px 0 10px; }
+.todaybadge { border: 1px solid var(--accent); color: var(--accent);
+  border-radius: 4px; padding: 0 6px; font-size: .75rem; font-weight: 700; }
+.card.today-card { border-left: 3px solid var(--accent); }
 .tagbtn { border: none; cursor: pointer; color: inherit; font: inherit; }
 .tagbtn:hover { text-decoration: underline; }
 .outcome { margin-top: 12px; padding: 10px 14px; background: var(--chip);

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from "vue";
 import type { UiStrings } from "../i18n";
 import { STATUSES } from "../lib/filter";
 import type { SortMode } from "../lib/time";
@@ -15,6 +16,10 @@ const emit = defineEmits<{
   "update:selTag": [tag: string | null];
   "update:selSort": [mode: SortMode];
 }>();
+
+// The tag list only grows over time, so it starts collapsed (Ren,
+// 2026-12-15); a selected tag stays visible while collapsed.
+const tagsOpen = ref(false);
 
 function statusLabel(s: UiStrings, status: string): string {
   return {
@@ -53,7 +58,18 @@ function statusLabel(s: UiStrings, status: string): string {
         {{ strings.sortReplies }}
       </button>
     </div>
-    <div v-if="tags.length" class="row">
+    <div v-if="tags.length" class="row tagrow">
+      <button class="tagtoggle" :aria-expanded="tagsOpen" @click="tagsOpen = !tagsOpen">
+        {{ tagsOpen ? "▾" : "▸" }} {{ strings.tagsLabel }} ({{ tags.length }})
+      </button>
+      <button
+        v-if="!tagsOpen && selTag"
+        class="on"
+        @click="emit('update:selTag', null)"
+      >
+        {{ selTag }} ×
+      </button>
+      <template v-if="tagsOpen">
       <button :class="{ on: !selTag }" @click="emit('update:selTag', null)">
         {{ strings.filterAll }}
       </button>
@@ -65,6 +81,7 @@ function statusLabel(s: UiStrings, status: string): string {
       >
         {{ tag }}
       </button>
+      </template>
     </div>
   </div>
 </template>
