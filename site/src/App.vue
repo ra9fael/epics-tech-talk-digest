@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from "vue";
 import type { Lang, Thread } from "./types";
-import { STRINGS } from "./i18n";
+import { LANGS, STRINGS } from "./i18n";
 import { loadIndex, loadLegacyDigest, loadMonth, threadMonth, type DigestIndex } from "./lib/digest";
 import { searchThreads } from "./lib/search";
 import { parseThreadHash, threadMatchesSlug, threadSlug } from "./lib/deeplink";
+import { shortcutAction } from "./lib/shortcuts";
 import { applyTheme, cycleTheme, type ThemeChoice } from "./lib/theme";
 import Toolbar from "./components/Toolbar.vue";
 import ThreadCard from "./components/ThreadCard.vue";
@@ -20,6 +21,7 @@ const query = ref("");
 const readingId = ref<string | null>(null);
 const themeChoice = ref<ThemeChoice>("light");
 const flashSlug = ref<string | null>(null);
+const focusedSlug = ref<string | null>(null);
 
 const s = computed(() => STRINGS[lang.value]);
 const themeIcon = computed(() => (themeChoice.value === "dark" ? "☾" : "☀"));
@@ -92,13 +94,49 @@ async function showThread(slug: string) {
 function onCycleTheme() {
   themeChoice.value = cycleTheme();
 }
+function moveFocus(delta: number) {
+  const list = visible.value;
+  if (!list.length) return;
+  const slugs = list.map((h) => threadSlug(h.thread));
+  const i = focusedSlug.value ? slugs.indexOf(focusedSlug.value) : -1;
+  const next = i < 0
+    ? (delta > 0 ? 0 : slugs.length - 1)
+    : Math.min(slugs.length - 1, Math.max(0, i + delta));
+  focusedSlug.value = slugs[next];
+  document.getElementById(`thread-${slugs[next]}`)
+    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function onKeydown(e: KeyboardEvent) {
+  const action = shortcutAction(e);
+  if (!action) return;
+  switch (action.type) {
+    case "escape":
+      if (readingId.value) exitReading();
+      else if (query.value) { query.value = ""; (document.activeElement as HTMLElement)?.blur(); }
+      break;
+    case "focus-search": {
+      e.preventDefault();
+      const input = document.getElementById("search") as HTMLInputElement | null;
+      input?.focus();
+      input?.select();
+      break;
+    }
+    case "next": moveFocus(1); break;
+    case "prev": moveFocus(-1); break;
+    case "read": {
+      const hit = visible.value.find((h) => threadSlug(h.thread) === focusedSlug.value);
+      if (hit && !readingId.value) onRead(hit.thread.messages[0].id);
+      break;
+    }
+    case "theme": onCycleTheme(); break;
+    case "lang": lang.value = LANGS[action.index][0]; break;
+  }
+}
 
 onMounted(async () => {
   themeChoice.value = applyTheme();
   document.title = s.value.title;
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") exitReading();
-  });
+  document.addEventListener("keydown", onKeydown);
   window.addEventListener("hashchange", () => {
     const slug = parseThreadHash(location.hash);
     if (slug) showThread(slug);
@@ -153,6 +191,7 @@ onMounted(async () => {
       :strings="s"
       :reading="!!readingId"
       :flash="!!flashSlug && threadMatchesSlug(hit.thread, flashSlug)"
+      :focused="focusedSlug === threadSlug(hit.thread)"
       @read="onRead"
     />
     <p v-if="loaded && index && !visible.length">{{ s.empty }}</p>
@@ -161,6 +200,7 @@ onMounted(async () => {
   <footer>
     <div>© 2026 IMP-CAS Beam Feedback and Machine Protection Group · Ren Fei</div>
     <div>{{ s.disclaimer }}</div>
+    <div class="shortcuts">{{ s.shortcuts }}</div>
   </footer>
 </template>
 
@@ -173,4 +213,5 @@ h1 { font-size: 1.7rem; margin: 0 0 4px; letter-spacing: .02em; }
 footer { margin-top: 36px; border-top: 3px double var(--accent); padding-top: 16px;
   color: var(--muted); font-size: .88rem; }
 body.reading footer { display: none; }
+.shortcuts { margin-top: 8px; font-size: .82rem; }
 </style>

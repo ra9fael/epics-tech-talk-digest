@@ -13,6 +13,7 @@ const props = defineProps<{
   reading: boolean;
   highlights?: Record<string, number[]>;
   flash?: boolean;
+  focused?: boolean;
 }>();
 const emit = defineEmits<{ read: [id: string] }>();
 
@@ -55,7 +56,7 @@ async function copyLink() {
 </script>
 
 <template>
-  <section class="card" :id="`thread-${slug}`" :data-slug="slug" :class="{ flash }">
+  <section class="card" :id="`thread-${slug}`" :data-slug="slug" :class="{ flash, focused }">
     <span class="cardbtns">
       <button class="readbtn" @click="copyLink">
         {{ copied ? strings.copied : strings.copyLink }}
@@ -91,6 +92,7 @@ async function copyLink() {
   border-radius: 10px; padding: 20px 22px; margin: 0 0 18px;
   scroll-margin-top: 130px; transition: box-shadow .4s; }
 .card.flash { box-shadow: 0 0 0 2px var(--accent); }
+.card.focused { border-color: var(--accent); }
 .card h2 { font-size: 1.25rem; line-height: 1.45; margin: 0 0 6px; }
 .titlelink { color: inherit; }
 .titlelink:hover { text-decoration: underline; }
