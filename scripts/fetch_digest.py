@@ -69,6 +69,7 @@ Usage:
 """
 
 import hashlib
+import html
 import json
 import os
 import re
@@ -141,9 +142,30 @@ SIGNATURE_RE = re.compile(r"\n--+\s*\n.*$", re.S)
 WS_RE = re.compile(r"\s+")
 
 
+def strip_mhonarc_html(body: str) -> str:
+    """RSS description is a whole MHonArc HTML fragment, not plain text
+    (learned 2026-12-14: fallback summaries showed raw <!-- MHonArc -->
+    comments and header tables on the live site). Extract the message
+    body between MHonArc's markers, then reduce HTML to text."""
+    m = re.search(
+        r"<!--X-Body-of-Message-->(.*?)<!--X-Body-of-Message-End-->",
+        body, flags=re.S)
+    if m:
+        body = m.group(1)
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    body = re.sub(r"<(script|style)\b.*?</\1>", "", body, flags=re.S | re.I)
+    body = re.sub(r"<br\s*/?>", "\n", body, flags=re.I)
+    body = re.sub(r"</(p|li|tr|div|h[1-6])>", "\n", body, flags=re.I)
+    body = re.sub(r"<li\b[^>]*>", "- ", body, flags=re.I)
+    body = re.sub(r"<[^>]+>", "", body)
+    # Entities can be double-escaped in MHonArc output (&amp;#45;).
+    return html.unescape(html.unescape(body))
+
+
 def new_content(body: str) -> str:
     """Keep only what the author newly wrote: drop quoted lines, headers of
     forwarded copies, and signatures."""
+    body = strip_mhonarc_html(body)
     body = re.sub(r"_{20,}.*$", "", body, flags=re.S)  # Outlook divider
     lines = [ln for ln in body.splitlines() if not ln.lstrip().startswith(">")]
     text = "\n".join(lines)
@@ -215,8 +237,25 @@ def fetch_items(url: str = FULL_TEXT_RSS) -> list:
                       "+https://github.com/ra9fael/epics-tech-talk-digest)",
         "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8",
     })
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        raw = resp.read()
+    # ANL also flakes with transient 5xx (525 seen 2026-12-14); retry a
+    # few times before failing the daily run. 403 is not retried: that is
+    # the WAF, and hammering it will not change the answer.
+    raw = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = resp.read()
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code < 500 and exc.code != 429:
+                raise
+            if attempt == 3:
+                raise
+            time.sleep(5 * (attempt + 1))
+        except urllib.error.URLError:
+            if attempt == 3:
+                raise
+            time.sleep(5 * (attempt + 1))
     root = ET.fromstring(raw)
     items = []
     for it in root.iter("item"):
@@ -530,7 +569,11 @@ def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
         except AiError as exc:
             thread["ai_status"] = "fallback_error"
             stats["fallback"] += 1
-            print(f"AI fallback for {thread.get('thread', '?')!r}: {exc}",
+            # Include the provider's error body (never contains our key):
+            # a bare "HTTP 402" does not say whether it is balance or a
+            # key spending limit, and that distinction decides the fix.
+            detail = f" -- {exc.body[:300]}" if exc.body else ""
+            print(f"AI fallback for {thread.get('thread', '?')!r}: {exc}{detail}",
                   file=sys.stderr)
             if is_daily_limit_error(exc.status, exc.body):
                 daily_limit_hit = True
@@ -582,10 +625,17 @@ def run_pipeline(items: list, out_dir, date_str: str, env=None,
         except Exception:
             known = {}
     new_ids = []
+    updated_ids = []
     for m in items_to_messages(items):
         if m["id"] not in known:
             known[m["id"]] = m
             new_ids.append(m["id"])
+        elif known[m["id"]] != m:
+            # Same message, better extraction (e.g. HTML stripping fixed):
+            # refresh the stored copy so old junk does not live forever.
+            # Identical re-fetches compare equal, so this never churns.
+            known[m["id"]] = m
+            updated_ids.append(m["id"])
     messages_changed = write_json_deterministic(store_path, known)
 
     digest = build_digest(list(known.values()), date_str)
@@ -600,9 +650,11 @@ def run_pipeline(items: list, out_dir, date_str: str, env=None,
     (out_dir / "latest.json").write_text(
         json.dumps(digest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
-    print(f"{date_str}: {len(new_ids)} new, {digest['message_count']} stored, "
+    print(f"{date_str}: {len(new_ids)} new, {len(updated_ids)} refreshed, "
+          f"{digest['message_count']} stored, "
           f"{digest['thread_count']} threads -> {out_dir}")
     return {"digest": digest, "new_message_count": len(new_ids),
+            "updated_message_count": len(updated_ids),
             "messages_changed": messages_changed, "ai": stats}
 
 
@@ -627,6 +679,16 @@ def run_tests() -> int:
     assert classify("Survey - Challenges in AI/ML at Accelerators", "") == "Survey"
     assert "PVA/CA" in tag("Secure PVA end-to-end security", "embedded PVA/CA IOCs")
     assert new_content("> quoted\nReal new text\n-- \nSig") == "Real new text"
+    mhonarc = (
+        "<!-- MHonArc v2.6.18 -->\n<!--X-Subject: Hi -->\n"
+        "<table><tr><td><em>Subject</em>:</td><td><b>Hi</b></td></tr></table>\n"
+        "<!--X-Body-of-Message-->\n<p>Hello &amp; welcome &#x2014; "
+        "the motor homes correctly now.</p>\n<p>&gt; quoted old line</p>\n"
+        "<!--X-Body-of-Message-End-->\n<!--X-User-Footer-->\nfooter junk")
+    cleaned = new_content(mhonarc)
+    assert cleaned.startswith("Hello & welcome"), cleaned
+    assert "MHonArc" not in cleaned and "Subject" not in cleaned
+    assert "quoted old line" not in cleaned and "footer junk" not in cleaned
     d = build_digest(items_to_messages([{
         "id": "a", "title": "mrfioc2 2.8.0 released", "author": "X",
         "date": "Wed, 02 Dec 2026 14:48:31 GMT", "link": "https://example.invalid/1",
