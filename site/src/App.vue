@@ -25,6 +25,14 @@ const selMonth = ref<string | null>(null);
 const query = ref("");
 const readingId = ref<string | null>(null);
 const themeChoice = ref<ThemeChoice>("light");
+// Page width mode (narrow/medium/wide), remembered per browser.
+type WidthMode = "narrow" | "medium" | "wide";
+const widthMode = ref<WidthMode>("medium");
+function applyWidth(mode: WidthMode) {
+  widthMode.value = mode;
+  document.body.dataset.width = mode;
+  localStorage.setItem("epics-width", mode);
+}
 const flashSlug = ref<string | null>(null);
 const focusedSlug = ref<string | null>(null);
 const selStatus = ref<string | null>(null);
@@ -208,6 +216,14 @@ function onKeydown(e: KeyboardEvent) {
       break;
     }
     case "theme": onCycleTheme(); break;
+    case "page-up":
+      e.preventDefault();
+      window.scrollBy({ top: -window.innerHeight * 0.9, behavior: "smooth" });
+      break;
+    case "page-down":
+      e.preventDefault();
+      window.scrollBy({ top: window.innerHeight * 0.9, behavior: "smooth" });
+      break;
     case "lang": lang.value = LANGS[action.index][0]; break;
   }
 }
@@ -216,6 +232,8 @@ onMounted(async () => {
   lastVisit.value = parseLastVisit(localStorage.getItem(LAST_VISIT_KEY));
   localStorage.setItem(LAST_VISIT_KEY, new Date().toISOString());
   themeChoice.value = applyTheme();
+  const savedWidth = localStorage.getItem("epics-width");
+  applyWidth(savedWidth === "narrow" || savedWidth === "wide" ? savedWidth : "medium");
   document.title = s.value.title;
   document.addEventListener("keydown", onKeydown);
   window.addEventListener("hashchange", () => {
@@ -299,6 +317,13 @@ onMounted(async () => {
     <div>© 2026 IMP-CAS Beam Feedback and Machine Protection Group · Ren Fei</div>
     <div>{{ s.disclaimer }}</div>
     <div class="shortcuts">{{ s.shortcuts }}</div>
+    <div class="widthsel">
+      {{ s.widthLabel }}:
+      <button v-for="mode in (['narrow', 'medium', 'wide'] as const)" :key="mode"
+        :class="{ on: widthMode === mode }" @click="applyWidth(mode)">
+        {{ mode === "narrow" ? s.widthNarrow : mode === "wide" ? s.widthWide : s.widthMedium }}
+      </button>
+    </div>
     <VisitorCount :strings="s" />
   </footer>
 </template>
@@ -313,6 +338,13 @@ footer { margin-top: 36px; border-top: 3px double var(--accent); padding-top: 16
   color: var(--muted); font-size: .88rem; }
 body.reading footer { display: none; }
 .shortcuts { margin-top: 8px; font-size: .82rem; }
+.widthsel { margin-top: 8px; font-size: .85rem; display: flex; gap: 6px;
+  align-items: center; }
+.widthsel button { padding: 2px 11px; border: 1px solid var(--border);
+  border-radius: 999px; background: var(--surface); color: var(--muted);
+  cursor: pointer; font-size: .85rem; }
+.widthsel button.on { font-weight: 700; border-color: var(--accent);
+  color: var(--accent); }
 .datedivider { font-size: .95rem; color: var(--muted); margin: 22px 0 12px;
   border-bottom: 1px solid var(--border); padding-bottom: 4px; }
 .daytoggle { border: none; background: none; color: inherit; font: inherit;

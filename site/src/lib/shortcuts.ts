@@ -1,5 +1,5 @@
-// Keyboard shortcuts: / search, j/k move between threads, Enter read,
-// t theme, 1-7 language, Esc back. Never fire while typing in a field
+// Keyboard shortcuts: / search, j/k move between threads, u/d page
+// up/down, Enter read, b theme, 1-7 language, Esc back. Never fire while typing in a field
 // (Escape excepted) or with Ctrl/Meta/Alt held, so browser and IME
 // shortcuts keep working.
 export type ShortcutAction =
@@ -8,6 +8,8 @@ export type ShortcutAction =
   | { type: "prev" }
   | { type: "read" }
   | { type: "theme" }
+  | { type: "page-up" }
+  | { type: "page-down" }
   | { type: "lang"; index: number }
   | { type: "escape" };
 
@@ -44,8 +46,12 @@ export function shortcutAction(e: {
       const tag = (e.target as HTMLElement | null)?.tagName;
       return tag === "BUTTON" || tag === "A" ? null : { type: "read" };
     }
-    case "t":
+    case "b":
       return { type: "theme" };
+    case "u":
+      return { type: "page-up" };
+    case "d":
+      return { type: "page-down" };
     default:
       if (/^[1-7]$/.test(e.key)) return { type: "lang", index: Number(e.key) - 1 };
       return null;

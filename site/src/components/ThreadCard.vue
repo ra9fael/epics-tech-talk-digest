@@ -4,7 +4,7 @@ import type { Lang, Thread } from "../types";
 import type { UiStrings } from "../i18n";
 import { threadSlug, threadUrl } from "../lib/deeplink";
 import {
-  absoluteTime, cleanAuthor, dayKey, fullTime, participants, relativeTime,
+  cleanAuthor, dayKey, fullTime, participants, relativeTime,
 } from "../lib/time";
 import AuthorAvatar from "./AuthorAvatar.vue";
 import MessageChain from "./MessageChain.vue";
@@ -96,7 +96,7 @@ async function copyLink() {
         <strong>{{ cleanAuthor(first.author) }}</strong>
         {{ strings.startedBy }} ·
         <time :datetime="first.date" :title="fullTime(first.date, lang)">
-          {{ relativeTime(first.date, lang) }} · {{ absoluteTime(first.date, lang) }}
+          {{ relativeTime(first.date, lang) }}
         </time>
         · {{ fill(strings.msgCount, thread.messages.length) }}
         / {{ fill(strings.peopleCount, people.length) }}
@@ -106,7 +106,7 @@ async function copyLink() {
         <AuthorAvatar :author="last.author" small />
         <strong>{{ cleanAuthor(last.author) }}</strong> ·
         <time :datetime="last.date" :title="fullTime(last.date, lang)">
-          {{ relativeTime(last.date, lang) }} · {{ absoluteTime(last.date, lang) }}
+          {{ relativeTime(last.date, lang) }}
         </time>
       </span>
     </div>
@@ -141,8 +141,9 @@ async function copyLink() {
   scroll-margin-top: 130px; transition: box-shadow .4s; }
 .card.flash { box-shadow: 0 0 0 2px var(--accent); }
 .card.focused { border-color: var(--accent); }
-.cardhead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
-  color: var(--muted); font-size: .9rem; margin-bottom: 8px; padding-right: 170px; }
+.cardhead { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px;
+  color: var(--muted); font-size: .88rem; line-height: 1.45;
+  margin-bottom: 5px; padding-right: 150px; }
 .cardhead strong { color: var(--text); }
 .cardhead .latest { flex: 1 1 100%; display: flex; flex-wrap: wrap;
   align-items: center; gap: 4px 8px; }

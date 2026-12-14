@@ -23,5 +23,7 @@ a:hover{text-decoration:underline}
      padding:0 9px;margin-right:6px;font-size:.8rem}
 .notice{color:#b26a00;font-size:.9rem}
 html[data-theme="dark"] .notice{color:#e0a458}
+body[data-width="narrow"]{max-width:640px}
+body[data-width="wide"]{max-width:1080px}
 body.reading{max-width:680px;font-size:1.08rem;line-height:1.9}
 @media print{body{background:#fff;max-width:none}}
