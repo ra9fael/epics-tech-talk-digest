@@ -19,6 +19,14 @@
   ol.chain li{margin:6px 0}
   .outcome{margin-top:10px}
   .notice{color:#b26a00;font-size:.9rem}
+  nav.links{margin-top:32px;border-top:1px solid #ddd;padding-top:16px}
+  nav.links h2{font-size:1.1rem;margin:0 0 10px}
+  nav.links .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+  nav.links h3{font-size:.95rem;margin:0 0 6px}
+  nav.links ul{list-style:none;margin:0;padding:0}
+  nav.links li{margin:4px 0}
+  footer{margin-top:32px;border-top:1px solid #ddd;padding-top:16px;color:#666;font-size:.88rem}
+  @media(prefers-color-scheme:dark){nav.links,footer{border-color:#333}footer{color:#aaa}}
   @media(prefers-color-scheme:dark){.notice{color:#e0a458}}
 </style>
 </head>
@@ -27,6 +35,11 @@
 <p class="sub" id="sub">加载中…</p>
 <div class="langs" id="langs"></div>
 <main id="main"></main>
+<nav class="links" id="nav"></nav>
+<footer>
+  <div>© 2026 IMP-CAS Beam Feedback and Machine Protection Group · Ren Fei</div>
+  <div id="disclaimer"></div>
+</footer>
 <script>
 const LANGS = [["zh","中文"],["en","English"],["ja","日本語"],["ko","한국어"],["fr","Français"],["de","Deutsch"]];
 // Tier 0 (zh/en) and tier 1 (ja/ko/fr/de) get a full UI. Summaries come
@@ -34,31 +47,49 @@ const LANGS = [["zh","中文"],["en","English"],["ja","日本語"],["ko","한국
 // excerpt of the original mail, and the notice below says so in the
 // selected language -- switching language must never look like a no-op.
 const STRINGS = {
-  zh: {chain:"邮件链", title:"EPICS Tech-talk 每日简报", updated:"更新", topics:"个主题", messages:"封邮件", total:"共",
+  zh: {nav:"EPICS 导航", navOfficial:"官方", navLists:"邮件列表", navCode:"源码与资源", navAbout:"关于本站", disclaimer:"摘要由 AI 根据公开的 EPICS Tech-talk 存档生成；邮件原文版权归作者所有。本站为社区简报，非 EPICS 官方站点。", chain:"邮件链", title:"EPICS Tech-talk 每日简报", updated:"更新", topics:"个主题", messages:"封邮件", total:"共",
        originals:"原文见每条链接", outcome:"结论：", loading:"加载中…", empty:"暂无数据。",
        noData:"还没有数据：先手动 Run workflow 跑一次。",
        noAi:"AI 摘要暂不可用，以下为英文原文摘录。", mt:"机翻"},
-  en: {chain:"Message chain", title:"EPICS Tech-talk Daily Digest", updated:"updated", topics:"topics", messages:"messages", total:"",
+  en: {nav:"EPICS Links", navOfficial:"Official", navLists:"Mailing lists", navCode:"Code & resources", navAbout:"About this site", disclaimer:"Summaries are AI-generated from the public EPICS Tech-talk archive; original messages © their authors. This is a community digest, not an official EPICS site.", chain:"Message chain", title:"EPICS Tech-talk Daily Digest", updated:"updated", topics:"topics", messages:"messages", total:"",
        originals:"originals linked per message", outcome:"Outcome: ", loading:"Loading…", empty:"No data yet.",
        noData:"No data yet: run the workflow once manually.",
        noAi:"AI summary unavailable; showing an excerpt of the original English mail.", mt:"machine translation"},
-  ja: {chain:"メールチェーン", title:"EPICS Tech-talk デイリーダイジェスト", updated:"更新", topics:"件のトピック", messages:"件のメール", total:"全",
+  ja: {nav:"EPICS リンク", navOfficial:"公式", navLists:"メーリングリスト", navCode:"ソースと資料", navAbout:"このサイトについて", disclaimer:"要約は公開 EPICS Tech-talk アーカイブから AI が生成しています。原文の著作権は各著者に帰属します。本サイトはコミュニティによるダイジェストで、EPICS 公式サイトではありません。", chain:"メールチェーン", title:"EPICS Tech-talk デイリーダイジェスト", updated:"更新", topics:"件のトピック", messages:"件のメール", total:"全",
        originals:"原文は各リンク先", outcome:"結論：", loading:"読み込み中…", empty:"データがありません。",
        noData:"まだデータがありません：ワークフローを一度手動実行してください。",
        noAi:"AI 要約は利用できません。以下は英語原文の抜粋です。", mt:"機械翻訳"},
-  ko: {chain:"메일 체인", title:"EPICS Tech-talk 일일 다이제스트", updated:"업데이트", topics:"개 주제", messages:"개 메일", total:"총",
+  ko: {nav:"EPICS 링크", navOfficial:"공식", navLists:"메일링 리스트", navCode:"소스 및 자료", navAbout:"이 사이트 소개", disclaimer:"요약은 공개 EPICS Tech-talk 아카이브를 바탕으로 AI가 생성합니다. 원문 저작권은 각 작성자에게 있습니다. 이 사이트는 커뮤니티 다이제스트이며 EPICS 공식 사이트가 아닙니다.", chain:"메일 체인", title:"EPICS Tech-talk 일일 다이제스트", updated:"업데이트", topics:"개 주제", messages:"개 메일", total:"총",
        originals:"원문은 각 링크 참조", outcome:"결론: ", loading:"로딩 중…", empty:"데이터가 없습니다.",
        noData:"아직 데이터가 없습니다: 워크플로를 한 번 수동 실행하세요.",
        noAi:"AI 요약을 사용할 수 없어 영어 원문 발췌를 표시합니다.", mt:"기계 번역"},
-  fr: {chain:"Chaîne de messages", title:"EPICS Tech-talk — Résumé quotidien", updated:"mis à jour le", topics:"sujets", messages:"messages", total:"",
+  fr: {nav:"Liens EPICS", navOfficial:"Officiel", navLists:"Listes de diffusion", navCode:"Code et ressources", navAbout:"À propos de ce site", disclaimer:"Les résumés sont générés par IA à partir des archives publiques EPICS Tech-talk ; les messages originaux appartiennent à leurs auteurs. Ceci est un résumé communautaire, pas un site officiel EPICS.", chain:"Chaîne de messages", title:"EPICS Tech-talk — Résumé quotidien", updated:"mis à jour le", topics:"sujets", messages:"messages", total:"",
        originals:"originaux liés à chaque message", outcome:"Conclusion : ", loading:"Chargement…", empty:"Aucune donnée.",
        noData:"Aucune donnée : lancez le workflow une fois manuellement.",
        noAi:"Résumé IA indisponible ; extrait du courriel original en anglais ci-dessous.", mt:"traduction automatique"},
-  de: {chain:"Nachrichtenverlauf", title:"EPICS Tech-talk Tagesdigest", updated:"aktualisiert", topics:"Themen", messages:"Nachrichten", total:"",
+  de: {nav:"EPICS-Links", navOfficial:"Offiziell", navLists:"Mailinglisten", navCode:"Code & Ressourcen", navAbout:"Über diese Seite", disclaimer:"Die Zusammenfassungen werden per KI aus dem öffentlichen EPICS-Tech-talk-Archiv erstellt; die Originalnachrichten gehören ihren Autoren. Dies ist ein Community-Digest, keine offizielle EPICS-Seite.", chain:"Nachrichtenverlauf", title:"EPICS Tech-talk Tagesdigest", updated:"aktualisiert", topics:"Themen", messages:"Nachrichten", total:"",
        originals:"Originale je Nachricht verlinkt", outcome:"Ergebnis: ", loading:"Laden…", empty:"Keine Daten.",
        noData:"Noch keine Daten: Workflow einmal manuell ausführen.",
        noAi:"KI-Zusammenfassung nicht verfügbar; unten ein Auszug aus der englischen Originalmail.", mt:"maschinelle Übersetzung"},
 };
+const NAV = [
+  ["navOfficial", [
+    ["EPICS Controls", "https://epics-controls.org"],
+    ["EPICS Documentation", "https://docs.epics-controls.org/en/latest/index.html"],
+    ["EPICS at Argonne (APS)", "https://epics.anl.gov/"],
+  ]],
+  ["navLists", [
+    ["Tech-talk archive", "https://epics.anl.gov/tech-talk/"],
+    ["Tech-talk subscribe (Mailman)", "https://mailman.aps.anl.gov/mailman/listinfo/tech-talk"],
+  ]],
+  ["navCode", [
+    ["epics-base (GitHub)", "https://github.com/epics-base/epics-base"],
+    ["awesome-epics", "https://github.com/jacomago/awesome-epics"],
+  ]],
+  ["navAbout", [
+    ["Source code (GitHub)", "https://github.com/ra9fael/epics-tech-talk-digest"],
+  ]],
+];
 let lang = "zh", digest = null;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const S = () => STRINGS[lang] || STRINGS.en;
@@ -74,6 +105,12 @@ function render(){
   document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
   document.title = s.title;
   document.getElementById("title").textContent = s.title;
+  document.getElementById("disclaimer").textContent = s.disclaimer;
+  document.getElementById("nav").innerHTML =
+    `<h2>${esc(s.nav)}</h2><div class="groups">` + NAV.map(([key, links]) =>
+      `<div><h3>${esc(s[key])}</h3><ul>` +
+      links.map(([label, url]) => `<li><a href="${esc(url)}">${esc(label)}</a></li>`).join("") +
+      `</ul></div>`).join("") + `</div>`;
   document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
   if (!digest) { document.getElementById("sub").textContent = s.loading; return; }
   document.getElementById("sub").textContent =

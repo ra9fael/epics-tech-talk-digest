@@ -1,5 +1,11 @@
 # EPICS Tech-talk 每日简报 — $0 自动化 starter kit
 
+© 2026 IMP-CAS Beam Feedback and Machine Protection Group · Ren Fei
+
+Summaries are AI-generated from the public EPICS Tech-talk archive;
+original messages © their authors. This is a community digest, not an
+official EPICS site. Live site: https://ra9fael.github.io/epics-tech-talk-digest/
+
 针对 Ren 最后一个问题做的：做网页到底要不要花钱买服务器、域名、token？
 答案是这套可以做到 **$0**，下面就是能直接用的东西，不只是方案。
 2026-12-13 又加上了 SandBase 免费 DeepSeek 摘要选项，AI token 也可以是 $0。
