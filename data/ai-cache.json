@@ -1,1 +1,338 @@
-{}
+{
+  "3dc22ca49ff8d36cc17b1e08a7637a9c9c02a42894379635a6872c4935fbbf17": {
+    "category": "Announcement",
+    "generated_at": "2026-12-14T16:10:01.882820+00:00",
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": "Fix work has started; no completed fix or final resolution is stated.",
+    "status": "action_required",
+    "summary": {
+      "de": "Ein bestätigter CA-Nachrichtenverarbeitungsfehler mit Sicherheitsauswirkungen betrifft EPICS Base ab Version 3.16.1. Eine empfangene CA-Nachricht mit einem size-Feld zwischen 0xFFFFFFE0 und 0xFFFFFFE7 einschließlich kann auf den Pfaden zur automatischen Puffer-Neuzuweisung von RSRV oder libca einen Integer-Überlauf und Pufferüberlauf verursachen. Eine Konfigurationsumgehung besteht darin, $EPICS_CA_AUTO_ARRAY_BYTES=NO zu setzen und $EPICS_CA_MAX_ARRAY_BYTES passend für die Anwendung zu setzen; die Arbeit an einer Korrektur hat begonnen.",
+      "en": "A confirmed CA message-processing bug with security implications affects EPICS Base beginning with version 3.16.1. A received CA message with a size field between 0xFFFFFFE0 and 0xFFFFFFE7 inclusive can cause an integer overflow and buffer overrun on RSRV or libca automatic buffer reallocation paths. A configuration workaround is to set $EPICS_CA_AUTO_ARRAY_BYTES=NO and set $EPICS_CA_MAX_ARRAY_BYTES appropriately; fix work has started.",
+      "fr": "Un bug confirmé de traitement des messages CA avec implications de sécurité affecte EPICS Base à partir de la version 3.16.1. Un message CA reçu dont le champ de taille est compris entre 0xFFFFFFE0 et 0xFFFFFFE7 inclus peut provoquer un dépassement d'entier et un débordement de tampon sur les chemins de réallocation automatique de tampon de RSRV ou libca. Un contournement par configuration consiste à définir $EPICS_CA_AUTO_ARRAY_BYTES=NO puis $EPICS_CA_MAX_ARRAY_BYTES à une valeur appropriée ; le travail sur un correctif a commencé.",
+      "ja": "セキュリティ影響のある CA メッセージ処理の不具合が確認され、EPICS Base 3.16.1 以降が影響します。受信した CA メッセージの size フィールドが 0xFFFFFFE0 から 0xFFFFFFE7（両端含む）の場合、RSRV または libca の自動バッファ再割り当て経路で整数オーバーフローとバッファオーバーランを引き起こす可能性があります。回避策は $EPICS_CA_AUTO_ARRAY_BYTES=NO を設定し、アプリケーションに適した $EPICS_CA_MAX_ARRAY_BYTES を設定することで、修正作業は開始されています。",
+      "ko": "보안 영향이 있는 CA 메시지 처리 버그가 확인되었으며 EPICS Base 3.16.1부터 영향을 받습니다. 수신된 CA 메시지의 size 필드가 0xFFFFFFE0부터 0xFFFFFFE7(포함) 사이이면 RSRV 또는 libca의 자동 버퍼 재할당 경로에서 정수 오버플로와 버퍼 오버런이 발생할 수 있습니다. 회피 방법은 $EPICS_CA_AUTO_ARRAY_BYTES=NO를 설정하고 애플리케이션에 맞는 $EPICS_CA_MAX_ARRAY_BYTES를 설정하는 것이며, 수정 작업은 시작되었습니다.",
+      "zh": "已确认一个具有安全影响的 CA 消息处理缺陷，影响从 3.16.1 开始的 EPICS Base。接收到的 CA 消息若 size 字段在 0xFFFFFFE0 到 0xFFFFFFE7（含）之间，可能在 RSRV 或 libca 的自动缓冲区重分配路径上导致整数溢出和缓冲区越界。可通过设置 $EPICS_CA_AUTO_ARRAY_BYTES=NO 并按应用设置合适的 $EPICS_CA_MAX_ARRAY_BYTES 来规避；修复工作已开始。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de"
+    ],
+    "tags": [
+      "EPICS Base",
+      "CA",
+      "security",
+      "buffer overflow",
+      "workaround"
+    ]
+  },
+  "5d42a713c33461e5613725dab0f140f51a7e369c24ad76e892db7fb2498ef493": {
+    "category": "Question",
+    "generated_at": "2026-12-14T16:08:37.271129+00:00",
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": "State-I interrupt-based updates are not implemented for this register; event counter or SCAN polling is suggested, with no fix or final confirmation stated.",
+    "status": "answered",
+    "summary": {
+      "de": "Ein Nutzer bat um Hilfe bei der Konfiguration von UnivIn in mrfioc2s evr-mtca-300u.uv.db für MTCA-EVR-300u und EVRTM-300. Gabriel Fedel reproduzierte das Setup und stellte fest, dass State-I nicht wie erwartet aktualisiert wird; später erklärte er, dass der device support keine interruptbasierte Aktualisierung für diesen Wert implementiert und mrf dies für dieses Register nicht unterstützt. Er empfiehlt den event counter (EvtDCnt-I) oder Polling per SCAN und weist darauf hin, dass Pulse kürzer als 100 ms verpasst werden können; eine Korrektur oder abschließende Bestätigung wird nicht genannt.",
+      "en": "A user asked for help configuring UnivIn in mrfioc2's evr-mtca-300u.uv.db for MTCA-EVR-300u and EVRTM-300. Gabriel Fedel reproduced the setup and found State-I does not update as expected; he later explained that device support does not implement interrupt-based updates for that value and that mrf does not support it for that register. He suggests using the event counter (EvtDCnt-I) or polling via SCAN, noting pulses shorter than 100 ms may still be missed; no fix or final confirmation is stated.",
+      "fr": "Un utilisateur a demandé de l'aide pour configurer UnivIn dans evr-mtca-300u.uv.db de mrfioc2 pour piloter MTCA-EVR-300u et EVRTM-300. Gabriel Fedel a reproduit la configuration et constaté que State-I ne se met pas à jour comme prévu ; il a ensuite expliqué que le device support n'implémente pas de mise à jour par interruption pour cette valeur et que le mrf ne le prend pas en charge pour ce registre. Il suggère d'utiliser l'event counter (EvtDCnt-I) ou un polling via SCAN, en notant que les impulsions plus courtes que 100 ms peuvent être manquées ; aucun correctif ni confirmation finale n'est indiqué.",
+      "ja": "ユーザーが mrfioc2 の evr-mtca-300u.uv.db で UnivIn を設定し、MTCA-EVR-300u と EVRTM-300 を制御する方法を質問しました。Gabriel Fedel は同じ構成を再現し、State-I が期待通り更新されないことを確認し、その値の device support が割り込みベースの更新を実装しておらず、mrf もそのレジスタでは対応していないと説明しました。event counter（EvtDCnt-I）か SCAN によるポーリングを提案し、100 ms 未満のパルスは取りこぼす可能性があるとしていますが、修正や最終確認は述べられていません。",
+      "ko": "사용자가 mrfioc2의 evr-mtca-300u.uv.db에서 UnivIn을 설정해 MTCA-EVR-300u와 EVRTM-300을 제어하는 방법을 질문했습니다. Gabriel Fedel은 같은 구성을 재현해 State-I가 예상대로 업데이트되지 않음을 확인했고, 해당 값의 device support가 인터럽트 기반 업데이트를 구현하지 않았으며 mrf도 그 레지스터에서 이를 지원하지 않는다고 설명했습니다. event counter(EvtDCnt-I) 또는 SCAN 폴링을 권장하며 100 ms보다 짧은 펄스는 놓칠 수 있다고 했지만, 수정이나 최종 확인은 언급되지 않았습니다.",
+      "zh": "有用户询问如何配置 mrfioc2 的 evr-mtca-300u.uv.db 中的 UnivIn，用于控制 MTCA-EVR-300u 和 EVRTM-300。Gabriel Fedel 复现后确认 State-I 未按预期更新，并解释该值的 device support 未实现基于中断的更新，且 mrf 对该寄存器不支持此方式。他建议使用 event counter（EvtDCnt-I）或通过 SCAN 轮询，但短于 100 ms 的脉冲仍可能漏掉；未说明修复或最终确认。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de"
+    ],
+    "tags": [
+      "mrfioc2",
+      "EVR",
+      "MTCA",
+      "State-I",
+      "event counter"
+    ]
+  },
+  "6ea37d66c84fd3f2c4421b2a5cf744de8d6681a2a76a2f5e37338c09cd2a061a": {
+    "category": "Question",
+    "generated_at": "2026-12-14T16:06:28.621819+00:00",
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": "No answer or conclusion is stated in the provided text.",
+    "status": "open",
+    "summary": {
+      "de": "David Dudley fragt nach dem Device-Driver-Reporting für einen SPI device driver. Er bemerkt, dass Record-Typen wie ai, ao, bi, bo, mbbi und mbbo eine 'report'-Routine in ihren dset-Definitionen haben, die drvet-Definition ebenfalls eine report-Routine besitzt und dbior offenbar die report-Routine aus drvet aufruft. Er fragt, wie oder ob er auf die für den Record-Typ definierte report-Routine zugreifen kann und ob es überhaupt einen Grund gibt, sich darum zu kümmern.",
+      "en": "David Dudley asks about device driver reporting for an SPI device driver. He notes that record types such as ai, ao, bi, bo, mbbi, and mbbo have a 'report' routine in their dset definitions, while the drvet definition also has a report routine, and dbior appears to call the drvet report. He asks how or whether he can access the report routine defined for the record type, and whether there is any reason to bother.",
+      "fr": "David Dudley pose une question sur le reporting des device drivers pour un SPI device driver. Il remarque que les record types tels que ai, ao, bi, bo, mbbi et mbbo ont une routine 'report' dans leurs définitions dset, que la définition drvet a aussi une routine report, et que dbior semble appeler le report de drvet. Il demande comment ou s'il peut accéder à la routine report définie pour le record type, et s'il y a une raison de s'en préoccuper.",
+      "ja": "David Dudley が SPI device driver の device driver reporting について質問している。ai、ao、bi、bo、mbbi、mbbo などの record type の dset 定義には 'report' routine があり、drvet 定義にも report routine があり、dbior は drvet の report を呼ぶように見えると述べている。record type 用に定義した report routine にどうやって、またはアクセスできるのか、そもそも気にする理由があるのかを尋ねている。",
+      "ko": "David Dudley가 SPI device driver의 device driver reporting에 대해 질문한다. 그는 ai, ao, bi, bo, mbbi, mbbo 등의 record type dset 정의에 'report' routine이 있고, drvet 정의에도 report routine이 있으며, dbior가 drvet의 report를 호출하는 것으로 보인다고 언급한다. 그는 record type에 정의한 report routine에 어떻게 접근할 수 있는지, 또는 접근할 수 있는지와 굳이 신경 쓸 이유가 있는지를 묻는다.",
+      "zh": "David Dudley 询问 SPI device driver 的设备驱动报告问题。他指出 ai、ao、bi、bo、mbbi、mbbo 等 record type 的 dset 定义中有 'report' routine，drvet 定义中也有 report routine，而 dbior 似乎会调用 drvet 中的 report。他问如何或能否访问为 record type 定义的 report routine，以及是否有必要这样做。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de"
+    ],
+    "tags": [
+      "device driver",
+      "dset",
+      "drvet",
+      "dbior",
+      "report routine"
+    ]
+  },
+  "75d265dc889fc4e0b127ce81f24749f3028fb376b5d4e3e4594f568c20b6715d": {
+    "category": "Question",
+    "generated_at": "2026-12-14T16:05:24.308543+00:00",
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": "Not stated; Mark Rivers asked whether Andor was contacted and what they said, but no reply or resolution appears in the thread.",
+    "status": "open",
+    "summary": {
+      "de": "Ein Nutzer meldet, dass eine Andor-DV440-Frame-Transfer-CCD ein gutes Bild liefert und etwa 9 s später das nächste Frame leer ist; schlechte Frames zeigen nur Ausleserauschen, während Hotpixel und Spalten-Fixmuster gleich bleiben, und starkes Licht erzeugt kein Signal. Ein Power-Cycle der Kühlbox und des PC/CCI-010 half nicht, doch die Kamera erholte sich am selben Tag kurzzeitig von selbst. Mark Rivers fragte, ob Andor kontaktiert wurde und was sie geantwortet haben; eine Antwort oder Lösung wird nicht genannt.",
+      "en": "A user reports an Andor DV440 frame-transfer CCD that produces a good image and then an empty next frame about 9 s later; bad frames show only read noise while hot pixels and column fixed pattern remain, and strong light produces no signal. Power cycling the cooling box and PC/CCI-010 did not help, though the camera recovered briefly on its own. Mark Rivers asked whether Andor had been contacted and what they said; no answer or resolution is stated.",
+      "fr": "Un utilisateur signale qu’un CCD à transfert de trame Andor DV440 produit une image correcte puis, environ 9 s plus tard, une trame vide ; les mauvaises trames ne montrent que le bruit de lecture, tandis que les pixels chauds et la structure fixe en colonnes restent identiques, et une forte illumination ne produit aucun signal. La mise hors tension puis sous tension du boîtier de refroidissement et du PC/CCI-010 n’a rien changé, mais la caméra s’est brièvement rétablie d’elle-même plus tôt dans la journée. Mark Rivers a demandé si Andor avait été contacté et ce qu’ils avaient répondu ; aucune réponse ni conclusion n’est indiquée.",
+      "ja": "ユーザーが、Andor DV440 フレームトランスファー CCD で正常な画像の約 9 秒後に次のフレームが空になる問題を報告しており、不良フレームは読み出しノイズのみだがホットピクセルと列固定パターンは正常フレームと同じで、強い光でも信号が出ない。冷却ボックスと PC/CCI-010 の電源再投入は効かず、当日一度だけ自然に短時間復帰した。Mark Rivers は Andor に問い合わせたか、回答は何かと尋ねているが、回答や解決は示されていない。",
+      "ko": "사용자가 Andor DV440 프레임 전송 CCD에서 정상 이미지 후 약 9초 뒤 다음 프레임이 비어 버리는 문제를 보고했다. 불량 프레임은 읽기 잡음만 보이지만 핫 픽셀과 열 고정 패턴은 정상 프레임과 같고, 강한 빛에도 신호가 생기지 않는다. 냉각 박스와 PC/CCI-010 전원 재인가는 효과가 없었고 카메라는 당일 잠시 스스로 복구되었으며, Mark Rivers가 Andor에 문의했는지와 답변을 물었지만 답변이나 해결은 제시되지 않았다.",
+      "zh": "用户报告 Andor DV440 帧转移 CCD 在一帧正常图像后，约 9 秒后的下一帧变为空图；坏帧只有读出噪声，但热像素和列固定图案仍与好帧一致，强光也没有产生信号。冷却箱和 PC/CCI-010 断电重启均无效，不过相机当天曾自行短暂恢复。Mark Rivers 询问是否联系过 Andor 以及对方如何答复；线程中未给出答复或结论。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de"
+    ],
+    "tags": [
+      "Andor DV440",
+      "frame-transfer CCD",
+      "CCI-010",
+      "readout",
+      "Tech-talk"
+    ]
+  },
+  "9e06e9a67711c60fb514a313a81cfe34c66255ff7b851aef607fe785b949dfc7": {
+    "category": "Question",
+    "generated_at": "2026-12-14T16:11:38.228723+00:00",
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": "No confirmed resolution is stated; Tim Mooney suggested adding parentheses around terms in the x?y:z expressions.",
+    "status": "open",
+    "summary": {
+      "de": "David Dudley fragte auf Tech-talk nach einem calc-field-Ausdruck eines calcout record, mit dem ein Byte-Wert durch Verdoppeln/Halbieren von A zwischen 1→128→1 hin- und hergeschoben werden soll, aber der IOC akzeptierte den Ausdruck nicht. Tim Mooney antwortete mit dem Vorschlag, Klammern um die Terme in den x?y:z-Ausdrücken zu setzen, und bemerkte, dass er die Parsing-Logik dieses Operators nie ganz richtig hinbekommen habe. Ein bestätigtes Ergebnis oder ein final funktionierender Ausdruck wird nicht genannt.",
+      "en": "David Dudley asked on Tech-talk about a calcout record calc field expression intended to slide a byte value 1→128→1 by doubling/halving A, but the IOC did not accept the expression. Tim Mooney replied suggesting parentheses around the terms in the x?y:z expressions, noting he never got that operator's parsing completely right. No confirmed resolution or final working expression is stated.",
+      "fr": "David Dudley a demandé sur Tech-talk au sujet d'une expression calc field d'un calcout record visant à faire aller-retour une valeur d'octet 1→128→1 en doublant/réduisant A, mais l'IOC n'acceptait pas l'expression. Tim Mooney a répondu en suggérant de mettre des parenthèses autour des termes des expressions x?y:z, précisant qu'il n'avait jamais complètement réussi l'analyse syntaxique de cet opérateur. Aucune résolution confirmée ni expression finale fonctionnelle n'est indiquée.",
+      "ja": "David Dudley さんは Tech-talk で、A を倍増/半減してバイト値を 1→128→1 と往復させる calcout record の calc field 式について質問しましたが、IOC はその式を受け付けませんでした。Tim Mooney さんは x?y:z 式の各項を括弧で囲むことを提案し、この演算子の構文解析を完全には正しくできたことがないと述べています。確定した解決や最終的な動作する式は示されていません。",
+      "ko": "David Dudley는 Tech-talk에서 A를 두 배/절반으로 바꿔 바이트 값을 1→128→1로 왕복시키려는 calcout record의 calc field 식을 질문했지만 IOC가 그 식을 받아들이지 않았습니다. Tim Mooney는 x?y:z 식의 각 항을 괄호로 묶어 보라고 제안하며, 이 연산자의 파싱을 완전히 맞춘 적이 없다고 말했습니다. 확인된 해결책이나 최종 동작 식은 제시되지 않았습니다.",
+      "zh": "David Dudley 在 Tech-talk 询问 calcout record 的 calc field 表达式，想通过将 A 加倍/减半让字节值按 1→128→1 滑动，但 IOC 不接受该表达式。Tim Mooney 回复建议在 x?y:z 表达式的各项外加括号，并说他从未把该运算符的解析完全弄对。邮件中没有说明已确认的解决结果或最终可用表达式。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de"
+    ],
+    "tags": [
+      "calcout",
+      "CALC",
+      "x?y:z",
+      "IOC"
+    ]
+  },
+  "ac990c46a5954ae58914e6a5f450ccee03fd69630d1e3897d992d678363658a0": {
+    "category": "Release",
+    "generated_at": "2026-12-14T16:09:25.535635+00:00",
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": "No decision or merged Ethernet support is stated; Abdalla said he hopes to prepare a version of the asynPortDriver-based driver soon.",
+    "status": "open",
+    "summary": {
+      "de": "Gabriel Fedel kündigte mrfioc2 2.8.0 an, nannte Quellcode-/Dokumentationslinks, Korrekturen und neue Funktionen, teils für die neueste mrf-Firmware, und bat Fork-Besitzer, Pull Requests upstream zu öffnen. Abdalla Ahmad fragte, ob Unterstützung für die Ethernet-Schnittstelle von MRF-Hardware geplant sei; Gabriel listete die derzeit unterstützte Hardware auf und sagte, eine Integration wäre gut, aber ESS habe keine Hardware zum Testen. Abdalla erklärte, sein asynPortDriver-basierter Ethernet-Treiber steuere VME-EVG-230 und VME-EVR-230RF mit Standard-Firmware (nicht MRM), funktioniere gut, benötige aber kleinere Politur, und er hoffe, bald eine Version vorzubereiten.",
+      "en": "Gabriel Fedel announced mrfioc2 2.8.0, listing source/docs and noting fixes and new features including some for the latest mrf firmware, and asked fork owners to open upstream pull requests. Abdalla Ahmad asked whether MRF hardware Ethernet interface support is planned; Gabriel listed currently supported hardware and said Ethernet support would be good to integrate but ESS has no hardware to test it. Abdalla said their asynPortDriver-based Ethernet driver controls VME-EVG-230 and VME-EVR-230RF with standard firmware (not MRM), works well but needs minor polishing, and they hope to prepare a version soon.",
+      "fr": "Gabriel Fedel a annoncé la sortie de mrfioc2 2.8.0, avec les liens source/documentation, des correctifs et nouvelles fonctionnalités dont certains pour le dernier firmware mrf, et a demandé aux détenteurs de forks d’ouvrir des pull requests upstream. Abdalla Ahmad a demandé si la prise en charge de l’interface Ethernet du matériel MRF était prévue ; Gabriel a listé le matériel actuellement pris en charge et indiqué qu’intégrer cette prise en charge serait utile, mais qu’ESS n’a pas de matériel pour la tester. Abdalla a précisé que son pilote Ethernet basé sur asynPortDriver contrôle des VME-EVG-230 et VME-EVR-230RF en firmware standard (pas MRM), fonctionne bien mais nécessite quelques finitions, et qu’il espère préparer une version bientôt.",
+      "ja": "Gabriel Fedel は mrfioc2 2.8.0 のリリースを発表し、ソースとドキュメントへのリンク、最新 mrf firmware 向けを含む修正・新機能、fork 所有者への upstream pull request 依頼を述べた。Abdalla Ahmad は MRF ハードウェアの Ethernet インターフェース対応予定を質問し、Gabriel は対応ハードウェア一覧を示して統合は望ましいが ESS にテスト用ハードウェアがないと回答した。Abdalla は asynPortDriver ベースの Ethernet ドライバで VME-EVG-230 と VME-EVR-230RF（標準 firmware、MRM ではない）を制御しており、ほぼ動作するが微調整が必要で、近く版を準備したいと述べた。",
+      "ko": "Gabriel Fedel이 mrfioc2 2.8.0 릴리스를 발표하며 소스/문서 링크, 최신 mrf firmware용 수정 및 새 기능, fork 사용자에게 upstream pull request를 요청했다. Abdalla Ahmad는 MRF 하드웨어의 Ethernet 인터페이스 지원 계획을 물었고, Gabriel은 현재 지원 하드웨어 목록을 제시하며 통합은 좋지만 ESS에는 테스트할 하드웨어가 없다고 답했다. Abdalla는 asynPortDriver 기반 Ethernet 드라이버로 VME-EVG-230과 VME-EVR-230RF(표준 firmware, MRM 아님)를 제어하며 잘 동작하지만 약간의 다듬기가 필요해 곧 버전을 준비하겠다고 말했다.",
+      "zh": "Gabriel Fedel 宣布 mrfioc2 2.8.0 发布，提供源码和文档链接，称该版本包含修复和新功能（部分面向最新 mrf firmware），并请仍有 fork 的用户向上游提交 pull request。Abdalla Ahmad 询问是否计划支持 MRF 硬件的以太网接口；Gabriel 列出当前支持的硬件，表示集成以太网支持会很好，但 ESS 没有硬件可测试。Abdalla 表示其基于 asynPortDriver 的以太网驱动控制 VME-EVG-230 和 VME-EVR-230RF（标准 firmware，非 MRM），运行良好但需少量完善，希望尽快准备一个版本。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de"
+    ],
+    "tags": [
+      "mrfioc2",
+      "release",
+      "MRF",
+      "ethernet",
+      "asynPortDriver",
+      "VME-EVG-230",
+      "VME-EVR-230RF"
+    ]
+  },
+  "bae407b61ef41b1406490b430ed62dd16159f2b83b8d5e65a3c5a90e2de6c88d": {
+    "category": "Question",
+    "generated_at": "2026-12-14T16:07:02.780699+00:00",
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": "No final conclusion was stated; Greg White invited Sandeep to join the Secure EPICS collaboration and noted that several questions remain evolving.",
+    "status": "open",
+    "summary": {
+      "de": "Sandeep Bharade fragt, auf welcher Ebene TLS für End-to-End-Sicherheit mit eingebetteten PVA/CA-IOCs in PARAS implementiert werden sollte, einschließlich Gateway-Terminierung, Interoperabilität mit Secure PVAccess, CA-Einschränkungen und TLS auf Mikrocontroller-Klasse-Zielen. Greg White antwortet, dass TLS-Terminierung am Gateway eine standortspezifische Entscheidung ist, Endpoint-Identität derzeit nicht durchgereicht werden kann und Interoperabilität die Implementierung desselben SPVA-Protokolls und Zertifikatsmanagements erfordert; die SPVA-Spezifikation ist noch ein Entwurf. Er erwähnt ein CA-Transcoding-Gateway, bezeichnet Mikrocontroller-TLS-Erfahrung als offene Frage und lädt Sandeep zur Secure-EPICS-Kollaboration ein.",
+      "en": "Sandeep Bharade asks where TLS should be implemented for end-to-end security with embedded PVA/CA IOCs in PARAS, covering gateway termination, interoperability with Secure PVAccess, CA restrictions, and TLS on microcontroller-class targets. Greg White replies that gateway TLS termination is a site-specific decision, endpoint identity passthrough is not currently available, and interoperability requires implementing the same SPVA protocol and certificate management; the SPVA specification is still a draft. He notes a CA transcoding gateway exists, says microcontroller TLS experience is an open question, and invites Sandeep to join the Secure EPICS collaboration.",
+      "fr": "Sandeep Bharade demande où implémenter TLS pour une sécurité de bout en bout avec des IOC PVA/CA embarqués dans PARAS, en abordant la terminaison au gateway, l’interopérabilité avec Secure PVAccess, les restrictions CA et TLS sur des cibles de classe microcontrôleur. Greg White répond que la terminaison TLS au gateway est une décision propre à chaque site, que le passage de l’identité des endpoints n’est pas disponible actuellement, et que l’interopérabilité exige d’implémenter le même protocole SPVA et la même gestion des certificats ; la spécification SPVA reste un brouillon. Il signale qu’un gateway de transcodage CA existe, que l’expérience TLS sur microcontrôleur reste une question ouverte, et invite Sandeep à rejoindre la collaboration Secure EPICS.",
+      "ja": "Sandeep Bharade は、PARAS の組み込み PVA/CA IOC でエンドツーエンドのセキュリティを実現するため TLS をどの層に実装すべきか、ゲートウェイ終端、Secure PVAccess との相互運用、CA の制限、マイコン級ターゲットでの TLS を含めて質問しています。Greg White は、ゲートウェイでの TLS 終端はサイトごとの判断であり、現時点ではエンドポイント ID のパススルーはできないと回答し、相互運用には同じ SPVA プロトコルと証明書管理の実装が必要で、SPVA 仕様はまだドラフトだと述べています。さらに CA トランスコーディングゲートウェイの存在に触れ、マイコンでの TLS 経験は未解決の問いであるとし、Sandeep を Secure EPICS コラボレーションに招待しています。",
+      "ko": "Sandeep Bharade는 PARAS의 임베디드 PVA/CA IOC에서 종단 간 보안을 위해 TLS를 어느 계층에 구현해야 하는지 묻고, 게이트웨이 종단, Secure PVAccess와의 상호운용성, CA 제한, 마이크로컨트롤러급 대상에서의 TLS를 다룹니다. Greg White는 게이트웨이에서의 TLS 종단은 사이트별 결정이며 현재 엔드포인트 ID 전달은 불가능하고, 상호운용성에는 동일한 SPVA 프로토콜과 인증서 관리 구현이 필요하며 SPVA 사양은 아직 초안이라고 답합니다. 그는 CA 트랜스코딩 게이트웨이가 존재한다고 언급하고, 마이크로컨트롤러 TLS 경험은 미해결 질문이라며 Sandeep을 Secure EPICS 협업에 초대합니다.",
+      "zh": "Sandeep Bharade 询问在 PARAS 的嵌入式 PVA/CA IOC 中，为实现端到端安全应在哪一层实现 TLS，涉及网关终止、与 Secure PVAccess 的互操作、CA 限制以及微控制器级目标上的 TLS。Greg White 回复称，网关处终止 TLS 是各站点自行决定的问题，目前无法传递端点身份，互操作需要实现相同的 SPVA 协议和证书管理，且 SPVA 规范仍是草案。他还提到已有 CA 转码网关，微控制器 TLS 经验仍是未解问题，并邀请 Sandeep 加入 Secure EPICS 合作。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de"
+    ],
+    "tags": [
+      "EPICS",
+      "PVA",
+      "CA",
+      "TLS",
+      "Secure PVAccess",
+      "embedded IOCs"
+    ]
+  },
+  "cbe4adbfe8c8bcdbe65c163a87e6b3c37daaf84e615a6934569ea86c11d785f5": {
+    "category": "Announcement",
+    "generated_at": "2026-12-14T16:10:32.209266+00:00",
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": "No outcome stated; the email is a meeting announcement.",
+    "status": "announced",
+    "summary": {
+      "de": "Érico Nogueira Rolim kündigte an, dass das AreaDetector Collaboration Meeting am 3. Dezember um 15:00 UTC stattfindet. Teilnehmende werden gebeten, die Agenda vorab zu prüfen und relevante Punkte zu bearbeiten; die Agenda enthält Repositories wie ADCore, ADEiger und ADPilatus, und im EPICS Chat Server gibt es einen AreaDetector-Raum. Wer eine Kalendereinladung möchte, soll den Absender außerhalb von tech-talk kontaktieren.",
+      "en": "Érico Nogueira Rolim announced that the AreaDetector Collaboration Meeting will be held on December 3rd at 15:00 UTC. Attendees are asked to review the agenda and act on relevant items beforehand; the agenda lists repositories including ADCore, ADEiger, ADPilatus, and others, and an AreaDetector room is available on the EPICS Chat Server. Those wanting a calendar invite should contact the sender outside tech-talk.",
+      "fr": "Érico Nogueira Rolim a annoncé que la AreaDetector Collaboration Meeting aura lieu le 3 décembre à 15:00 UTC. Les participants sont invités à consulter l’ordre du jour et à traiter les points pertinents au préalable ; l’ordre du jour inclut des dépôts tels que ADCore, ADEiger et ADPilatus, et une salle AreaDetector est disponible sur l’EPICS Chat Server. Les personnes souhaitant une invitation calendrier doivent contacter l’expéditeur hors tech-talk.",
+      "ja": "Érico Nogueira Rolim さんが、AreaDetector Collaboration Meeting を 12月3日 15:00 UTC に開催すると告知しました。参加者は事前にアジェンダを確認し、関連項目に対応することが求められており、アジェンダには ADCore、ADEiger、ADPilatus などのリポジトリが含まれ、EPICS Chat Server に AreaDetector ルームがあります。カレンダー招待を希望する場合は tech-talk 外で送信者に連絡してください。",
+      "ko": "Érico Nogueira Rolim님이 AreaDetector Collaboration Meeting이 12월 3일 15:00 UTC에 열린다고 공지했습니다. 참석자는 사전에 아젠다를 검토하고 관련 항목을 처리하도록 요청받았으며, 아젠다에는 ADCore, ADEiger, ADPilatus 등의 저장소가 포함되고 EPICS Chat Server에 AreaDetector 방이 있습니다. 캘린더 초대를 원하는 사람은 tech-talk 외부에서 발신자에게 연락해야 합니다.",
+      "zh": "Érico Nogueira Rolim 宣布 AreaDetector Collaboration Meeting 将于 12 月 3 日 15:00 UTC 举行。请参会者提前查看议程并处理相关事项；议程列出的仓库包括 ADCore、ADEiger、ADPilatus 等，EPICS Chat Server 上设有 AreaDetector 房间。希望收到日历邀请者应在 tech-talk 之外联系发件人。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de"
+    ],
+    "tags": [
+      "AreaDetector",
+      "collaboration-meeting",
+      "EPICS-Chat",
+      "agenda"
+    ]
+  },
+  "d34854816fab322ad73d4eafd6d5a88d6e7990bf1ff00b4a05cba8e4bbc2a0f9": {
+    "category": "Release",
+    "generated_at": "2026-12-14T16:07:48.224737+00:00",
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": "CA Gateway 2.2.0 was published; no further outcome or resolution is stated.",
+    "status": "announced",
+    "summary": {
+      "de": "Ralph Lange kündigte über Tech-talk die Veröffentlichung von CA Gateway 2.2.0 an, der ersten seit fünf Jahren. Inkompatible Änderungen sind der Wechsel der PCRE-Unterstützung von der alten PCRE-Bibliothek zu PCRE2 sowie dass die Optionen -uid/-gid den Start nun abbrechen, wenn die Benutzer- oder Gruppen-ID nicht gesetzt werden kann, statt Fehler stillschweigend zu ignorieren. Neue Funktionen sind die Option -caputlogjson zur Protokollierung von Puts im JSON-Format von caPutLog (erfordert caPutLog >= 4.0 und EPICS 7) und die Option -no_scripts zum Deaktivieren der Erstellung der Dateien gateway.killer und gateway.restart, dazu Bugfixes und Verbesserungen, die auf der Release-Seite aufgeführt sind.",
+      "en": "Ralph Lange announced the release of CA Gateway 2.2.0 via Tech-talk, the first release in five years. Incompatible changes include moving PCRE support from the legacy PCRE library to PCRE2, and the -uid/-gid options now abort start-up if the user or group id cannot be set instead of silently ignoring failures. New features add a -caputlogjson option for put logging in caPutLog's JSON format (requiring caPutLog >= 4.0 and EPICS 7) and a -no_scripts option to disable creation of the gateway.killer and gateway.restart files, alongside bugfixes and improvements listed on the release page.",
+      "fr": "Ralph Lange a annoncé la publication de CA Gateway 2.2.0 sur Tech-talk, une première depuis cinq ans. Les changements incompatibles incluent le passage du support PCRE de l'ancienne bibliothèque PCRE à PCRE2, et les options -uid/-gid interrompent désormais le démarrage si l'identifiant d'utilisateur ou de groupe ne peut pas être défini, au lieu d'ignorer silencieusement l'échec. De nouvelles fonctionnalités ajoutent une option -caputlogjson pour journaliser les put au format JSON de caPutLog (nécessite caPutLog >= 4.0 et EPICS 7) et une option -no_scripts pour désactiver la création des fichiers gateway.killer et gateway.restart, avec des corrections de bugs et des améliorations listées sur la page de publication.",
+      "ja": "Ralph Lange が Tech-talk で CA Gateway 2.2.0 のリリースを発表しました。5 年ぶりのリリースです。非互換な変更として、PCRE サポートを旧来の PCRE ライブラリから PCRE2 へ移行したこと、および -uid/-gid オプションでユーザーまたはグループ id を設定できない場合に、これまでのように失敗を黙って無視せず起動を中止するようになったことが挙げられています。新機能としては、caPutLog の JSON 形式で put ログを記録する -caputlogjson オプション（caPutLog >= 4.0 と EPICS 7 が必要）と、gateway.killer および gateway.restart ファイルの作成を無効にする -no_scripts オプションが追加され、リリースページにはバグ修正と改善も記載されています。",
+      "ko": "Ralph Lange가 Tech-talk을 통해 CA Gateway 2.2.0 릴리스 소식을 알렸으며, 이는 5년 만의 릴리스입니다. 호환되지 않는 변경 사항으로는 PCRE 지원이 기존 PCRE 라이브러리에서 PCRE2로 이전된 점, 그리고 -uid/-gid 옵션이 사용자 또는 그룹 id를 설정할 수 없을 때 실패를 조용히 무시하지 않고 시작을 중단하는 점이 있습니다. 새 기능으로는 caPutLog의 JSON 형식으로 put 로깅을 수행하는 -caputlogjson 옵션(caPutLog >= 4.0 및 EPICS 7 필요)과 gateway.killer 및 gateway.restart 파일 생성을 비활성화하는 -no_scripts 옵션이 추가되었으며, 릴리스 페이지에 버그 수정과 개선 사항이 나열되어 있습니다.",
+      "zh": "Ralph Lange 通过 Tech-talk 宣布 CA Gateway 2.2.0 发布，这是五年来的首个版本。不兼容变更包括 PCRE 支持从旧的 PCRE 库迁移到 PCRE2，以及 -uid/-gid 选项在无法设置用户或组 id 时现在会中止启动，而不再静默忽略失败。新功能增加了 -caputlogjson 选项，可按 caPutLog 的 JSON 格式记录 put 日志（需要 caPutLog >= 4.0 和 EPICS 7），并新增 -no_scripts 选项以禁止创建 gateway.killer 和 gateway.restart 文件；此外还有发布页上列出的缺陷修复和改进。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de"
+    ],
+    "tags": [
+      "ca-gateway",
+      "release",
+      "pcre2",
+      "caputlog",
+      "epics7"
+    ]
+  },
+  "dbbc242d01386c20d1320a27145f1d634f6b0e7526e14bf487f061d58df88251": {
+    "category": "Question",
+    "generated_at": "2026-12-14T16:10:55.080304+00:00",
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": "Jesse resolved the missing calc screens by fixing DISPLAY_PATH and reported displays worked as expected; no conclusion was stated on whether the Bragg-Gap control is finished or used.",
+    "status": "answered",
+    "summary": {
+      "de": "Jesse Hopkins fragte nach dem Status der Bragg-Gap-Monochromator-Steuerung im synapps Optics-Paket und bemerkte fehlende verlinkte Screens, darunter yyTransform_full.ui und motor2x1.ui. J. Lewis Muir antwortete, dass yyTransform_full.ui im calc-Modul und motor2x.ui im motor-Modul existiert. Jesse behob anschließend, dass die calc-Screens nicht in DISPLAY_PATH waren, und berichtete, dass die Anzeigen wie erwartet funktionierten; es wurde keine Aussage darüber getroffen, ob die Bragg-Gap-Steuerung fertig oder in Verwendung ist.",
+      "en": "Jesse Hopkins asked about the status of the Bragg-Gap monochromator control in the synapps Optics package, noting missing linked screens including yyTransform_full.ui and motor2x1.ui. J. Lewis Muir replied that yyTransform_full.ui exists in the calc module and that motor2x.ui exists in the motor module. Jesse then fixed the calc screens not being in DISPLAY_PATH and reported that displays worked as expected; no conclusion was stated on whether the Bragg-Gap control is finished or used.",
+      "fr": "Jesse Hopkins a demandé l’état du contrôle du monochromateur Bragg-Gap dans le paquet synapps Optics, en signalant des écrans liés manquants, notamment yyTransform_full.ui et motor2x1.ui. J. Lewis Muir a répondu que yyTransform_full.ui existe dans le module calc et que motor2x.ui existe dans le module motor. Jesse a ensuite corrigé l’absence des écrans calc dans DISPLAY_PATH et a indiqué que les affichages fonctionnaient comme prévu ; aucune conclusion n’a été donnée sur le fait que le contrôle Bragg-Gap soit terminé ou utilisé.",
+      "ja": "Jesse Hopkins は synapps Optics パッケージの Bragg-Gap モノクロメータ制御の状態について質問し、yyTransform_full.ui や motor2x1.ui などのリンク先画面が存在しないことを指摘しました。J. Lewis Muir は、yyTransform_full.ui は calc モジュールにあり、motor2x.ui は motor モジュールにあると返答しました。その後 Jesse は calc 画面が DISPLAY_PATH にない問題を修正し、表示が期待どおりに動作したと報告しましたが、Bragg-Gap 制御が完成しているか使用されているかについての結論は述べられていません。",
+      "ko": "Jesse Hopkins는 synapps Optics 패키지의 Bragg-Gap 모노크로메이터 제어 상태를 질문하며 yyTransform_full.ui와 motor2x1.ui 등 연결된 화면이 없다고 지적했습니다. J. Lewis Muir는 yyTransform_full.ui는 calc 모듈에 있고 motor2x.ui는 motor 모듈에 있다고 답했습니다. 이후 Jesse는 calc 화면이 DISPLAY_PATH에 없는 문제를 수정했고 화면이 예상대로 표시된다고 보고했지만, Bragg-Gap 제어가 완성되었는지 또는 사용되는지에 대한 결론은 언급되지 않았습니다.",
+      "zh": "Jesse Hopkins 询问 synapps Optics 包中 Bragg-Gap 单色器控制的状态，并指出缺少链接屏幕，包括 yyTransform_full.ui 和 motor2x1.ui。J. Lewis Muir 回复说 yyTransform_full.ui 存在于 calc 模块中，motor2x.ui 存在于 motor 模块中。Jesse 随后修复了 calc 屏幕未在 DISPLAY_PATH 中的问题，并表示显示已按预期工作；没有说明 Bragg-Gap 控制是否已完成或是否被使用。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de"
+    ],
+    "tags": [
+      "Bragg-Gap",
+      "Optics",
+      "DISPLAY_PATH",
+      "screens"
+    ]
+  },
+  "e37b53d41662c921966a9d0169f8a4a5510a372d0f000ea992235d967a3c7360": {
+    "category": "Survey",
+    "generated_at": "2026-12-14T16:07:36.821364+00:00",
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": "not stated",
+    "status": "action_required",
+    "summary": {
+      "de": "Ivan Finch (STFC UKRI) leitete eine Umfrageanfrage von Mat für ein JINST Special Issue weiter, zu Herausforderungen, die AI/ML-Projekte an Beschleunigern an der Aufnahme oder routinemäßigen Nutzung hindern. Die Umfrage hat 24 Fragen, dauert etwa 6 Minuten und bittet um Antworten bis 11. Dezember; der Fokus liegt auf Beschleunigerbetrieb, daher sind experimentseitige Projekte wahrscheinlich außerhalb des Rahmens. Ein Ergebnis oder Fazit wird in diesem Thread nicht genannt.",
+      "en": "Ivan Finch (STFC UKRI) forwarded a survey request from Mat for a JINST Special Issue paper on challenges that prevent AI/ML projects at accelerators from starting or reaching routine use. The survey has 24 questions, takes about 6 minutes, and asks for responses by 11 December; the focus is accelerator operations, so experiment-side projects are probably out of scope. No outcome or conclusion is stated in the thread.",
+      "fr": "Ivan Finch (STFC UKRI) a relayé une demande d’enquête de Mat pour un article du JINST Special Issue sur les obstacles empêchant les projets AI/ML auprès des accélérateurs de démarrer ou d’atteindre un usage routine. L’enquête comporte 24 questions, dure environ 6 minutes et demande des réponses avant le 11 décembre ; elle porte sur les opérations des accélérateurs, donc les projets côté expérience sont probablement hors périmètre. Aucun résultat ni conclusion n’est indiqué dans ce fil.",
+      "ja": "Ivan Finch（STFC UKRI）は、加速器における AI/ML プロジェクトの開始や日常利用への到達を妨げる課題について、JINST Special Issue 論文用の Mat からのアンケート依頼を転送した。アンケートは 24 問で約 6 分、12 月 11 日締切で、対象は加速器運転であり実験側プロジェクトは範囲外の可能性が高い。このスレッドでは結果や結論は示されていない。",
+      "ko": "Ivan Finch(STFC UKRI)는 JINST Special Issue 논문을 위해 Mat이 보낸 설문 요청을 전달했으며, 주제는 가속기 AI/ML 프로젝트의 시작이나 일상적 사용 도달을 막는 장애 요인이다. 설문은 24개 문항, 약 6분 소요, 12월 11일 마감이며 초점은 가속기 운영이므로 실험 측 프로젝트는 범위 밖일 가능성이 크다. 이 스레드에는 결과나 결론이 명시되지 않았다.",
+      "zh": "Ivan Finch（STFC UKRI）转发了一项调查请求，来自 Mat，用于 JINST Special Issue 论文，主题是阻碍加速器 AI/ML 项目启动或达到常规使用的挑战。该调查有 24 个问题，约需 6 分钟，截止日期为 12 月 11 日；重点在加速器运行，因此实验侧项目可能不在范围内。邮件线程中未说明结果或结论。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de"
+    ],
+    "tags": [
+      "survey",
+      "AI/ML",
+      "accelerators",
+      "JINST",
+      "operations"
+    ]
+  },
+  "f76a51e6f4f113732ce45515c7aa3549e88799ec9be1de938dc60f0cc9bc8cfa": {
+    "category": "Question",
+    "generated_at": "2026-12-14T16:06:03.880704+00:00",
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": "Mark Rivers confirmed that homing is initiated via HOMF/HOMR in the motor record and that C9_HOMEALLOWED_CMD should be Reverse for Jesse's described sequence.",
+    "status": "answered",
+    "summary": {
+      "de": "Jesse Hopkins fragte, wie eine GALIL-Motor-Homing-Suche in EPICS initialisiert wird, ob ein HMX-Befehl wie HMA über SEND_STR_CMD gesendet werden muss und welcher Wert für C9_HOMEALLOWED_CMD bei einer Sequenz nötig ist, die zum negativen Limit joggt, sich davon wegbewegt, bis der Index-Schalter auslöst, und diese Position als Null setzt. Mark Rivers antwortete, dass das Homing mit den Feldern HOMF oder HOMR im motor record erfolgt, die auf dem motor all screen sichtbar sind, und dass der galil_extras screen die erlaubten Richtungen sowie die Verwendung von Limits, Home-Schalter oder Index steuert. Mark bestätigte außerdem, dass C9_HOMEALLOWED_CMD für Jesses beschriebenen Start zum negativen Limit auf Reverse gesetzt werden sollte.",
+      "en": "Jesse Hopkins asked how to initialize a GALIL motor home search in EPICS, whether an HMX command such as HMA must be sent via SEND_STR_CMD, and what C9_HOMEALLOWED_CMD should be for a sequence that jogs to the negative limit, moves off it until the index switch trips, and sets that position as zero. Mark Rivers replied that homing is done with the HOMF or HOMR fields in the motor record, exposed on the motor all screen, and that the galil_extras screen controls allowed directions and whether to use limits, the home switch, or the index. Mark also confirmed that C9_HOMEALLOWED_CMD should be Reverse for Jesse's described start toward the negative limit.",
+      "fr": "Jesse Hopkins a demandé comment initialiser une recherche de position d'origine (homing) d'un moteur GALIL dans EPICS, si une commande HMX telle que HMA doit être envoyée via SEND_STR_CMD, et quelle valeur donner à C9_HOMEALLOWED_CMD pour une séquence consistant à jogger vers la limite négative, à s'en écarter jusqu'au déclenchement de l'index switch, puis à définir cette position comme zéro. Mark Rivers a répondu que le homing se fait avec les champs HOMF ou HOMR du motor record, exposés sur l'écran motor all, et que l'écran galil_extras contrôle les directions autorisées ainsi que l'utilisation des limits, du home switch ou de l'index. Mark a également confirmé que C9_HOMEALLOWED_CMD doit être Reverse pour le départ vers la limite négative décrit par Jesse.",
+      "ja": "Jesse Hopkins は、EPICS で GALIL モータのホーミング探索をどのように開始するのか、HMA などの HMX コマンドを SEND_STR_CMD 経由で送る必要があるのか、また負限界へジョグし、index スイッチが作動するまで負限界から離れ、その位置を 0 に設定する手順では C9_HOMEALLOWED_CMD を何にすべきかを尋ねました。Mark Rivers は、ホーミングは motor record の HOMF または HOMR フィールドで行い、それらは motor all 画面に表示され、galil_extras 画面で許可方向や limits、home スイッチ、index の使用を制御すると回答しました。Mark はまた、Jesse が説明した負限界方向への開始では C9_HOMEALLOWED_CMD を Reverse にすべきだと確認しました。",
+      "ko": "Jesse Hopkins는 EPICS에서 GALIL 모터 홈 검색을 어떻게 시작하는지, HMA 같은 HMX 명령을 SEND_STR_CMD를 통해 보내야 하는지, 그리고 음의 리밋으로 조그한 뒤 index 스위치가 트립될 때까지 음의 리밋에서 벗어나 그 위치를 0으로 설정하는 절차에서 C9_HOMEALLOWED_CMD를 무엇으로 설정해야 하는지 질문했습니다. Mark Rivers는 홈은 motor record의 HOMF 또는 HOMR 필드로 수행하며 이는 motor all 화면에 표시되고, galil_extras 화면에서 허용 방향과 limits, home 스위치, index 사용 여부를 제어한다고 답했습니다. Mark는 또한 Jesse가 설명한 음의 리밋 방향 시작에는 C9_HOMEALLOWED_CMD를 Reverse로 설정해야 한다고 확인했습니다.",
+      "zh": "Jesse Hopkins 询问在 EPICS 中如何启动 GALIL 电机回零搜索，是否必须通过 SEND_STR_CMD 发送 HMX 命令（例如 HMA），以及对于先向负限位点动、再离开负限位直到 index 开关触发并将该位置设为零的流程，C9_HOMEALLOWED_CMD 应设为什么。Mark Rivers 回复说，回零通过 motor record 中的 HOMF 或 HOMR 字段完成，这些字段在 motor all 屏幕上可见；galil_extras 屏幕用于控制允许的方向，以及是否使用限位、home 开关或 index。Mark 还确认，对于 Jesse 描述的先向负限位运动，C9_HOMEALLOWED_CMD 应设为 Reverse。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de"
+    ],
+    "tags": [
+      "GALIL",
+      "motor",
+      "homing",
+      "motor record",
+      "C9_HOMEALLOWED_CMD"
+    ]
+  }
+}
