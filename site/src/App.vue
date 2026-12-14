@@ -181,7 +181,7 @@ async function showThread(slug: string) {
 function onCycleTheme() {
   themeChoice.value = cycleTheme();
 }
-function moveFocus(delta: number) {
+async function moveFocus(delta: number) {
   const list = visible.value;
   if (!list.length) return;
   const slugs = list.map((h) => threadSlug(h.thread));
@@ -190,6 +190,14 @@ function moveFocus(delta: number) {
     ? (delta > 0 ? 0 : slugs.length - 1)
     : Math.min(slugs.length - 1, Math.max(0, i + delta));
   focusedSlug.value = slugs[next];
+  // If the target sits in a collapsed day group, open that group for
+  // good (not just while focused) so the card exists and the layout
+  // does not jump when focus moves on; then scroll after re-render.
+  const msgs = list[next].thread.messages;
+  const key = dayKey(msgs[msgs.length - 1]?.date || "");
+  if (key && !dayOpen(key))
+    dayToggles.value = { ...dayToggles.value, [key]: true };
+  await nextTick();
   document.getElementById(`thread-${slugs[next]}`)
     ?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
