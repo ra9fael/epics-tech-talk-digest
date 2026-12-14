@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onMounted, ref, watch } from "vue";
 import type { Lang, Thread } from "./types";
 import { STRINGS } from "./i18n";
 import { loadIndex, loadLegacyDigest, loadMonth, threadMonth, type DigestIndex } from "./lib/digest";
 import { searchThreads } from "./lib/search";
+import { parseThreadHash, threadMatchesSlug, threadSlug } from "./lib/deeplink";
 import { applyTheme, cycleTheme, type ThemeChoice } from "./lib/theme";
 import Toolbar from "./components/Toolbar.vue";
 import ThreadCard from "./components/ThreadCard.vue";
@@ -18,6 +19,7 @@ const selMonth = ref<string | null>(null);
 const query = ref("");
 const readingId = ref<string | null>(null);
 const themeChoice = ref<ThemeChoice>("light");
+const flashSlug = ref<string | null>(null);
 
 const s = computed(() => STRINGS[lang.value]);
 const themeIcon = computed(() => (themeChoice.value === "dark" ? "☾" : "☀"));
@@ -61,7 +63,31 @@ watch(readingId, (id) => document.body.classList.toggle("reading", !!id));
 
 function onRead(id: string) {
   readingId.value = id;
+  const t = allThreads.value.find((x) => x.messages[0]?.id === id);
+  if (t) history.replaceState(null, "", `#thread/${threadSlug(t)}`);
   window.scrollTo(0, 0);
+}
+function exitReading() {
+  readingId.value = null;
+  history.replaceState(null, "", location.pathname + location.search);
+}
+// Deep link: #thread/msg01124 opens that thread's month, scrolls to the
+// card and flashes it. Months load on demand until the thread is found.
+async function showThread(slug: string) {
+  for (const m of months.value) {
+    if (!monthCache.value[m]) monthCache.value[m] = await loadMonth(m);
+    if (allThreads.value.some((t) => threadMatchesSlug(t, slug))) break;
+  }
+  const t = allThreads.value.find((x) => threadMatchesSlug(x, slug));
+  if (!t) return;
+  query.value = "";
+  readingId.value = null;
+  selMonth.value = threadMonth(t) || selMonth.value;
+  await nextTick();
+  document.getElementById(`thread-${threadSlug(t)}`)
+    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  flashSlug.value = slug;
+  setTimeout(() => { if (flashSlug.value === slug) flashSlug.value = null; }, 2600);
 }
 function onCycleTheme() {
   themeChoice.value = cycleTheme();
@@ -71,7 +97,11 @@ onMounted(async () => {
   themeChoice.value = applyTheme();
   document.title = s.value.title;
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") readingId.value = null;
+    if (e.key === "Escape") exitReading();
+  });
+  window.addEventListener("hashchange", () => {
+    const slug = parseThreadHash(location.hash);
+    if (slug) showThread(slug);
   });
   index.value = await loadIndex();
   if (!index.value) {
@@ -91,6 +121,8 @@ onMounted(async () => {
     }
   }
   loaded.value = true;
+  const slug = parseThreadHash(location.hash);
+  if (slug) showThread(slug);
 });
 </script>
 
@@ -110,7 +142,7 @@ onMounted(async () => {
   />
   <main>
     <p v-if="readingId">
-      <button class="backbtn" @click="readingId = null">{{ s.back }}</button>
+      <button class="backbtn" @click="exitReading">{{ s.back }}</button>
     </p>
     <ThreadCard
       v-for="hit in visible"
@@ -120,6 +152,7 @@ onMounted(async () => {
       :lang="lang"
       :strings="s"
       :reading="!!readingId"
+      :flash="!!flashSlug && threadMatchesSlug(hit.thread, flashSlug)"
       @read="onRead"
     />
     <p v-if="loaded && index && !visible.length">{{ s.empty }}</p>

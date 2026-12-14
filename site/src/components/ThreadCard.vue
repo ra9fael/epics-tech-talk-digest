@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import type { Lang, Thread } from "../types";
 import type { UiStrings } from "../i18n";
+import { threadSlug, threadUrl } from "../lib/deeplink";
 import MessageChain from "./MessageChain.vue";
 import HighlightText from "./HighlightText.vue";
 
@@ -11,6 +12,7 @@ const props = defineProps<{
   strings: UiStrings;
   reading: boolean;
   highlights?: Record<string, number[]>;
+  flash?: boolean;
 }>();
 const emit = defineEmits<{ read: [id: string] }>();
 
@@ -33,14 +35,40 @@ const outcome = computed(() => {
   if (!o) return "";
   return typeof o === "string" ? o : o[props.lang] || o.en || "";
 });
+const slug = computed(() => threadSlug(props.thread));
+const copied = ref(false);
+async function copyLink() {
+  const url = threadUrl(slug.value);
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = url;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  copied.value = true;
+  setTimeout(() => (copied.value = false), 1500);
+}
 </script>
 
 <template>
-  <section class="card">
-    <button v-if="!reading" class="readbtn" @click="emit('read', first.id)">
-      {{ strings.read }}
-    </button>
-    <h2><HighlightText :text="title" :indices="highlights?.title" /></h2>
+  <section class="card" :id="`thread-${slug}`" :data-slug="slug" :class="{ flash }">
+    <span class="cardbtns">
+      <button class="readbtn" @click="copyLink">
+        {{ copied ? strings.copied : strings.copyLink }}
+      </button>
+      <button v-if="!reading" class="readbtn" @click="emit('read', first.id)">
+        {{ strings.read }}
+      </button>
+    </span>
+    <h2>
+      <a class="titlelink" :href="`#thread/${slug}`">
+        <HighlightText :text="title" :indices="highlights?.title" />
+      </a>
+    </h2>
     <div v-if="showOriginal" class="meta">{{ thread.thread }}</div>
     <div class="meta">
       {{ ai.category || first.category || "" }}
@@ -60,9 +88,14 @@ const outcome = computed(() => {
 
 <style scoped>
 .card { background: var(--surface); border: 1px solid var(--border);
-  border-radius: 10px; padding: 20px 22px; margin: 0 0 18px; }
+  border-radius: 10px; padding: 20px 22px; margin: 0 0 18px;
+  scroll-margin-top: 130px; transition: box-shadow .4s; }
+.card.flash { box-shadow: 0 0 0 2px var(--accent); }
 .card h2 { font-size: 1.25rem; line-height: 1.45; margin: 0 0 6px; }
-.readbtn { float: right; border: 1px solid var(--border); background: transparent;
+.titlelink { color: inherit; }
+.titlelink:hover { text-decoration: underline; }
+.cardbtns { float: right; display: flex; gap: 6px; }
+.readbtn { border: 1px solid var(--border); background: transparent;
   color: var(--muted); border-radius: 999px; padding: 2px 12px; cursor: pointer;
   font-size: .85rem; }
 .status { font-weight: 700; }
@@ -76,5 +109,5 @@ html[data-theme="dark"] .status-announced { color: #b39ddb; }
   border-radius: 8px; }
 body.reading .card { border: none; background: transparent; padding: 0; }
 @media print { .card { border: none; border-bottom: 1px solid #ccc; border-radius: 0; }
-  .readbtn { display: none; } }
+  .cardbtns { display: none; } }
 </style>
