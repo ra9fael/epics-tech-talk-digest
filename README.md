@@ -49,7 +49,7 @@
 - 免费模型：`deepseek/deepseek-v4.1-flash:free`，脚本里写死了这个 ID。
   不是 `:free` 结尾的模型会被脚本直接拒绝（除非你显式设
   `EPICS_DIGEST_ALLOW_PAID=1`），写错 ID 不会悄悄开始扣费。
-  再给这把 key 本身设一个 $0 或很小的消费上限，双保险。
+  再给这把 key 本身设一个很小的**非零**消费上限（比如 $1），双保险。注意不能设 $0：2026-12-14 实测，$0 上限会连免费模型一起挡掉，返回 402 `API key spending limit exceeded`。脚本只允许 `:free` 模型，设 $1 上限正常不会真扣费。
 - 免费额度（Bronze 默认档，2026-12-13 查
   https://www.sandbase.ai/docs/guides/rate-limiting ）：
   **20 次/分钟、200 次/天**，00:00 UTC 重置，组织里所有 key 共用。
@@ -69,7 +69,7 @@
 
 ### 怎么开启
 
-1. 在 SandBase 建一把 API key，给它设 $0 或很小的消费上限。
+1. 在 SandBase 建一把 API key，给它设一个很小的非零消费上限（比如 $1；设 $0 会挡掉免费模型，见上）。
 2. GitHub 仓库 Settings → Secrets and variables → Actions →
    New repository secret，名字 `SANDBASE_API_KEY`，值填那把 key。
    **不要把 key 写进仓库，也不要贴到聊天或 issue 里。**

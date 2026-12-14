@@ -27,8 +27,10 @@ AI option (SandBase free DeepSeek, added 2026-12-13):
   * Model is hard-coded to deepseek/deepseek-v4.1-flash:free ($0/$0 per 1M
     tokens on SandBase's catalog). A model ID that does not end in ":free"
     is refused unless EPICS_DIGEST_ALLOW_PAID=1, so a typo cannot silently
-    start billing a paid model. Still set a $0 / small spending limit on
-    the SandBase key itself as a second guard.
+    start billing a paid model. Still set a small NONZERO spending limit
+    (e.g. $1) on the SandBase key itself as a second guard: a $0 limit
+    blocks even the free model with 402 "API key spending limit
+    exceeded" (verified live 2026-12-14, first site run).
   * One API call per thread, returning every language at once
     (en/zh tier 0, ja/ko/fr/de tier 1). Tier 2 stays on-demand / English
     fallback in the site, exactly as before.
@@ -225,7 +227,7 @@ def parse_date(value: str) -> datetime:
 
 # --- RSS --------------------------------------------------------------------
 
-def fetch_items(url: str = FULL_TEXT_RSS) -> list:
+def fetch_raw(url: str) -> bytes:
     # ANL's WAF 403s most non-browser User-Agents (verified 2026-12-14:
     # the bare "epics-tech-talk-digest/1.0", a full Chrome UA, a feed-reader
     # UA and urllib's default all got 403 from both this VM and a GitHub
@@ -256,7 +258,11 @@ def fetch_items(url: str = FULL_TEXT_RSS) -> list:
             if attempt == 3:
                 raise
             time.sleep(5 * (attempt + 1))
-    root = ET.fromstring(raw)
+    return raw
+
+
+def fetch_items(url: str = FULL_TEXT_RSS) -> list:
+    root = ET.fromstring(fetch_raw(url))
     items = []
     for it in root.iter("item"):
         def txt(tag):
@@ -294,6 +300,31 @@ def items_to_messages(items: list) -> list:
             "summary_no_ai": first_sentences(clean),
         })
     return messages
+
+
+def repair_stored_messages(known: dict, fetcher=None) -> int:
+    """Re-clean stored messages whose text still contains MHonArc HTML.
+
+    Messages still in the RSS window self-heal on merge; one that has
+    already rolled out (CALC Out, 2026-12-14) can only be repaired from
+    its archive page. One-time per message: once clean, never refetched.
+    """
+    fetcher = fetcher or (lambda url: fetch_raw(url).decode("utf-8", "replace"))
+    repaired = 0
+    for m in known.values():
+        if "MHonArc" not in m.get("new_content", ""):
+            continue
+        try:
+            clean = new_content(fetcher(m["link"]))
+        except Exception as exc:
+            print(f"repair skipped for {m.get('title', '?')!r}: {exc}",
+                  file=sys.stderr)
+            continue
+        if clean and "MHonArc" not in clean:
+            m["new_content"] = clean[:2000]
+            m["summary_no_ai"] = first_sentences(clean)
+            repaired += 1
+    return repaired
 
 
 def build_digest(messages: list, date_str: str) -> dict:
@@ -636,6 +667,9 @@ def run_pipeline(items: list, out_dir, date_str: str, env=None,
             # Identical re-fetches compare equal, so this never churns.
             known[m["id"]] = m
             updated_ids.append(m["id"])
+    repaired = repair_stored_messages(known)
+    if repaired:
+        print(f"repaired {repaired} stored message(s) from archive pages")
     messages_changed = write_json_deterministic(store_path, known)
 
     digest = build_digest(list(known.values()), date_str)
