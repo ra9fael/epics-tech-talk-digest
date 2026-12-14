@@ -13,7 +13,8 @@
 # Manual runs and pushes that change the site/script always deploy.
 #
 # Optional SandBase free AI summaries:
-#   1. Create a SandBase API key and set a $0 / small spending limit on it.
+#   1. Create a SandBase API key and set a small NONZERO spending limit
+#      on it (e.g. $1; a $0 limit blocks even the free model, HTTP 402).
 #   2. In the GitHub repo: Settings -> Secrets and variables -> Actions ->
 #      New repository secret, name SANDBASE_API_KEY, value = that key.
 #      Never commit the key to the repo and never paste it into chat/issues.
@@ -76,17 +77,28 @@ jobs:
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Assemble site (page + latest digest JSON)
+      - uses: actions/setup-node@v4
+        if: steps.state.outputs.changed == 'true' || github.event_name != 'schedule'
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Build site (Vite + Vue 3 + TypeScript -> site/dist)
+        if: steps.state.outputs.changed == 'true' || github.event_name != 'schedule'
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+      - name: Assemble dist (built site + latest digest JSON)
         if: steps.state.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
-          mkdir -p site/data
-          cp data/latest.json site/data/latest.json
+          mkdir -p site/dist/data
+          cp data/latest.json site/dist/data/latest.json
       - name: Publish to GitHub Pages
         if: steps.state.outputs.changed == 'true' || github.event_name != 'schedule'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: site/dist
       - name: Deploy
         if: steps.state.outputs.changed == 'true' || github.event_name != 'schedule'
         uses: actions/deploy-pages@v4
-
