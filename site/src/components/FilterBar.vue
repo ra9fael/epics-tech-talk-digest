@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import type { UiStrings } from "../i18n";
 import { STATUSES } from "../lib/filter";
+import type { SortMode } from "../lib/time";
 
 defineProps<{
   strings: UiStrings;
   tags: string[];
   selStatus: string | null;
   selTag: string | null;
+  selSort: SortMode;
 }>();
 const emit = defineEmits<{
   "update:selStatus": [status: string | null];
   "update:selTag": [tag: string | null];
+  "update:selSort": [mode: SortMode];
 }>();
 
 function statusLabel(s: UiStrings, status: string): string {
@@ -37,6 +40,17 @@ function statusLabel(s: UiStrings, status: string): string {
         @click="emit('update:selStatus', selStatus === st ? null : st)"
       >
         {{ statusLabel(strings, st) }}
+      </button>
+    </div>
+    <div class="row">
+      <button :class="{ on: selSort === 'activity' }" @click="emit('update:selSort', 'activity')">
+        {{ strings.sortActivity }}
+      </button>
+      <button :class="{ on: selSort === 'newest' }" @click="emit('update:selSort', 'newest')">
+        {{ strings.sortNewest }}
+      </button>
+      <button :class="{ on: selSort === 'replies' }" @click="emit('update:selSort', 'replies')">
+        {{ strings.sortReplies }}
       </button>
     </div>
     <div v-if="tags.length" class="row">

@@ -8,6 +8,7 @@ import { parseThreadHash, threadMatchesSlug, threadSlug } from "./lib/deeplink";
 import { shortcutAction } from "./lib/shortcuts";
 import { collectTags, filterActive, matchesFilter } from "./lib/filter";
 import { countNew, isNewThread, LAST_VISIT_KEY, parseLastVisit } from "./lib/lastvisit";
+import { dayKey, dayLabel, sortHits, type SortMode } from "./lib/time";
 import { applyTheme, cycleTheme, type ThemeChoice } from "./lib/theme";
 import Toolbar from "./components/Toolbar.vue";
 import ThreadCard from "./components/ThreadCard.vue";
@@ -29,6 +30,7 @@ const focusedSlug = ref<string | null>(null);
 const selStatus = ref<string | null>(null);
 const selTag = ref<string | null>(null);
 const lastVisit = ref<number | null>(null);
+const selSort = ref<SortMode>("activity");
 
 const s = computed(() => STRINGS[lang.value]);
 const themeIcon = computed(() => (themeChoice.value === "dark" ? "☾" : "☀"));
@@ -49,9 +51,31 @@ const visible = computed(() => {
       ? allThreads.value.map((thread) => ({ thread, highlights: {} as Record<string, number[]> }))
       : (selMonth.value ? monthCache.value[selMonth.value] || [] : [])
           .map((thread) => ({ thread, highlights: {} as Record<string, number[]> }));
-  return filterActive(threadFilter.value)
+  const filtered = filterActive(threadFilter.value)
     ? base.filter((h) => matchesFilter(h.thread, threadFilter.value))
     : base;
+  // Search keeps relevance ranking; browsing sorts by the chosen mode,
+  // defaulting to latest reply first.
+  return query.value.trim() ? filtered : sortHits(filtered, selSort.value);
+});
+// Date dividers while browsing (not searching/reading), keyed by each
+// thread's latest message day so the sort order stays visible.
+const rows = computed(() => {
+  const out: Array<{ divider?: string; hit?: (typeof visible.value)[number] }> = [];
+  let prevDay = "";
+  for (const hit of visible.value) {
+    if (!readingId.value && !query.value.trim()) {
+      const msgs = hit.thread.messages;
+      const date = msgs[msgs.length - 1]?.date || "";
+      const key = dayKey(date);
+      if (key && key !== prevDay) {
+        out.push({ divider: dayLabel(date, lang.value, s.value.today, s.value.yesterday) });
+        prevDay = key;
+      }
+    }
+    out.push({ hit });
+  }
+  return out;
 });
 const subtitle = computed(() => {
   if (!index.value) return loaded.value ? s.value.noData : s.value.loading;
@@ -204,6 +228,7 @@ onMounted(async () => {
   <FilterBar
     v-model:sel-status="selStatus"
     v-model:sel-tag="selTag"
+    v-model:sel-sort="selSort"
     :tags="allTags"
     :strings="s"
   />
@@ -211,20 +236,22 @@ onMounted(async () => {
     <p v-if="readingId">
       <button class="backbtn" @click="exitReading">{{ s.back }}</button>
     </p>
-    <ThreadCard
-      v-for="hit in visible"
-      :key="hit.thread.messages[0]?.id || hit.thread.thread"
-      :thread="hit.thread"
-      :highlights="hit.highlights"
-      :lang="lang"
-      :strings="s"
-      :reading="!!readingId"
-      :flash="!!flashSlug && threadMatchesSlug(hit.thread, flashSlug)"
-      :focused="focusedSlug === threadSlug(hit.thread)"
-      :is-new="isNewThread(hit.thread, lastVisit)"
-      @read="onRead"
-      @filter-tag="selTag = $event"
-    />
+    <template v-for="(row, i) in rows" :key="i">
+      <h3 v-if="row.divider" class="datedivider">{{ row.divider }}</h3>
+      <ThreadCard
+        v-else-if="row.hit"
+        :thread="row.hit.thread"
+        :highlights="row.hit.highlights"
+        :lang="lang"
+        :strings="s"
+        :reading="!!readingId"
+        :flash="!!flashSlug && threadMatchesSlug(row.hit.thread, flashSlug)"
+        :focused="focusedSlug === threadSlug(row.hit.thread)"
+        :is-new="isNewThread(row.hit.thread, lastVisit)"
+        @read="onRead"
+        @filter-tag="selTag = $event"
+      />
+    </template>
     <p v-if="loaded && index && !visible.length">{{ query.trim() || filterActive(threadFilter) ? s.noResults : s.empty }}</p>
   </main>
   <LinkNav :strings="s" />
@@ -246,4 +273,6 @@ footer { margin-top: 36px; border-top: 3px double var(--accent); padding-top: 16
   color: var(--muted); font-size: .88rem; }
 body.reading footer { display: none; }
 .shortcuts { margin-top: 8px; font-size: .82rem; }
+.datedivider { font-size: .95rem; color: var(--muted); margin: 22px 0 12px;
+  border-bottom: 1px solid var(--border); padding-bottom: 4px; }
 </style>

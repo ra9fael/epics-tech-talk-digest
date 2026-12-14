@@ -3,6 +3,10 @@ import { computed, ref } from "vue";
 import type { Lang, Thread } from "../types";
 import type { UiStrings } from "../i18n";
 import { threadSlug, threadUrl } from "../lib/deeplink";
+import {
+  absoluteTime, cleanAuthor, fullTime, participants, relativeTime,
+} from "../lib/time";
+import AuthorAvatar from "./AuthorAvatar.vue";
 import MessageChain from "./MessageChain.vue";
 import HighlightText from "./HighlightText.vue";
 
@@ -48,6 +52,12 @@ const outcome = computed(() => {
   return typeof o === "string" ? o : o[props.lang] || o.en || "";
 });
 const slug = computed(() => threadSlug(props.thread));
+const last = computed(() => props.thread.messages[props.thread.messages.length - 1] || first.value);
+const people = computed(() => participants(props.thread));
+const peopleLine = computed(() =>
+  people.value.slice(0, 6).join(" → ")
+  + (people.value.length > 6 ? ` +${people.value.length - 6}` : ""));
+const fill = (tpl: string, n: number) => tpl.replace("{n}", String(n));
 const copied = ref(false);
 async function copyLink() {
   const url = threadUrl(slug.value);
@@ -76,6 +86,26 @@ async function copyLink() {
         {{ strings.read }}
       </button>
     </span>
+    <div class="cardhead">
+      <AuthorAvatar :author="first.author" />
+      <span>
+        <strong>{{ cleanAuthor(first.author) }}</strong>
+        {{ strings.startedBy }} ·
+        <time :datetime="first.date" :title="fullTime(first.date, lang)">
+          {{ relativeTime(first.date, lang) }} · {{ absoluteTime(first.date, lang) }}
+        </time>
+        · {{ fill(strings.msgCount, thread.messages.length) }}
+        / {{ fill(strings.peopleCount, people.length) }}
+      </span>
+      <span v-if="thread.messages.length > 1" class="latest">
+        {{ strings.latestReply }}
+        <AuthorAvatar :author="last.author" small />
+        <strong>{{ cleanAuthor(last.author) }}</strong> ·
+        <time :datetime="last.date" :title="fullTime(last.date, lang)">
+          {{ relativeTime(last.date, lang) }} · {{ absoluteTime(last.date, lang) }}
+        </time>
+      </span>
+    </div>
     <h2>
       <a class="titlelink" :href="`#thread/${slug}`">
         <HighlightText :text="title" :indices="highlights?.title" />
@@ -95,7 +125,10 @@ async function copyLink() {
     <p v-if="outcome && outcome !== 'not stated'" class="outcome">
       <strong>{{ strings.outcome }}</strong>{{ outcome }}
     </p>
-    <MessageChain :thread="thread" :lang="lang" :label="strings.chain" :highlights="highlights" />
+    <p v-if="people.length > 1" class="meta people">
+      {{ strings.participants }}: {{ peopleLine }}
+    </p>
+    <MessageChain :thread="thread" :lang="lang" :strings="strings" :highlights="highlights" :reading="reading" />
   </section>
 </template>
 
@@ -105,6 +138,11 @@ async function copyLink() {
   scroll-margin-top: 130px; transition: box-shadow .4s; }
 .card.flash { box-shadow: 0 0 0 2px var(--accent); }
 .card.focused { border-color: var(--accent); }
+.cardhead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  color: var(--muted); font-size: .9rem; margin-bottom: 8px; padding-right: 170px; }
+.cardhead strong { color: var(--text); }
+.cardhead .latest { margin-left: auto; }
+.people { margin: 10px 0 0; }
 .card h2 { font-size: 1.25rem; line-height: 1.45; margin: 0 0 6px; }
 .titlelink { color: inherit; }
 .titlelink:hover { text-decoration: underline; }
