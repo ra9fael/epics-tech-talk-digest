@@ -2,7 +2,8 @@
 import { computed, onMounted, ref, watch } from "vue";
 import type { Lang, Thread } from "./types";
 import { STRINGS } from "./i18n";
-import { loadIndex, loadLegacyDigest, loadMonth, threadMatches, threadMonth, type DigestIndex } from "./lib/digest";
+import { loadIndex, loadLegacyDigest, loadMonth, threadMonth, type DigestIndex } from "./lib/digest";
+import { searchThreads } from "./lib/search";
 import { applyTheme, cycleTheme, type ThemeChoice } from "./lib/theme";
 import Toolbar from "./components/Toolbar.vue";
 import ThreadCard from "./components/ThreadCard.vue";
@@ -28,10 +29,13 @@ const allThreads = computed(() =>
 );
 const visible = computed(() => {
   if (readingId.value)
-    return allThreads.value.filter((t) => t.messages[0]?.id === readingId.value);
+    return allThreads.value
+      .filter((t) => t.messages[0]?.id === readingId.value)
+      .map((thread) => ({ thread, highlights: {} as Record<string, number[]> }));
   if (query.value.trim())
-    return allThreads.value.filter((t) => threadMatches(t, query.value, lang.value));
-  return selMonth.value ? monthCache.value[selMonth.value] || [] : [];
+    return searchThreads(allThreads.value, query.value, lang.value);
+  return (selMonth.value ? monthCache.value[selMonth.value] || [] : [])
+    .map((thread) => ({ thread, highlights: {} as Record<string, number[]> }));
 });
 const subtitle = computed(() => {
   if (!index.value) return loaded.value ? s.value.noData : s.value.loading;
@@ -111,9 +115,10 @@ onMounted(async () => {
       <button class="backbtn" @click="readingId = null">{{ s.back }}</button>
     </p>
     <ThreadCard
-      v-for="t in visible"
-      :key="t.messages[0]?.id || t.thread"
-      :thread="t"
+      v-for="hit in visible"
+      :key="hit.thread.messages[0]?.id || hit.thread.thread"
+      :thread="hit.thread"
+      :highlights="hit.highlights"
       :lang="lang"
       :strings="s"
       :reading="!!readingId"

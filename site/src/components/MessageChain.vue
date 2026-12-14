@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { Lang, Thread } from "../types";
 
-const props = defineProps<{ thread: Thread; lang: Lang; label: string }>();
+const props = defineProps<{ thread: Thread; lang: Lang; label: string; highlights?: Record<string, number[]> }>();
+import HighlightText from "./HighlightText.vue";
 
 function textOf(id: string, fallback?: string): string {
   return props.thread.ai?.message_summaries?.[id]?.[props.lang] || fallback || "";
@@ -14,7 +15,7 @@ function textOf(id: string, fallback?: string): string {
     <li v-for="m in thread.messages" :key="m.id">
       <a :href="m.link">{{ m.title }}</a><br />
       <span class="meta">{{ m.author }} · {{ m.date }}</span>
-      <template v-if="textOf(m.id, m.summary_no_ai)"><br />{{ textOf(m.id, m.summary_no_ai) }}</template>
+      <template v-if="textOf(m.id, m.summary_no_ai)"><br /><HighlightText :text="textOf(m.id, m.summary_no_ai)" :indices="highlights?.[`chain:${m.id}`]" /></template>
     </li>
   </ol>
 </template>

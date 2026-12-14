@@ -3,12 +3,14 @@ import { computed } from "vue";
 import type { Lang, Thread } from "../types";
 import type { UiStrings } from "../i18n";
 import MessageChain from "./MessageChain.vue";
+import HighlightText from "./HighlightText.vue";
 
 const props = defineProps<{
   thread: Thread;
   lang: Lang;
   strings: UiStrings;
   reading: boolean;
+  highlights?: Record<string, number[]>;
 }>();
 const emit = defineEmits<{ read: [id: string] }>();
 
@@ -38,7 +40,7 @@ const outcome = computed(() => {
     <button v-if="!reading" class="readbtn" @click="emit('read', first.id)">
       {{ strings.read }}
     </button>
-    <h2>{{ title }}</h2>
+    <h2><HighlightText :text="title" :indices="highlights?.title" /></h2>
     <div v-if="showOriginal" class="meta">{{ thread.thread }}</div>
     <div class="meta">
       {{ ai.category || first.category || "" }}
@@ -48,11 +50,11 @@ const outcome = computed(() => {
       <span v-for="tag in tags" :key="tag" class="tag">{{ tag }}</span>
     </div>
     <p v-if="!summary.isAi" class="notice">{{ strings.noAi }}</p>
-    <p>{{ summary.text }}<span v-if="isMt" class="meta"> ({{ strings.mt }})</span></p>
+    <p><HighlightText :text="summary.text" :indices="highlights?.summary" /><span v-if="isMt" class="meta"> ({{ strings.mt }})</span></p>
     <p v-if="outcome && outcome !== 'not stated'" class="outcome">
       <strong>{{ strings.outcome }}</strong>{{ outcome }}
     </p>
-    <MessageChain :thread="thread" :lang="lang" :label="strings.chain" />
+    <MessageChain :thread="thread" :lang="lang" :label="strings.chain" :highlights="highlights" />
   </section>
 </template>
 
