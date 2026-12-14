@@ -34,6 +34,8 @@
 <h1 id="title">EPICS Tech-talk 每日简报</h1>
 <p class="sub" id="sub">加载中…</p>
 <div class="langs" id="langs"></div>
+<div class="langs" id="months"></div>
+<p><input id="search" type="search" style="width:100%;max-width:420px;padding:6px 10px;border:1px solid #888;border-radius:999px;background:transparent;color:inherit"></p>
 <main id="main"></main>
 <nav class="links" id="nav"></nav>
 <footer>
@@ -47,27 +49,27 @@ const LANGS = [["zh","中文"],["en","English"],["ja","日本語"],["ko","한국
 // excerpt of the original mail, and the notice below says so in the
 // selected language -- switching language must never look like a no-op.
 const STRINGS = {
-  zh: {nav:"EPICS 导航", navOfficial:"官方", navLists:"邮件列表", navCode:"源码与资源", navAbout:"关于本站", disclaimer:"摘要由 AI 根据公开的 EPICS Tech-talk 存档生成；邮件原文版权归作者所有。本站为社区简报，非 EPICS 官方站点。", chain:"邮件链", title:"EPICS Tech-talk 每日简报", updated:"更新", topics:"个主题", messages:"封邮件", total:"共",
+  zh: {search:"模糊搜索标题 / 作者 / 标签…", nav:"EPICS 导航", navOfficial:"官方", navLists:"邮件列表", navCode:"源码与资源", navAbout:"关于本站", disclaimer:"摘要由 AI 根据公开的 EPICS Tech-talk 存档生成；邮件原文版权归作者所有。本站为社区简报，非 EPICS 官方站点。", chain:"邮件链", title:"EPICS Tech-talk 每日简报", updated:"更新", topics:"个主题", messages:"封邮件", total:"共",
        originals:"原文见每条链接", outcome:"结论：", loading:"加载中…", empty:"暂无数据。",
        noData:"还没有数据：先手动 Run workflow 跑一次。",
        noAi:"AI 摘要暂不可用，以下为英文原文摘录。", mt:"机翻"},
-  en: {nav:"EPICS Links", navOfficial:"Official", navLists:"Mailing lists", navCode:"Code & resources", navAbout:"About this site", disclaimer:"Summaries are AI-generated from the public EPICS Tech-talk archive; original messages © their authors. This is a community digest, not an official EPICS site.", chain:"Message chain", title:"EPICS Tech-talk Daily Digest", updated:"updated", topics:"topics", messages:"messages", total:"",
+  en: {search:"Fuzzy search title / author / tags…", nav:"EPICS Links", navOfficial:"Official", navLists:"Mailing lists", navCode:"Code & resources", navAbout:"About this site", disclaimer:"Summaries are AI-generated from the public EPICS Tech-talk archive; original messages © their authors. This is a community digest, not an official EPICS site.", chain:"Message chain", title:"EPICS Tech-talk Daily Digest", updated:"updated", topics:"topics", messages:"messages", total:"",
        originals:"originals linked per message", outcome:"Outcome: ", loading:"Loading…", empty:"No data yet.",
        noData:"No data yet: run the workflow once manually.",
        noAi:"AI summary unavailable; showing an excerpt of the original English mail.", mt:"machine translation"},
-  ja: {nav:"EPICS リンク", navOfficial:"公式", navLists:"メーリングリスト", navCode:"ソースと資料", navAbout:"このサイトについて", disclaimer:"要約は公開 EPICS Tech-talk アーカイブから AI が生成しています。原文の著作権は各著者に帰属します。本サイトはコミュニティによるダイジェストで、EPICS 公式サイトではありません。", chain:"メールチェーン", title:"EPICS Tech-talk デイリーダイジェスト", updated:"更新", topics:"件のトピック", messages:"件のメール", total:"全",
+  ja: {search:"タイトル / 著者 / タグをあいまい検索…", nav:"EPICS リンク", navOfficial:"公式", navLists:"メーリングリスト", navCode:"ソースと資料", navAbout:"このサイトについて", disclaimer:"要約は公開 EPICS Tech-talk アーカイブから AI が生成しています。原文の著作権は各著者に帰属します。本サイトはコミュニティによるダイジェストで、EPICS 公式サイトではありません。", chain:"メールチェーン", title:"EPICS Tech-talk デイリーダイジェスト", updated:"更新", topics:"件のトピック", messages:"件のメール", total:"全",
        originals:"原文は各リンク先", outcome:"結論：", loading:"読み込み中…", empty:"データがありません。",
        noData:"まだデータがありません：ワークフローを一度手動実行してください。",
        noAi:"AI 要約は利用できません。以下は英語原文の抜粋です。", mt:"機械翻訳"},
-  ko: {nav:"EPICS 링크", navOfficial:"공식", navLists:"메일링 리스트", navCode:"소스 및 자료", navAbout:"이 사이트 소개", disclaimer:"요약은 공개 EPICS Tech-talk 아카이브를 바탕으로 AI가 생성합니다. 원문 저작권은 각 작성자에게 있습니다. 이 사이트는 커뮤니티 다이제스트이며 EPICS 공식 사이트가 아닙니다.", chain:"메일 체인", title:"EPICS Tech-talk 일일 다이제스트", updated:"업데이트", topics:"개 주제", messages:"개 메일", total:"총",
+  ko: {search:"제목 / 작성자 / 태그 퍼지 검색…", nav:"EPICS 링크", navOfficial:"공식", navLists:"메일링 리스트", navCode:"소스 및 자료", navAbout:"이 사이트 소개", disclaimer:"요약은 공개 EPICS Tech-talk 아카이브를 바탕으로 AI가 생성합니다. 원문 저작권은 각 작성자에게 있습니다. 이 사이트는 커뮤니티 다이제스트이며 EPICS 공식 사이트가 아닙니다.", chain:"메일 체인", title:"EPICS Tech-talk 일일 다이제스트", updated:"업데이트", topics:"개 주제", messages:"개 메일", total:"총",
        originals:"원문은 각 링크 참조", outcome:"결론: ", loading:"로딩 중…", empty:"데이터가 없습니다.",
        noData:"아직 데이터가 없습니다: 워크플로를 한 번 수동 실행하세요.",
        noAi:"AI 요약을 사용할 수 없어 영어 원문 발췌를 표시합니다.", mt:"기계 번역"},
-  fr: {nav:"Liens EPICS", navOfficial:"Officiel", navLists:"Listes de diffusion", navCode:"Code et ressources", navAbout:"À propos de ce site", disclaimer:"Les résumés sont générés par IA à partir des archives publiques EPICS Tech-talk ; les messages originaux appartiennent à leurs auteurs. Ceci est un résumé communautaire, pas un site officiel EPICS.", chain:"Chaîne de messages", title:"EPICS Tech-talk — Résumé quotidien", updated:"mis à jour le", topics:"sujets", messages:"messages", total:"",
+  fr: {search:"Recherche floue : titre / auteur / étiquettes…", nav:"Liens EPICS", navOfficial:"Officiel", navLists:"Listes de diffusion", navCode:"Code et ressources", navAbout:"À propos de ce site", disclaimer:"Les résumés sont générés par IA à partir des archives publiques EPICS Tech-talk ; les messages originaux appartiennent à leurs auteurs. Ceci est un résumé communautaire, pas un site officiel EPICS.", chain:"Chaîne de messages", title:"EPICS Tech-talk — Résumé quotidien", updated:"mis à jour le", topics:"sujets", messages:"messages", total:"",
        originals:"originaux liés à chaque message", outcome:"Conclusion : ", loading:"Chargement…", empty:"Aucune donnée.",
        noData:"Aucune donnée : lancez le workflow une fois manuellement.",
        noAi:"Résumé IA indisponible ; extrait du courriel original en anglais ci-dessous.", mt:"traduction automatique"},
-  de: {nav:"EPICS-Links", navOfficial:"Offiziell", navLists:"Mailinglisten", navCode:"Code & Ressourcen", navAbout:"Über diese Seite", disclaimer:"Die Zusammenfassungen werden per KI aus dem öffentlichen EPICS-Tech-talk-Archiv erstellt; die Originalnachrichten gehören ihren Autoren. Dies ist ein Community-Digest, keine offizielle EPICS-Seite.", chain:"Nachrichtenverlauf", title:"EPICS Tech-talk Tagesdigest", updated:"aktualisiert", topics:"Themen", messages:"Nachrichten", total:"",
+  de: {search:"Fuzzy-Suche: Titel / Autor / Tags…", nav:"EPICS-Links", navOfficial:"Offiziell", navLists:"Mailinglisten", navCode:"Code & Ressourcen", navAbout:"Über diese Seite", disclaimer:"Die Zusammenfassungen werden per KI aus dem öffentlichen EPICS-Tech-talk-Archiv erstellt; die Originalnachrichten gehören ihren Autoren. Dies ist ein Community-Digest, keine offizielle EPICS-Seite.", chain:"Nachrichtenverlauf", title:"EPICS Tech-talk Tagesdigest", updated:"aktualisiert", topics:"Themen", messages:"Nachrichten", total:"",
        originals:"Originale je Nachricht verlinkt", outcome:"Ergebnis: ", loading:"Laden…", empty:"Keine Daten.",
        noData:"Noch keine Daten: Workflow einmal manuell ausführen.",
        noAi:"KI-Zusammenfassung nicht verfügbar; unten ein Auszug aus der englischen Originalmail.", mt:"maschinelle Übersetzung"},
@@ -92,7 +94,7 @@ const NAV = [
     ["IMP-CAS (Institute of Modern Physics)", "https://english.imp.cas.cn/"],
   ]],
 ];
-let lang = "zh", digest = null;
+let lang = "zh", digest = null, selMonth = null, query = "";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const S = () => STRINGS[lang] || STRINGS.en;
 
@@ -101,6 +103,27 @@ function summaryOf(t){
   if (ai) return {text: ai, isAi: true};
   const msgs = t.messages || [];
   return {text: (msgs[msgs.length-1] || {}).summary_no_ai || "", isAi: false};
+}
+function threadMonth(t){
+  const msgs = t.messages || [];
+  const d = new Date((msgs[msgs.length-1] || {}).date || "");
+  return isNaN(d) ? "" : d.toISOString().slice(0,7);
+}
+function fuzzy(q, text){
+  q = q.toLowerCase().replace(/\s+/g,"");
+  text = text.toLowerCase();
+  if (!q) return true;
+  if (text.includes(q)) return true;
+  let i = 0;
+  for (const ch of text) { if (ch === q[i]) i++; if (i === q.length) return true; }
+  return false;
+}
+function threadMatches(t){
+  if (!query.trim()) return true;
+  const ai = t.ai || {};
+  const hay = [t.thread, ai.title && ai.title[lang], ai.summary && ai.summary[lang],
+    ...(t.messages||[]).flatMap(m => [m.title, m.author, ...(m.tags||[])])].join(" ");
+  return query.trim().split(/\s+/).every(part => fuzzy(part, hay));
 }
 function render(){
   const s = S();
@@ -117,7 +140,18 @@ function render(){
   if (!digest) { document.getElementById("sub").textContent = s.loading; return; }
   document.getElementById("sub").textContent =
     `${digest.date || ""} ${s.updated} · ${digest.thread_count ?? (digest.threads||[]).length} ${s.topics} · ${s.total}${digest.message_count ?? ""} ${s.messages} · ${s.originals}`;
-  document.getElementById("main").innerHTML = (digest.threads || []).map(t => {
+  document.getElementById("search").placeholder = s.search;
+  const months = [...new Set((digest.threads||[]).map(threadMonth).filter(Boolean))].sort().reverse();
+  if (!selMonth || !months.includes(selMonth)) selMonth = months[0] || null;
+  document.getElementById("months").innerHTML = months.map(m =>
+    `<button data-month="${m}" class="${m===selMonth?"on":""}">${m}</button>`).join("");
+  document.querySelectorAll("#months button").forEach(b =>
+    b.addEventListener("click", () => { selMonth = b.dataset.month; render(); }));
+  // Browsing is per month; searching looks across all months.
+  const visible = (digest.threads || []).filter(t =>
+    (query.trim() ? threadMatches(t)
+                  : threadMonth(t) === selMonth));
+  document.getElementById("main").innerHTML = visible.map(t => {
     const msgs = t.messages || [];
     const first = msgs[0] || {};
     const tags = [...new Set(msgs.flatMap(m => m.tags || []))];
@@ -148,6 +182,11 @@ document.getElementById("langs").innerHTML =
   LANGS.map(([code,label]) => `<button data-lang="${code}">${label}</button>`).join("");
 document.querySelectorAll("#langs button").forEach(b =>
   b.addEventListener("click", () => { lang = b.dataset.lang; render(); }));
+document.getElementById("search").addEventListener("input", e => {
+  query = e.target.value; render();
+  const el = document.getElementById("search");
+  el.focus(); el.setSelectionRange(el.value.length, el.value.length);
+});
 render();
 
 (async () => {
