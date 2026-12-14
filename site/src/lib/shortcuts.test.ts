@@ -14,6 +14,10 @@ describe("shortcuts", () => {
     expect(shortcutAction({ key: "u", target: body })).toEqual({ type: "page-up" });
     expect(shortcutAction({ key: "d", target: body })).toEqual({ type: "page-down" });
     expect(shortcutAction({ key: "t", target: body })).toBeNull();
+    expect(shortcutAction({ key: "m", target: body })).toEqual({ type: "fold-all" });
+    expect(shortcutAction({ key: "o", target: body })).toEqual({ type: "unfold-all" });
+    expect(shortcutAction({ key: "G", target: body })).toEqual({ type: "last" });
+    expect(shortcutAction({ key: "g", target: body })).toEqual({ type: "g-pending" });
     expect(shortcutAction({ key: "1", target: body })).toEqual({ type: "lang", index: 0 });
     expect(shortcutAction({ key: "7", target: body })).toEqual({ type: "lang", index: 6 });
     expect(shortcutAction({ key: "8", target: body })).toBeNull();

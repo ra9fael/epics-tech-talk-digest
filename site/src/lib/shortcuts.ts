@@ -1,5 +1,7 @@
 // Keyboard shortcuts: / search, j/k move between threads, u/d page
-// up/down, Enter read, b theme, 1-7 language, Esc back. Never fire while typing in a field
+// up/down, gg/G first/last, m/o fold/unfold all day groups, Enter
+// read, b theme, 1-7 language, Esc back. A single g is reported as
+// g-pending; the app turns two quick g presses into gg. Never fire while typing in a field
 // (Escape excepted) or with Ctrl/Meta/Alt held, so browser and IME
 // shortcuts keep working.
 export type ShortcutAction =
@@ -10,6 +12,10 @@ export type ShortcutAction =
   | { type: "theme" }
   | { type: "page-up" }
   | { type: "page-down" }
+  | { type: "fold-all" }
+  | { type: "unfold-all" }
+  | { type: "last" }
+  | { type: "g-pending" }
   | { type: "lang"; index: number }
   | { type: "escape" };
 
@@ -52,6 +58,14 @@ export function shortcutAction(e: {
       return { type: "page-up" };
     case "d":
       return { type: "page-down" };
+    case "m":
+      return { type: "fold-all" };
+    case "o":
+      return { type: "unfold-all" };
+    case "G":
+      return { type: "last" };
+    case "g":
+      return { type: "g-pending" };
     default:
       if (/^[1-7]$/.test(e.key)) return { type: "lang", index: Number(e.key) - 1 };
       return null;

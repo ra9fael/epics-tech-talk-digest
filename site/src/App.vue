@@ -184,6 +184,25 @@ async function showThread(slug: string) {
 function onCycleTheme() {
   themeChoice.value = cycleTheme();
 }
+function setAllDays(open: boolean) {
+  const toggles: Record<string, boolean> = {};
+  for (const hit of visible.value) {
+    const msgs = hit.thread.messages;
+    const key = dayKey(msgs[msgs.length - 1]?.date || "");
+    if (key) toggles[key] = open;
+  }
+  dayToggles.value = toggles;
+}
+let lastG = 0;
+async function focusEdge(edge: "first" | "last") {
+  const list = rows.value.flatMap((r) => (r.hit ? [r.hit] : []));
+  if (!list.length) return;
+  const slug = threadSlug((edge === "first" ? list[0] : list[list.length - 1]).thread);
+  focusedSlug.value = slug;
+  await nextTick();
+  document.getElementById(`thread-${slug}`)
+    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 async function moveFocus(delta: number) {
   // j/k moves only among rendered cards: threads inside collapsed day
   // groups are skipped, and navigation never changes fold state
@@ -220,6 +239,15 @@ function onKeydown(e: KeyboardEvent) {
     case "read": {
       const hit = visible.value.find((h) => threadSlug(h.thread) === focusedSlug.value);
       if (hit && !readingId.value) onRead(hit.thread.messages[0].id);
+      break;
+    }
+    case "fold-all": setAllDays(false); break;
+    case "unfold-all": setAllDays(true); break;
+    case "last": focusEdge("last"); break;
+    case "g-pending": {
+      const now = Date.now();
+      if (now - lastG < 600) { lastG = 0; focusEdge("first"); }
+      else lastG = now;
       break;
     }
     case "theme": onCycleTheme(); break;
