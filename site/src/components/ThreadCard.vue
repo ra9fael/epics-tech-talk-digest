@@ -14,6 +14,7 @@ const props = defineProps<{
   highlights?: Record<string, number[]>;
   flash?: boolean;
   focused?: boolean;
+  isNew?: boolean;
 }>();
 const emit = defineEmits<{ read: [id: string]; "filter-tag": [tag: string] }>();
 
@@ -82,6 +83,7 @@ async function copyLink() {
     </h2>
     <div v-if="showOriginal" class="meta">{{ thread.thread }}</div>
     <div class="meta">
+      <span v-if="isNew" class="newbadge">{{ strings.newBadge }}</span>
       {{ ai.category || first.category || "" }}
       <template v-if="ai.status">
         · <span class="status" :class="`status-${ai.status}`">{{ statusLabel }}</span>
@@ -117,6 +119,8 @@ html[data-theme="dark"] .status-open { color: #8ab4f8; }
 html[data-theme="dark"] .status-answered { color: #81c784; }
 html[data-theme="dark"] .status-action_required { color: #e0a458; }
 html[data-theme="dark"] .status-announced { color: #b39ddb; }
+.newbadge { background: var(--accent); color: var(--bg); border-radius: 4px;
+  padding: 0 6px; margin-right: 6px; font-size: .75rem; font-weight: 700; }
 .tagbtn { border: none; cursor: pointer; color: inherit; font: inherit; }
 .tagbtn:hover { text-decoration: underline; }
 .outcome { margin-top: 12px; padding: 10px 14px; background: var(--chip);

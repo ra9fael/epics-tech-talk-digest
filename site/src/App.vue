@@ -7,6 +7,7 @@ import { searchThreads } from "./lib/search";
 import { parseThreadHash, threadMatchesSlug, threadSlug } from "./lib/deeplink";
 import { shortcutAction } from "./lib/shortcuts";
 import { collectTags, filterActive, matchesFilter } from "./lib/filter";
+import { countNew, isNewThread, LAST_VISIT_KEY, parseLastVisit } from "./lib/lastvisit";
 import { applyTheme, cycleTheme, type ThemeChoice } from "./lib/theme";
 import Toolbar from "./components/Toolbar.vue";
 import ThreadCard from "./components/ThreadCard.vue";
@@ -27,6 +28,7 @@ const flashSlug = ref<string | null>(null);
 const focusedSlug = ref<string | null>(null);
 const selStatus = ref<string | null>(null);
 const selTag = ref<string | null>(null);
+const lastVisit = ref<number | null>(null);
 
 const s = computed(() => STRINGS[lang.value]);
 const themeIcon = computed(() => (themeChoice.value === "dark" ? "☾" : "☀"));
@@ -54,7 +56,9 @@ const visible = computed(() => {
 const subtitle = computed(() => {
   if (!index.value) return loaded.value ? s.value.noData : s.value.loading;
   const d = index.value;
-  return `${d.date || ""} ${s.value.updated} · ${d.thread_count ?? ""} ${s.value.topics} · ${s.value.total}${d.message_count ?? ""} ${s.value.messages} · ${s.value.originals}`;
+  const base = `${d.date || ""} ${s.value.updated} · ${d.thread_count ?? ""} ${s.value.topics} · ${s.value.total}${d.message_count ?? ""} ${s.value.messages} · ${s.value.originals}`;
+  const n = countNew(allThreads.value, lastVisit.value);
+  return n ? `${base} · ${n} ${s.value.newSince}` : base;
 });
 
 watch(lang, () => {
@@ -151,6 +155,8 @@ function onKeydown(e: KeyboardEvent) {
 }
 
 onMounted(async () => {
+  lastVisit.value = parseLastVisit(localStorage.getItem(LAST_VISIT_KEY));
+  localStorage.setItem(LAST_VISIT_KEY, new Date().toISOString());
   themeChoice.value = applyTheme();
   document.title = s.value.title;
   document.addEventListener("keydown", onKeydown);
@@ -215,6 +221,7 @@ onMounted(async () => {
       :reading="!!readingId"
       :flash="!!flashSlug && threadMatchesSlug(hit.thread, flashSlug)"
       :focused="focusedSlug === threadSlug(hit.thread)"
+      :is-new="isNewThread(hit.thread, lastVisit)"
       @read="onRead"
       @filter-tag="selTag = $event"
     />
