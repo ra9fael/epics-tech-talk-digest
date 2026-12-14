@@ -18,48 +18,89 @@
   ol.chain{margin:10px 0 0;padding-left:22px}
   ol.chain li{margin:6px 0}
   .outcome{margin-top:10px}
+  .notice{color:#b26a00;font-size:.9rem}
+  @media(prefers-color-scheme:dark){.notice{color:#e0a458}}
 </style>
 </head>
 <body>
-<h1>EPICS Tech-talk 每日简报</h1>
+<h1 id="title">EPICS Tech-talk 每日简报</h1>
 <p class="sub" id="sub">加载中…</p>
 <div class="langs" id="langs"></div>
 <main id="main"></main>
 <script>
 const LANGS = [["zh","中文"],["en","English"],["ja","日本語"],["ko","한국어"],["fr","Français"],["de","Deutsch"]];
+// Tier 0 (zh/en) and tier 1 (ja/ko/fr/de) get a full UI. Summaries come
+// from the AI cache when available; without AI the summary is an English
+// excerpt of the original mail, and the notice below says so in the
+// selected language -- switching language must never look like a no-op.
+const STRINGS = {
+  zh: {title:"EPICS Tech-talk 每日简报", updated:"更新", topics:"个主题", messages:"封邮件", total:"共",
+       originals:"原文见每条链接", outcome:"结论：", loading:"加载中…", empty:"暂无数据。",
+       noData:"还没有数据：先手动 Run workflow 跑一次。",
+       noAi:"AI 摘要暂不可用，以下为英文原文摘录。", mt:"机翻"},
+  en: {title:"EPICS Tech-talk Daily Digest", updated:"updated", topics:"topics", messages:"messages", total:"",
+       originals:"originals linked per message", outcome:"Outcome: ", loading:"Loading…", empty:"No data yet.",
+       noData:"No data yet: run the workflow once manually.",
+       noAi:"AI summary unavailable; showing an excerpt of the original English mail.", mt:"machine translation"},
+  ja: {title:"EPICS Tech-talk デイリーダイジェスト", updated:"更新", topics:"件のトピック", messages:"件のメール", total:"全",
+       originals:"原文は各リンク先", outcome:"結論：", loading:"読み込み中…", empty:"データがありません。",
+       noData:"まだデータがありません：ワークフローを一度手動実行してください。",
+       noAi:"AI 要約は利用できません。以下は英語原文の抜粋です。", mt:"機械翻訳"},
+  ko: {title:"EPICS Tech-talk 일일 다이제스트", updated:"업데이트", topics:"개 주제", messages:"개 메일", total:"총",
+       originals:"원문은 각 링크 참조", outcome:"결론: ", loading:"로딩 중…", empty:"데이터가 없습니다.",
+       noData:"아직 데이터가 없습니다: 워크플로를 한 번 수동 실행하세요.",
+       noAi:"AI 요약을 사용할 수 없어 영어 원문 발췌를 표시합니다.", mt:"기계 번역"},
+  fr: {title:"EPICS Tech-talk — Résumé quotidien", updated:"mis à jour le", topics:"sujets", messages:"messages", total:"",
+       originals:"originaux liés à chaque message", outcome:"Conclusion : ", loading:"Chargement…", empty:"Aucune donnée.",
+       noData:"Aucune donnée : lancez le workflow une fois manuellement.",
+       noAi:"Résumé IA indisponible ; extrait du courriel original en anglais ci-dessous.", mt:"traduction automatique"},
+  de: {title:"EPICS Tech-talk Tagesdigest", updated:"aktualisiert", topics:"Themen", messages:"Nachrichten", total:"",
+       originals:"Originale je Nachricht verlinkt", outcome:"Ergebnis: ", loading:"Laden…", empty:"Keine Daten.",
+       noData:"Noch keine Daten: Workflow einmal manuell ausführen.",
+       noAi:"KI-Zusammenfassung nicht verfügbar; unten ein Auszug aus der englischen Originalmail.", mt:"maschinelle Übersetzung"},
+};
 let lang = "zh", digest = null;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S = () => STRINGS[lang] || STRINGS.en;
 
 function summaryOf(t){
   const ai = t.ai && t.ai.summary && t.ai.summary[lang];
-  if (ai) return ai;
+  if (ai) return {text: ai, isAi: true};
   const msgs = t.messages || [];
-  return (msgs[msgs.length-1] || {}).summary_no_ai || "";
+  return {text: (msgs[msgs.length-1] || {}).summary_no_ai || "", isAi: false};
 }
 function render(){
+  const s = S();
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+  document.title = s.title;
+  document.getElementById("title").textContent = s.title;
   document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
-  if (!digest) return;
+  if (!digest) { document.getElementById("sub").textContent = s.loading; return; }
   document.getElementById("sub").textContent =
-    `${digest.date || ""} 更新 · ${digest.thread_count ?? (digest.threads||[]).length} 个主题 · 共 ${digest.message_count ?? ""} 封邮件 · 原文见每条链接`;
+    `${digest.date || ""} ${s.updated} · ${digest.thread_count ?? (digest.threads||[]).length} ${s.topics} · ${s.total}${digest.message_count ?? ""} ${s.messages} · ${s.originals}`;
   document.getElementById("main").innerHTML = (digest.threads || []).map(t => {
     const msgs = t.messages || [];
     const first = msgs[0] || {};
     const tags = [...new Set(msgs.flatMap(m => m.tags || []))];
     const ai = t.ai || {};
+    const sum = summaryOf(t);
+    const isMt = sum.isAi && (ai.summary_mt_languages || []).includes(lang);
     const chain = msgs.map(m =>
       `<li><a href="${esc(m.link)}">${esc(m.title)}</a><br><span class="meta">${esc(m.author)} · ${esc(m.date)}</span>` +
       (m.summary_no_ai ? `<br>${esc(m.summary_no_ai)}` : "") + `</li>`).join("");
     return `<section class="card"><h2>${esc(t.thread)}</h2>
       <div class="meta">${esc(ai.category || first.category || "")}${ai.status ? " · " + esc(ai.status) : ""} ${tags.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
-      <p>${esc(summaryOf(t))}</p>
-      ${ai.outcome && ai.outcome !== "not stated" ? `<p class="outcome"><strong>结论：</strong>${esc(ai.outcome)}</p>` : ""}
+      ${sum.isAi ? "" : `<p class="notice">${esc(s.noAi)}</p>`}
+      <p>${esc(sum.text)}${isMt ? ` <span class="meta">(${esc(s.mt)})</span>` : ""}</p>
+      ${ai.outcome && ai.outcome !== "not stated" ? `<p class="outcome"><strong>${esc(s.outcome)}</strong>${esc(ai.outcome)}</p>` : ""}
       <ol class="chain">${chain}</ol></section>`;
-  }).join("") || "<p>暂无数据。</p>";
+  }).join("") || `<p>${esc(s.empty)}</p>`;
 }
 document.getElementById("langs").innerHTML =
   LANGS.map(([code,label]) => `<button data-lang="${code}">${label}</button>`).join("");
 document.querySelectorAll("#langs button").forEach(b =>
   b.addEventListener("click", () => { lang = b.dataset.lang; render(); }));
+render();
 
 (async () => {
   // Published site: latest.json is generated at deploy time (never
@@ -71,7 +112,7 @@ document.querySelectorAll("#langs button").forEach(b =>
       if (r.ok) { digest = await r.json(); break; }
     } catch (e) { /* try next */ }
   }
-  if (!digest) document.getElementById("sub").textContent = "还没有数据：先手动 Run workflow 跑一次。";
+  if (!digest) document.getElementById("sub").textContent = S().noData;
   render();
 })();
 </script>
