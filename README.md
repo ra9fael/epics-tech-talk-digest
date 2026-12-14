@@ -112,6 +112,7 @@ EPICS_DIGEST_AI=sandbase SANDBASE_API_KEY=你的key python3 scripts/fetch_digest
 
 - **RSS 只留最近约 20 封**（实测 2026-12-10 时是 msg01100–msg01119）。所以必须每天跑、把新邮件合并进 `data/messages.json`，不能指望事后补历史；站点从累积库生成，历史因此能越积越全。
 - **RSS 不带 `In-Reply-To`**，分 thread 只能靠标题归一化 + 时间邻近 + 引用匹配来猜，可能猜错。所以每条摘要都链回 epics.anl.gov 原文，分错了点进去能看出来。
+- **ANL 的 WAF 按 User-Agent 拦人**（2026-12-14 第一次 Actions 运行就死在这）：裸的程序名 UA、完整 Chrome UA、Feedly 式 UA 都吃 403，只有 `Mozilla/5.0 (compatible; epics-tech-talk-digest/1.0; +仓库地址)` 这种形式能过。脚本里写死了，别改回裸 UA。
 
 ## i18n 分层怎么接
 

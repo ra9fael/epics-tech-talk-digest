@@ -204,7 +204,17 @@ def parse_date(value: str) -> datetime:
 # --- RSS --------------------------------------------------------------------
 
 def fetch_items(url: str = FULL_TEXT_RSS) -> list:
-    req = urllib.request.Request(url, headers={"User-Agent": "epics-tech-talk-digest/1.0"})
+    # ANL's WAF 403s most non-browser User-Agents (verified 2026-12-14:
+    # the bare "epics-tech-talk-digest/1.0", a full Chrome UA, a feed-reader
+    # UA and urllib's default all got 403 from both this VM and a GitHub
+    # Actions runner, which is what killed the first workflow run). The
+    # "Mozilla/5.0 (compatible; ...)" form passes and still identifies
+    # this digest and its repo honestly. Do not "simplify" it back.
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; epics-tech-talk-digest/1.0; "
+                      "+https://github.com/ra9fael/epics-tech-talk-digest)",
+        "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8",
+    })
     with urllib.request.urlopen(req, timeout=30) as resp:
         raw = resp.read()
     root = ET.fromstring(raw)
