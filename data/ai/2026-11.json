@@ -1,0 +1,249 @@
+{
+  "33a7fa2d32aacff96146f1f01ac0a1c3d38ec33e604fbc83c69c556797b138fb": {
+    "category": "Question",
+    "generated_at": "2026-12-14T19:01:58.192088+00:00",
+    "message_summaries": {
+      "BN0PR10MB5222A9BA52817DADED34B09992442@BN0PR10MB5222.namprd10.prod.outlook.com": {
+        "de": "Jesse fragt, ob die Bragg-Gap-Monochromator-Steuerung fertig und nutzbar ist, und nennt fehlende verlinkte Screens wie yyTransform_full.ui und motor2x1.ui.",
+        "en": "Jesse asks whether the Bragg-Gap monochromator control is finished and usable, noting missing linked screens such as yyTransform_full.ui and motor2x1.ui.",
+        "fr": "Jesse demande si le contrôle du monochromateur Bragg-Gap est terminé et utilisable, en signalant des écrans liés manquants tels que yyTransform_full.ui et motor2x1.ui.",
+        "ja": "Jesse は Bragg-Gap モノクロメータ制御が完成して使用可能か質問し、yyTransform_full.ui や motor2x1.ui などのリンク先画面が欠けていると指摘した。",
+        "ko": "Jesse는 Bragg-Gap 단색기 제어가 완성되어 사용 가능한지 질문하며 yyTransform_full.ui와 motor2x1.ui 등 링크 화면이 없다고 지적했습니다.",
+        "ru": "Jesse спрашивает, завершено ли управление монохроматором Bragg-Gap и пригодно ли оно к использованию, отмечая отсутствующие связанные экраны, такие как yyTransform_full.ui и motor2x1.ui.",
+        "zh": "Jesse 询问 Bragg-Gap 单色器控制是否已完成并可用，并指出 yyTransform_full.ui 和 motor2x1.ui 等链接界面缺失。"
+      },
+      "BN0PR10MB5222CD7F087BB3963B361B9F92432@BN0PR10MB5222.namprd10.prod.outlook.com": {
+        "de": "Jesse korrigiert DISPLAY_PATH, sodass die calc-Screens erscheinen, und meldet, dass die Anzeige nun wie erwartet funktioniert.",
+        "en": "Jesse fixes DISPLAY_PATH so the calc screens appear and reports that the display now works as expected.",
+        "fr": "Jesse corrige DISPLAY_PATH pour que les écrans calc s'affichent et indique que l'affichage fonctionne désormais comme prévu.",
+        "ja": "Jesse は DISPLAY_PATH を修正して calc 画面が表示されるようにし、表示が期待どおりになったと報告した。",
+        "ko": "Jesse는 DISPLAY_PATH를 수정해 calc 화면이 표시되도록 했고 이제 표시가 예상대로 동작한다고 보고했습니다.",
+        "ru": "Jesse исправляет DISPLAY_PATH, чтобы экраны calc отображались, и сообщает, что теперь отображение работает как ожидалось.",
+        "zh": "Jesse 修复 DISPLAY_PATH 使 calc 界面能够显示，并表示显示现在符合预期。"
+      },
+      "awYh6IveKYPI-egd@mail.imca-cat.org": {
+        "de": "Lewis sagt, dass yyTransform_full.ui im calc-Modul existiert, und verweist statt motor2x1.ui auf motor2x.ui im motor-Modul.",
+        "en": "Lewis says yyTransform_full.ui exists in the calc module and suggests motor2x.ui in the motor module instead of motor2x1.ui.",
+        "fr": "Lewis indique que yyTransform_full.ui existe dans le module calc et suggère motor2x.ui dans le module motor au lieu de motor2x1.ui.",
+        "ja": "Lewis は yyTransform_full.ui が calc モジュールに存在すると述べ、motor2x1.ui ではなく motor モジュールの motor2x.ui を示唆した。",
+        "ko": "Lewis는 yyTransform_full.ui가 calc 모듈에 있다고 말하며 motor2x1.ui 대신 motor 모듈의 motor2x.ui를 언급했습니다.",
+        "ru": "Lewis сообщает, что yyTransform_full.ui есть в модуле calc, и вместо motor2x1.ui указывает на motor2x.ui в модуле motor.",
+        "zh": "Lewis 表示 yyTransform_full.ui 存在于 calc 模块，并提示 motor 模块中有 motor2x.ui，而不是 motor2x1.ui。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "Jesse behob das Problem fehlender Screens, indem er die calc-Screens zum DISPLAY_PATH hinzufügte; im Thread wird nicht gesagt, ob die Bragg-Gap-Steuerung fertig ist oder verwendet wird.",
+      "en": "Jesse resolved the missing-screen issue by adding the calc screens to DISPLAY_PATH; the thread does not state whether the Bragg-Gap control is finished or in use.",
+      "fr": "Jesse a résolu le problème des écrans manquants en ajoutant les écrans calc au DISPLAY_PATH ; le fil n'indique pas si le contrôle Bragg-Gap est terminé ou utilisé.",
+      "ja": "Jesse は calc 画面を DISPLAY_PATH に追加して画面欠落の問題を解決した；Bragg-Gap 制御が完成しているか使用されているかはスレッドで述べられていない。",
+      "ko": "Jesse는 calc 화면을 DISPLAY_PATH에 추가해 화면 누락 문제를 해결했습니다. Bragg-Gap 제어가 완성되었는지 또는 사용 중인지는 이 스레드에서 언급되지 않았습니다.",
+      "ru": "Jesse решил проблему отсутствующих экранов, добавив экраны calc в DISPLAY_PATH; в ветке не указано, завершено ли управление Bragg-Gap или используется ли оно.",
+      "zh": "Jesse 通过将 calc 界面加入 DISPLAY_PATH 解决了界面缺失问题；邮件中没有说明 Bragg-Gap 控制是否已完成或有人使用。"
+    },
+    "status": "answered",
+    "summary": {
+      "de": "Jesse fragte, ob die Bragg-Gap-Monochromator-Steuerung in synapps Optics fertig und einsatzbereit ist, und wies auf viele fehlende verlinkte Screens hin (yyTransform_full.ui, motor2x1.ui). Lewis erklärte, dass yyTransform_full.ui im calc-Modul und motor2x.ui im motor-Modul liegt. Jesse korrigierte daraufhin den DISPLAY_PATH, sodass die calc-Screens angezeigt wurden, und die Anzeige funktionierte wie erwartet; eine direkte Aussage zum Gesamtstatus oder zur Nutzung dieser Steuerung wurde nicht gemacht.",
+      "en": "Jesse asked whether the Bragg-Gap monochromator control in synapps Optics is finished and ready to use, noting missing linked screens such as yyTransform_full.ui and motor2x1.ui. Lewis pointed out that yyTransform_full.ui is in calc and motor2x.ui is in motor. Jesse fixed DISPLAY_PATH so the calc screens appeared and the display worked as expected; no direct confirmation of the control's overall status or use was stated.",
+      "fr": "Jesse a demandé si le contrôle du monochromateur Bragg-Gap dans synapps Optics est terminé et prêt à l'emploi, en signalant de nombreux écrans liés manquants (yyTransform_full.ui, motor2x1.ui). Lewis a indiqué que yyTransform_full.ui se trouve dans le module calc et motor2x.ui dans le module motor. Jesse a ensuite corrigé le DISPLAY_PATH pour que les écrans calc s'affichent et l'affichage a fonctionné comme prévu ; aucune conclusion directe sur l'état global ou l'utilisation de ce contrôle n'a été donnée.",
+      "ja": "Jesse は synapps Optics の Bragg-Gap モノクロメータ制御が完成して使用可能か質問し、yyTransform_full.ui や motor2x1.ui などのリンク先画面が欠けていると指摘した。Lewis は yyTransform_full.ui は calc モジュールに、motor2x.ui は motor モジュールにあると示した。Jesse は DISPLAY_PATH を修正して calc 画面が表示されるようにし、表示は期待どおりになったが、制御全体の状態や使用状況について直接の結論は示されていない。",
+      "ko": "Jesse는 synapps Optics의 Bragg-Gap 단색기 제어가 완성되어 사용 가능한지 질문하며 yyTransform_full.ui와 motor2x1.ui 등 링크 화면이 없다고 지적했습니다. Lewis는 yyTransform_full.ui가 calc 모듈에, motor2x.ui가 motor 모듈에 있다고 알려 주었습니다. Jesse는 DISPLAY_PATH를 수정해 calc 화면이 표시되도록 했고 화면은 예상대로 동작했지만, 제어의 전체 상태나 사용 여부에 대한 직접적인 결론은 제시되지 않았습니다.",
+      "ru": "Jesse спросил, завершено ли управление монохроматором Bragg-Gap в synapps Optics и готово ли оно к использованию, отметив множество отсутствующих связанных экранов (yyTransform_full.ui, motor2x1.ui). Lewis указал, что yyTransform_full.ui находится в модуле calc, а motor2x.ui — в модуле motor. Затем Jesse исправил DISPLAY_PATH, чтобы экраны calc отображались, и отображение заработало как ожидалось; прямого вывода об общем статусе или использовании этого управления не было.",
+      "zh": "Jesse 询问 synapps Optics 中 Bragg-Gap 单色器控制是否已完成并可用，并指出 yyTransform_full.ui 和 motor2x1.ui 等链接界面缺失。Lewis 指出 yyTransform_full.ui 位于 calc 模块，motor2x.ui 位于 motor 模块。Jesse 随后修复了 DISPLAY_PATH 中缺少 calc 界面的问题，显示恢复正常；邮件中没有直接说明该控制的整体状态或是否有人使用。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "Optics",
+      "Bragg-Gap",
+      "monochromator",
+      "DISPLAY_PATH",
+      "screens"
+    ],
+    "title": {
+      "de": "Frage zum Bragg-Gap-Monochromator im Optics-Paket",
+      "en": "Question about Bragg-Gap monochromator in Optics package",
+      "fr": "Question sur le monochromateur Bragg-Gap dans le paquet Optics",
+      "ja": "OpticsパッケージのBragg-Gapモノクロメータに関する質問",
+      "ko": "Optics 패키지의 Bragg-Gap 단색기 관련 질문",
+      "ru": "Вопрос о монохроматоре Bragg-Gap в пакете Optics",
+      "zh": "关于Optics包中Bragg-Gap单色器的问题"
+    }
+  },
+  "3fccd82fcfa9a707578e6f2d0607c8469cbeb386810df899f70f04e880f3bd8c": {
+    "category": "Question",
+    "generated_at": "2026-12-14T19:03:18.554588+00:00",
+    "message_summaries": {
+      "PH0PR09MB113099D11CFA4677B350087BED6442@PH0PR09MB11309.namprd09.prod.outlook.com": {
+        "de": "Tim Mooney schlägt vor, die Terme in den x?y:z-Ausdrücken in Klammern zu setzen, und sagt, dass er die Parsing-Logik für diesen Operator nie vollständig richtig hinbekommen habe.",
+        "en": "Tim Mooney suggests parenthesizing the terms in the x?y:z expressions and says he never got the parsing for that operator completely right.",
+        "fr": "Tim Mooney suggère de mettre des parenthèses autour des termes des expressions x?y:z et indique qu’il n’a jamais complètement corrigé l’analyse syntaxique de cet opérateur.",
+        "ja": "Tim Mooney は x?y:z 式の各項を括弧で囲むことを提案し、その演算子の構文解析を完全には正しくできなかったと述べています。",
+        "ko": "Tim Mooney는 x?y:z 표현식의 항목을 괄호로 묶어 보라고 제안하며, 해당 연산자의 구문 분석을 완전히 올바르게 만든 적이 없다고 말했습니다.",
+        "ru": "Tim Mooney предлагает заключить члены выражений x?y:z в скобки и говорит, что ему так и не удалось полностью правильно реализовать разбор этого оператора.",
+        "zh": "Tim Mooney 建议在 x?y:z 表达式中的各项外加括号，并说他从未把该运算符的解析完全弄对。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "Es wird keine bestätigte Lösung genannt; es wurde nur ein Vorschlag zum Parsing gemacht.",
+      "en": "No confirmed resolution is stated; only a parsing suggestion was offered.",
+      "fr": "Aucune résolution confirmée n’est indiquée ; seule une suggestion d’analyse syntaxique a été proposée.",
+      "ja": "確定した解決策は示されておらず、構文解析に関する提案だけが行われています。",
+      "ko": "확인된 해결책은 제시되지 않았고, 구문 분석 제안만 있었습니다.",
+      "ru": "Подтверждённое решение не указано; было предложено только замечание по разбору выражения.",
+      "zh": "未说明已确认的解决方案；仅提出了一个解析方面的建议。"
+    },
+    "status": "open",
+    "summary": {
+      "de": "Ein Tech-talk-Nutzer fragte, wie ein calcout record mit einem calc-Ausdruck mit x?y:z und Zuweisungen einen Byte-Wert zwischen 1 und 128 hin- und herschalten kann, aber der IOC lehnte den Ausdruck ab. Tim Mooney schlug vor, die Terme in den x?y:z-Ausdrücken in Klammern zu setzen, und merkte an, dass er die Parsing-Logik für diesen Operator nie vollständig richtig hinbekommen habe. Es wird nicht bestätigt, dass dies das Problem löst.",
+      "en": "A Tech-talk user asked how to make a calcout record slide a byte value back and forth between 1 and 128 using a calc expression with x?y:z and assignments, but the IOC rejected the expression. Tim Mooney suggested putting parentheses around the terms in the x?y:z expressions, noting he was not sure the parser for that operator was completely correct. No confirmation that this resolves the issue is given.",
+      "fr": "Un utilisateur de Tech-talk a demandé comment faire osciller une valeur d’octet entre 1 et 128 avec un calcout record au moyen d’une expression calc contenant x?y:z et des affectations, mais l’IOC a rejeté l’expression. Tim Mooney a suggéré de mettre des parenthèses autour des termes des expressions x?y:z, en précisant qu’il n’avait jamais complètement corrigé l’analyse syntaxique de cet opérateur. Aucune confirmation que cette suggestion résout le problème n’est donnée.",
+      "ja": "Tech-talk のユーザーが、x?y:z と代入を含む calc 式を使ってバイト値を 1 と 128 の間で往復させる calcout record の方法を尋ねましたが、IOC はその式を受け付けませんでした。Tim Mooney は x?y:z 式の各項を括弧で囲むことを提案し、その演算子の構文解析を完全には正しくできなかったと述べています。この提案で問題が解決したという確認は示されていません。",
+      "ko": "Tech-talk 사용자가 x?y:z와 대입을 포함한 calc 표현식으로 바이트 값을 1과 128 사이에서 왕복시키는 calcout record 방법을 질문했지만 IOC가 그 표현식을 거부했습니다. Tim Mooney는 x?y:z 표현식의 항목을 괄호로 묶어 보라고 제안하며, 해당 연산자의 구문 분석을 완전히 올바르게 만든 적이 없다고 말했습니다. 이 제안이 문제를 해결했다는 확인은 제시되지 않았습니다.",
+      "ru": "Пользователь Tech-talk спросил, как заставить calcout record с помощью calc-выражения с x?y:z и присваиваниями перемещать значение байта туда и обратно между 1 и 128, но IOC отклонил это выражение. Tim Mooney предложил заключить члены выражений x?y:z в скобки и отметил, что ему так и не удалось полностью правильно реализовать разбор этого оператора. Подтверждения того, что это решает проблему, не приведено.",
+      "zh": "一位 Tech-talk 用户询问如何让 calcout record 使用带 x?y:z 和赋值的 calc 表达式，使一个字节值在 1 和 128 之间来回滑动，但 IOC 拒绝了该表达式。Tim Mooney 建议在 x?y:z 表达式中的各项外加括号，并指出他从未把该运算符的解析完全弄对。没有给出确认此建议能解决问题的回复。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "calcout",
+      "CALC",
+      "x?y:z",
+      "parsing"
+    ],
+    "title": {
+      "de": "Re: CALC Out-Frage...",
+      "en": "Re: CALC Out question...",
+      "fr": "Re : question sur CALC Out...",
+      "ja": "Re: CALC Out の質問...",
+      "ko": "Re: CALC Out 질문...",
+      "ru": "Re: вопрос по CALC Out...",
+      "zh": "回复：CALC Out 问题……"
+    }
+  },
+  "5c289b8e355eeb5c44065a8549bb87bc488939e65d386ca741c2add8b5e4ec03": {
+    "category": "Announcement",
+    "generated_at": "2026-12-14T19:00:12.500230+00:00",
+    "message_summaries": {
+      "ba8cc1ed-faad-43bd-bc31-4d5f22f3a900@lnls.br": {
+        "de": "Kündigt das AreaDetector-Kollaborationstreffen am 3. Dezember um 15:00 UTC an und nennt Links zu Agenda, Meeting und Chat, die Repository-Liste sowie Hinweise zur Einladungsliste.",
+        "en": "Announces the December 3rd AreaDetector Collaboration Meeting at 15:00 UTC and provides agenda, meeting, chat links, repository list, and invite-list instructions.",
+        "fr": "Annonce la réunion de collaboration AreaDetector du 3 décembre à 15:00 UTC et fournit les liens vers l’ordre du jour, la réunion et le chat, la liste des dépôts et les instructions pour la liste d’invitation.",
+        "ja": "12 月 3 日 15:00 UTC の AreaDetector コラボレーション会議を告知し、議題、会議、チャットのリンク、リポジトリ一覧、招待リストの案内を示しています。",
+        "ko": "12월 3일 15:00 UTC AreaDetector 협업 회의를 알리고 의제, 회의, 채팅 링크, 저장소 목록, 초대 목록 안내를 제공합니다.",
+        "ru": "Объявляет о совещании по сотрудничеству AreaDetector 3 декабря в 15:00 UTC и приводит ссылки на повестку, встречу и чат, список репозиториев и указания по списку приглашённых.",
+        "zh": "宣布 12 月 3 日 15:00 UTC 的 AreaDetector 协作会议，并提供议程、会议、聊天链接、仓库列表和邀请列表说明。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "Es wird kein Ergebnis genannt; die Nachricht ist eine Ankündigung.",
+      "en": "No outcome is stated; the message is an announcement.",
+      "fr": "Aucun résultat n’est indiqué ; le message est une annonce.",
+      "ja": "結果は記載されていません。このメッセージは告知です。",
+      "ko": "결과는 언급되지 않았습니다. 이 메시지는 공지입니다.",
+      "ru": "Результат не указан; сообщение является объявлением.",
+      "zh": "未说明结果；该邮件是公告。"
+    },
+    "status": "announced",
+    "summary": {
+      "de": "Érico Nogueira Rolim kündigte an, dass das AreaDetector-Kollaborationstreffen am 3. Dezember um 15:00 UTC stattfinden wird. Die Nachricht enthält Links zu Agenda, Meeting und EPICS Chat Server, listet die in der Agenda enthaltenen Repositories auf und bittet Interessierte, relevante Agenda-Punkte vorab zu prüfen/zu bearbeiten und den Absender für die Aufnahme in die Einladungsliste zu kontaktieren.",
+      "en": "Érico Nogueira Rolim announced that the AreaDetector Collaboration Meeting will be held on December 3rd at 15:00 UTC. The message links the agenda, meeting, and EPICS Chat Server, lists repositories included in the agenda, and asks interested people to review/act on agenda items beforehand and contact the sender to be added to the invite list.",
+      "fr": "Érico Nogueira Rolim a annoncé que la réunion de collaboration AreaDetector aura lieu le 3 décembre à 15:00 UTC. Le message fournit les liens vers l’ordre du jour, la réunion et l’EPICS Chat Server, liste les dépôts inclus dans l’ordre du jour, et demande aux personnes intéressées de consulter/traiter les points pertinents avant la réunion et de contacter l’expéditeur pour être ajoutées à la liste d’invitation.",
+      "ja": "Érico Nogueira Rolim 氏は、AreaDetector コラボレーション会議が 12 月 3 日 15:00 UTC に開催されると告知しました。メッセージには議題、会議、EPICS Chat Server へのリンク、議題に含まれるリポジトリの一覧が示され、関心のある人は会前に議題項目を確認・対応し、招待リストに追加希望なら送信者に連絡するよう求めています。",
+      "ko": "Érico Nogueira Rolim이 AreaDetector 협업 회의가 12월 3일 15:00 UTC에 열린다고 알렸습니다. 메시지는 의제, 회의, EPICS Chat Server 링크와 의제에 포함된 저장소 목록을 제공하며, 관심 있는 사람들에게 회의 전에 의제 항목을 검토·처리하고 초대 목록에 포함되려면 발신자에게 연락하라고 요청합니다.",
+      "ru": "Érico Nogueira Rolim объявил, что совещание по сотрудничеству AreaDetector состоится 3 декабря в 15:00 UTC. В сообщении приведены ссылки на повестку, встречу и EPICS Chat Server, перечислены репозитории в повестке, а заинтересованных лиц просят заранее просмотреть соответствующие пункты повестки и при необходимости выполнить их, а также связаться с отправителем, чтобы попасть в список приглашённых.",
+      "zh": "Érico Nogueira Rolim 宣布 AreaDetector 协作会议将于 12 月 3 日 15:00 UTC 举行。邮件提供了议程、会议和 EPICS Chat Server 的链接，列出了议程涉及的仓库，并请感兴趣者会前查看/处理相关议程事项，并私下联系发件人以加入邀请列表。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "AreaDetector",
+      "collaboration meeting",
+      "EPICS Chat"
+    ],
+    "title": {
+      "de": "AreaDetector-Kollaborationstreffen - 3. Dezember",
+      "en": "AreaDetector Collaboration Meeting - December 3rd",
+      "fr": "Réunion de collaboration AreaDetector - 3 décembre",
+      "ja": "AreaDetector コラボレーション会議 - 12月3日",
+      "ko": "AreaDetector 협업 회의 - 12월 3일",
+      "ru": "Совещание по сотрудничеству AreaDetector — 3 декабря",
+      "zh": "AreaDetector 协作会议 - 12月3日"
+    }
+  },
+  "dba6b26729d9bbb6b738872d1a4888f2d4b71c7cb3edb52b2192f3729af0311a": {
+    "category": "Announcement",
+    "generated_at": "2026-12-14T18:59:02.711699+00:00",
+    "message_summaries": {
+      "fc16c048-72d0-40a5-9eeb-e0d0933150e9@gmail.com": {
+        "de": "Meldet einen bestätigten sicherheitsrelevanten CA-Pufferüberlauf-Fehler in EPICS Base 3.16.1+, nennt eine laufende Korrektur und gibt eine Konfigurationsumgehung an.",
+        "en": "Announces a confirmed security-relevant CA buffer-overflow bug in EPICS Base 3.16.1+, says a fix is underway, and gives a configuration workaround.",
+        "fr": "Annonce un bug de débordement de tampon CA confirmé et lié à la sécurité dans EPICS Base 3.16.1+, indique qu'un correctif est en cours et fournit une solution de contournement par configuration.",
+        "ja": "EPICS Base 3.16.1+ で確認されたセキュリティ関連の CA バッファオーバーフローバグを公表し、修正作業中であることと設定による回避方法を示しています。",
+        "ko": "EPICS Base 3.16.1+에서 확인된 보안 관련 CA 버퍼 오버플로 버그를 알리고, 수정 작업이 진행 중이며 구성 회피 방법을 제시합니다.",
+        "ru": "Сообщает о подтверждённой ошибке переполнения буфера CA, связанной с безопасностью, в EPICS Base 3.16.1+, указывает, что исправление готовится, и приводит обходной путь через конфигурацию.",
+        "zh": "宣布 EPICS Base 3.16.1+ 中已确认的、与安全相关的 CA 缓冲区溢出缺陷，说明修复正在进行，并给出配置规避方法。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "Ein Ergebnis der Korrektur wird nicht genannt; die Nachricht besagt, dass eine Korrektur begonnen hat, und nennt eine Konfigurationsumgehung.",
+      "en": "No fix outcome is stated; the message says work on a fix has started and provides a configuration workaround.",
+      "fr": "Aucun résultat de correctif n'est indiqué ; le message dit qu'un correctif est en cours et fournit une solution de contournement par configuration.",
+      "ja": "修正の結果は示されておらず、修正作業が開始されたことと設定による回避方法が記載されています。",
+      "ko": "수정 결과는 언급되지 않았으며, 수정 작업이 시작되었고 구성 회피 방법이 제공된다고 밝힙니다.",
+      "ru": "Результат исправления не указан; в сообщении говорится, что работа над исправлением началась, и приводится обходной путь через конфигурацию.",
+      "zh": "未说明修复结果；消息称修复工作已开始，并提供了配置规避方法。"
+    },
+    "status": "action_required",
+    "summary": {
+      "de": "Ein bestätigter Fehler in der CA-Nachrichtenverarbeitung mit Sicherheitsauswirkungen betrifft EPICS Base ab Version 3.16.1: Eine empfangene CA-Nachricht mit einem Größenfeld zwischen 0xFFFFFFE0 und 0xFFFFFFE7 kann auf den Puffer-Neuallokationspfaden von RSRV oder libca einen Ganzzahlüberlauf und einen Pufferüberlauf verursachen. Eine Korrektur ist in Arbeit, und das Problem kann durch Setzen von $EPICS_CA_AUTO_ARRAY_BYTES=NO und eines geeigneten Werts für $EPICS_CA_MAX_ARRAY_BYTES vermieden werden.",
+      "en": "A confirmed CA message-processing bug with security implications affects EPICS Base 3.16.1 and later: a received CA message with a size field from 0xFFFFFFE0 to 0xFFFFFFE7 can cause an integer overflow and buffer overrun on RSRV or libca buffer-reallocation paths. A fix is in progress, and the issue can be avoided by setting $EPICS_CA_AUTO_ARRAY_BYTES=NO and an appropriate $EPICS_CA_MAX_ARRAY_BYTES.",
+      "fr": "Un bug confirmé de traitement des messages CA ayant des implications de sécurité affecte EPICS Base 3.16.1 et versions ultérieures : un message CA reçu dont le champ de taille est compris entre 0xFFFFFFE0 et 0xFFFFFFE7 peut provoquer un dépassement d'entier et un débordement de tampon sur les chemins de réallocation de tampon de RSRV ou de libca. Un correctif est en cours, et le problème peut être évité en définissant $EPICS_CA_AUTO_ARRAY_BYTES=NO puis une valeur appropriée pour $EPICS_CA_MAX_ARRAY_BYTES.",
+      "ja": "セキュリティ上の影響がある CA メッセージ処理のバグが確認され、EPICS Base 3.16.1 以降に影響します。受信した CA メッセージのサイズフィールドが 0xFFFFFFE0 から 0xFFFFFFE7 の場合、RSRV または libca のバッファ再割り当て経路で整数オーバーフローとバッファオーバーランを引き起こす可能性があります。修正作業は開始されており、$EPICS_CA_AUTO_ARRAY_BYTES=NO と適切な $EPICS_CA_MAX_ARRAY_BYTES を設定することで回避できます。",
+      "ko": "보안 영향이 있는 CA 메시지 처리 버그가 확인되었으며 EPICS Base 3.16.1 이상에 영향을 줍니다. 수신된 CA 메시지의 크기 필드가 0xFFFFFFE0에서 0xFFFFFFE7 사이이면 RSRV 또는 libca의 버퍼 재할당 경로에서 정수 오버플로와 버퍼 오버런을 일으킬 수 있습니다. 수정 작업이 시작되었으며 $EPICS_CA_AUTO_ARRAY_BYTES=NO와 적절한 $EPICS_CA_MAX_ARRAY_BYTES를 설정하여 회피할 수 있습니다.",
+      "ru": "Подтверждена ошибка обработки сообщений CA с последствиями для безопасности, затрагивающая EPICS Base начиная с версии 3.16.1: полученное сообщение CA с полем размера от 0xFFFFFFE0 до 0xFFFFFFE7 может вызвать целочисленное переполнение и переполнение буфера на путях перераспределения буфера в RSRV или libca. Исправление уже готовится, а проблему можно обойти, задав $EPICS_CA_AUTO_ARRAY_BYTES=NO и подходящее значение $EPICS_CA_MAX_ARRAY_BYTES.",
+      "zh": "已确认一个具有安全影响的 CA 消息处理缺陷，影响 EPICS Base 3.16.1 及更高版本：收到的 CA 消息若其大小字段在 0xFFFFFFE0 到 0xFFFFFFE7 之间，可能在 RSRV 或 libca 的缓冲区重新分配路径上导致整数溢出和缓冲区越界。修复工作已开始，可通过设置 $EPICS_CA_AUTO_ARRAY_BYTES=NO 并设置合适的 $EPICS_CA_MAX_ARRAY_BYTES 来规避该问题。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "EPICS Base",
+      "CA",
+      "security",
+      "buffer overflow",
+      "workaround"
+    ],
+    "title": {
+      "de": "CA-Pufferüberlauf während der Puffererweiterung",
+      "en": "CA buffer overflow during buffer expand",
+      "fr": "Débordement de tampon CA lors de l'extension du tampon",
+      "ja": "バッファ拡張中の CA バッファオーバーフロー",
+      "ko": "버퍼 확장 중 CA 버퍼 오버플로",
+      "ru": "Переполнение буфера CA при расширении буфера",
+      "zh": "缓冲区扩展期间的 CA 缓冲区溢出"
+    }
+  }
+}

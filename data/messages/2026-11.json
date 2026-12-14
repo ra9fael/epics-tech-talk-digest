@@ -1,0 +1,107 @@
+{
+  "BN0PR10MB5222A9BA52817DADED34B09992442@BN0PR10MB5222.namprd10.prod.outlook.com": {
+    "author": "Jesse Hopkins via Tech-talk",
+    "category": "Question",
+    "date": "Tue, 24 Nov 2026 22:49:01 GMT",
+    "id": "BN0PR10MB5222A9BA52817DADED34B09992442@BN0PR10MB5222.namprd10.prod.outlook.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01106.php",
+    "new_content": "Hi folks, I’m working on setting up controls for a new monochromator. I noticed there is a (relatively) new monochromator geometry in the synapps Optics package called Bragg-Gap that only controls theta and y in the monochromator. This could work well for our system as we have a walking crystal geometry (long second crystal with no Z translation). I was playing around with the control screen and noticed that a lot of the linked screens don’t exist. In particular, many of the E,O Transforms and L Transforms menu choices link to a yyTransform_full.ui screen that doesn’t exist. Similarly the Motors button links to a motor2x1.ui that doesn’t exist. This got me wondering whether this control is really finished and ready to use, or if it’s still under development. Can anyone comment on the status of this Bragg-Gap monochromator control, whether you use it and if it works as expected? All the best. - Jesse",
+    "summary_no_ai": "Hi folks, I’m working on setting up controls for a new monochromator. I noticed there is a (relatively) new monochromator geometry in the synapps Optics package called Bragg-Gap that only controls theta and y in the monochromator.",
+    "tags": [
+      "AreaDetector",
+      "Motor"
+    ],
+    "title": "Question about Bragg-Gap monochromator in Optics package"
+  },
+  "BN0PR10MB5222CD7F087BB3963B361B9F92432@BN0PR10MB5222.namprd10.prod.outlook.com": {
+    "author": "Jesse Hopkins via Tech-talk",
+    "category": "Question",
+    "date": "Wed, 25 Nov 2026 15:42:39 GMT",
+    "id": "BN0PR10MB5222CD7F087BB3963B361B9F92432@BN0PR10MB5222.namprd10.prod.outlook.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01108.php",
+    "new_content": "Hi Lewis, Thanks for the tip! This sent me down the path of figuring out why the calc screens aren’t in my DISPLAY_PATH, and once I fixed that things seem to display as expected. All the best. - Jesse",
+    "summary_no_ai": "Hi Lewis, Thanks for the tip! This sent me down the path of figuring out why the calc screens aren’t in my DISPLAY_PATH, and once I fixed that things seem to display as expected.",
+    "tags": [
+      "CALC",
+      "Motor"
+    ],
+    "title": "Re: [Ext]Re: Question about Bragg-Gap monochromator in Optics package"
+  },
+  "DU0PR10MB9325E060F7EA35E6CC7FBBD197412@DU0PR10MB9325.EURPRD10.PROD.OUTLOOK.COM": {
+    "author": "Gabriel Fedel via Tech-talk",
+    "category": "Release",
+    "date": "Fri, 27 Nov 2026 13:17:57 GMT",
+    "id": "DU0PR10MB9325E060F7EA35E6CC7FBBD197412@DU0PR10MB9325.EURPRD10.PROD.OUTLOOK.COM",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01109.php",
+    "new_content": "Dear all We are happy to announce that the mrfioc2 2.8.0 is now available The source code is available here: https://github.com/epics-modules/mrfioc2 And the documentation and changelog here: https://epics-modules.github.io/mrfioc2/ This new release groups a serie of fixes and new features, some of them for latest version of the mrf firmware. I would like to thank to all the collaborators of this latest release: @Insomnia1437 @jerzyjamroz @mdavidsaver @gabriel-desmarchelier (1st contribution!) @minijackson (1st contribution!) I also would like to use the opportunity to ask for those who still have a fork of mrfioc2 with features not merged into upstream please open a pull request to the upstream. We are trying to review and merge changes within a reasonable amount of time. Cheers Gabriel Fedel",
+    "summary_no_ai": "Dear all We are happy to announce that the mrfioc2 2.8.0 is now available The source code is available here: https://github.com/epics-modules/mrfioc2 And the documentation and changelog here: https://epics-modules.github.io/mrfioc2/ This new release groups a serie of fixes and new features, some of them for latest version of the mrf firmware. I would like to thank to all the collaborators of this latest release: @Insomnia1437 @jerzyjamroz @mdavidsaver @gabriel-desmarchelier (1st contribution!) @minijackson (1st contribution!) I also would like to use the opportunity to ask for those who still have a fork of mrfioc2 with features not merged into upstream please open a pull request to the upstream.",
+    "tags": [],
+    "title": "mrfioc2 2.8.0 released"
+  },
+  "PA4PR08MB6287D78C7C9464B236CD4AA2A14F2@PA4PR08MB6287.eurprd08.prod.outlook.com": {
+    "author": "Abdalla Ahmad via Tech-talk",
+    "category": "Release",
+    "date": "Sun, 29 Nov 2026 06:46:44 GMT",
+    "id": "PA4PR08MB6287D78C7C9464B236CD4AA2A14F2@PA4PR08MB6287.eurprd08.prod.outlook.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01110.php",
+    "new_content": "Hi Gabriel Do you have any plans to include MRF hardware's ethernet interface support, or do you prefer to keep it supporting VME only? Our timing control system uses an in-house EPICS driver to control MRF hardware via ethernet. Let me know if it is of any interest for you. Best Regards, Abdalla. From: Tech-talk <tech-talk-bounces at aps.anl.gov> on behalf of Gabriel Fedel via Tech-talk <tech-talk at aps.anl.gov> Sent: Friday, November 27, 2026 4:17 PM To: tech-talk at aps.anl.gov <tech-talk at aps.anl.gov> Subject: mrfioc2 2.8.0 released Dear all We are happy to announce that the mrfioc2 2.8.0 is now available The source code is available here: https://github.com/epics-modules/mrfioc2 And the documentation and changelog here: https://epics-modules.github.io/mrfioc2/ This new release groups a serie of fixes and new features, some of them for latest version of the mrf firmware. I would like to thank to all the collaborators of this latest release: @Insomnia1437 @jerzyjamroz @mdavidsaver @gabriel-desmarchelier (1st contribution!) @minijackson (1st contribution!) I also would like to use the opportunity to ask for those who still have a fork of mrfioc2 with features not merged into upstream please open a pull request to the upstream. We are trying to review and merge changes within a reasonable amount of time. Cheers Gabriel Fedel",
+    "summary_no_ai": "Hi Gabriel Do you have any plans to include MRF hardware's ethernet interface support, or do you prefer to keep it supporting VME only? Our timing control system uses an in-house EPICS driver to control MRF hardware via ethernet.",
+    "tags": [],
+    "title": "Re: mrfioc2 2.8.0 released"
+  },
+  "PH0PR09MB113099D11CFA4677B350087BED6442@PH0PR09MB11309.namprd09.prod.outlook.com": {
+    "author": "Mooney, Tim M. via Tech-talk",
+    "category": "Release",
+    "date": "Tue, 24 Nov 2026 03:52:09 GMT",
+    "id": "PH0PR09MB113099D11CFA4677B350087BED6442@PH0PR09MB11309.namprd09.prod.outlook.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01105.php",
+    "new_content": "I would try putting parentheses around the terms in the x?y:z expressions. I don't think I ever got the parsing for that operator completely right. Tim Mooney (mooney at anl.gov) (630)252-5417 Beamline Controls Group (www.aps.anl.gov) Advanced Photon Source, Argonne National Lab From: Tech-talk <tech-talk-bounces at aps.anl.gov> on behalf of Dudley, David via Tech-talk <tech-talk at aps.anl.gov> Sent: Monday, November 23, 2026 3:04 PM To: tech-talk at aps.anl.gov <tech-talk at aps.anl.gov> Subject: CALC Out question... I’m trying to slide a bit in a byte back and forth for diagnostic use. Basically, the sequence I’m looking for is 1 . 2 . 4 . 8 . 16 . 32 . 64 . 128 . 64 . 32 . 16 . 8 . 4 . 2 . 1 … repeat… Using a calcout record, seems to me that I want the calc field To be “a*b; a>=128 ? b:=0.5 : b:=2; a<=1 ? b:=2 : b:=0.5\" Initially, A=1, B=2. A is linked to the previous value. My sense is each pass, A should either be doubled, or halved. Starting, A has a 1. It’s doubled. When the value reaches 128, I switch to halving. When it reaches 1 (or less), I switch to doubling again. This statement is not accepted by the IOC, but seems to me that from the documentation, it should be. Any brilliant ideas (or just educated guesses)? Later- David",
+    "summary_no_ai": "I would try putting parentheses around the terms in the x?y:z expressions. I don't think I ever got the parsing for that operator completely right.",
+    "tags": [
+      "AreaDetector",
+      "CALC"
+    ],
+    "title": "Re: CALC Out question..."
+  },
+  "awYh6IveKYPI-egd@mail.imca-cat.org": {
+    "author": "J. Lewis Muir via Tech-talk",
+    "category": "Question",
+    "date": "Tue, 24 Nov 2026 23:51:19 GMT",
+    "id": "awYh6IveKYPI-egd@mail.imca-cat.org",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01107.php",
+    "new_content": "On 11/24, Jesse Hopkins via Tech-talk wrote: Hi, Jesse! yyTransform_full.ui exists in the calc module, so maybe it's expecting that? I don't know about a motor2x1.ui file, but there is a motor2x.ui (i.e., without the '1' on the end) in the motor module. Regards, Lewis",
+    "summary_no_ai": "On 11/24, Jesse Hopkins via Tech-talk wrote: Hi, Jesse! yyTransform_full.ui exists in the calc module, so maybe it's expecting that?",
+    "tags": [
+      "CALC",
+      "Motor"
+    ],
+    "title": "Re: Question about Bragg-Gap monochromator in Optics package"
+  },
+  "ba8cc1ed-faad-43bd-bc31-4d5f22f3a900@lnls.br": {
+    "author": "Érico Nogueira Rolim via Tech-talk",
+    "category": "Announcement",
+    "date": "Mon, 30 Nov 2026 21:44:04 GMT",
+    "id": "ba8cc1ed-faad-43bd-bc31-4d5f22f3a900@lnls.br",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01111.php",
+    "new_content": "Hi folks! This month's meeting will be on December 3rd at 15:00 UTC. Some useful links are available below. If attendants (and anyone else who's interested) could take a look at the agenda - and act on relevant items if possible - before the meeting, that would be greatly appreciated. If you wish to discuss the meeting in a more informal setting, the AreaDetector room is available in the EPICS Chat Server. Please contact me outside tech-talk (either email or EPICS Chat) if you'd like to be included in the invite list, so it can be in your calendar. The repositories included in the agenda are: ADCSimDetector, ADCore, ADDexela, ADEiger, ADEuresys, ADLambda, ADLightField, ADMerlin, ADPerkinElmer, ADPilatus, ADSBIG, ADSupport, ADViewers, ADVimba, NDDriverStdArrays, specsAnalyser. Useful links: Meeting: https://urldefense.us/v3/__https://teams.microsoft.com/l/meetup-join/19*3ameeting_ZDJlOTI1N2UtOTNhOS00NzNlLWJjNjItY2ZhYmY1MThiMWFm*40thread.v2/0?context=*7b*22Tid*22*3a*22ed764e1f-b3b8-4aaf-8fb2-1d05be08443b*22*2c*22Oid*22*3a*22d394739f-da48-4ea1-aba3-6ccf4c14ea4f*22*7d__;JSUlJSUlJSUlJSUlJSUl!!G_uCfscf7eWS!fecoQ4bzVkBMQXW_eeQgMOc8lKrDB1OXvEYTxU0rhkFhGUDLZyaQ-g3HddIIfrGhaWKeDN8LLvs2bkDtOUI-rvtMVyM$ EPICS Chat Server: https://urldefense.us/v3/__https://epics-controls.org/epics-chat/__;!!G_uCfscf7eWS!fecoQ4bzVkBMQXW_eeQgMOc8lKrDB1OXvEYTxU0rhkFhGUDLZyaQ-g3HddIIfrGhaWKeDN8LLvs2bkDtOUI-a-XKgcU$ Meeting agenda: https://urldefense.us/v3/__https://github.com/areaDetector/collaboration/blob/master/2026-12-03.md__;!!G_uCfscf7eWS!fecoQ4bzVkBMQXW_eeQgMOc8lKrDB1OXvEYTxU0rhkFhGUDLZyaQ-g3HddIIfrGhaWKeDN8LLvs2bkDtOUI-4pD4AGo$ Cheers, Érico Aviso Legal: Esta mensagem e seus anexos podem conter informações confidenciais e/ou de uso restrito. Observe atentamente seu conteúdo e considere eventual consulta ao remetente antes de copiá-la, divulgá-la ou distribuí-la. Se você recebeu esta mensagem por engano, por favor avise o remetente e apague-a imediatamente. Disclaimer: This email and its att",
+    "summary_no_ai": "This month's meeting will be on December 3rd at 15:00 UTC. Some useful links are available below.",
+    "tags": [
+      "AreaDetector"
+    ],
+    "title": "AreaDetector Collaboration Meeting - December 3rd"
+  },
+  "fc16c048-72d0-40a5-9eeb-e0d0933150e9@gmail.com": {
+    "author": "Michael Davidsaver via Tech-talk",
+    "category": "Release",
+    "date": "Mon, 30 Nov 2026 23:02:21 GMT",
+    "id": "fc16c048-72d0-40a5-9eeb-e0d0933150e9@gmail.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01112.php",
+    "new_content": "All, Last week we (Base developers) received a private report about a bug in CA message processing with security implications. This has been confirmed. As part of our evolving policy for handing such reports, we are making this known immediately. Work on a fix has already started. https ://github.com/epics-base/epics-base/issues/1052 For EPICS Base beginning with version 3.16.1, a received CA message with a message size field between 0xFFFFFFE0 and 0xFFFFFFE7 inclusive can cause an integer overflow leading to a buffer overrun. This can happen on either the server (RSRV) or client (libca) side, on the code paths for automatic buffer reallocation. This issue can be immediately avoided by configuration. Set the environment variable $EPICS_CA_AUTO_ARRAY_BYTES=NO, and then set $EPICS_CA_MAX_ARRAY_BYTES to an appropriate value for the application(s) in question.",
+    "summary_no_ai": "All, Last week we (Base developers) received a private report about a bug in CA message processing with security implications. This has been confirmed.",
+    "tags": [
+      "AreaDetector",
+      "Security"
+    ],
+    "title": "CA buffer overflow during buffer expand"
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "070ecb55d0835ab80340b654bcbedb47accc281e3a43f707d9395a9b53aa993f": {
+    "category": "Question",
+    "generated_at": "2026-12-14T18:39:43.951772+00:00",
+    "message_summaries": {
+      "037609b0-f963-4ea2-a08b-7b48aaa1565a.dwy101@aliyun.com": {
+        "de": "Meldet detaillierte Symptome eines Andor DV440 Frame-Transfer-CCD, das zwischen Frames das Signal der Bildfläche verliert, mit geringerem Rauschen, keiner Reaktion auf Licht und keiner Erholung durch Netzzyklus.",
+        "en": "Reports detailed symptoms of an Andor DV440 frame-transfer CCD that loses image-area signal between frames, with lower noise, no response to light, and no recovery from power cycling.",
+        "fr": "Rapporte les symptômes détaillés d’un CCD à transfert de trame Andor DV440 qui perd le signal de la zone image entre les trames, avec un bruit plus faible, aucune réponse à la lumière et aucune récupération après mise hors/sous tension.",
+        "ja": "Andor DV440 フレームトランスファーCCD がフレーム間でイメージ領域の信号を失い、不良フレームではノイズが低く、光に反応せず、電源再投入でも復旧しないという詳細な症状を報告している。",
+        "ko": "Andor DV440 프레임 전송 CCD가 프레임 사이에 이미지 영역 신호를 잃고, 불량 프레임에서 노이즈가 더 낮으며 빛에 반응하지 않고 전원 재인가로도 복구되지 않는다는 상세 증상을 보고했다.",
+        "ru": "Подробно описывает симптомы ПЗС с кадровым переносом Andor DV440, который теряет сигнал области изображения между кадрами, с более низким шумом, отсутствием реакции на свет и без восстановления после перезапуска питания.",
+        "zh": "详细报告 Andor DV440 帧转移 CCD 在帧间丢失图像区信号，坏帧噪声更低、对光无响应，且断电重启无效。"
+      },
+      "14C2E5D4-FA49-4175-985B-7D39F16D53C1@cars.uchicago.edu": {
+        "de": "Legt nahe, dass Andor am ehesten den Fehler identifizieren kann, und fragt, ob sie kontaktiert wurden und was sie geantwortet haben.",
+        "en": "Suggests that Andor is most likely able to identify the fault and asks whether they were contacted and what they said.",
+        "fr": "Suggère qu’Andor est le plus à même d’identifier la panne et demande s’ils ont été contactés et ce qu’ils ont répondu.",
+        "ja": "Andor が故障特定に最も適している可能性が高いと述べ、問い合わせたかどうかとその回答を尋ねている。",
+        "ko": "Andor가 고장을 식별할 가능성이 가장 크다며, 문의했는지와 답변 내용을 물었다.",
+        "ru": "Предполагает, что Andor скорее всего сможет определить неисправность, и спрашивает, обращались ли к ним и что они ответили.",
+        "zh": "建议 Andor 最有可能定位故障，并询问是否已联系他们以及他们如何答复。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "Es wird kein Ergebnis und keine Schlussfolgerung genannt; der Thread endet mit dem Vorschlag, Andor zu kontaktieren, und der Frage nach deren Antwort.",
+      "en": "No outcome or conclusion is stated; the thread ends with a suggestion to contact Andor and a question about their response.",
+      "fr": "Aucun résultat ni conclusion n’est indiqué ; le fil se termine par une suggestion de contacter Andor et une question sur leur réponse.",
+      "ja": "結果や結論は示されておらず、スレッドは Andor への問い合わせを提案し、その回答を尋ねるところで終わっている。",
+      "ko": "결과나 결론은 명시되지 않았으며, 스레드는 Andor에 문의하라는 제안과 그 답변을 묻는 질문으로 끝난다.",
+      "ru": "Результат или вывод не указаны; ветка заканчивается предложением обратиться в Andor и вопросом об их ответе.",
+      "zh": "未说明结果或结论；线程以建议联系 Andor 并询问其答复结束。"
+    },
+    "status": "open",
+    "summary": {
+      "de": "Ein Nutzer berichtet, dass ein Andor DV440 / e2v CCD42-10 Frame-Transfer-CCD ein gutes Bild und dann etwa 9–10 s später ein leeres nächstes Frame liefert, wobei schlechte Frames weniger Rauschen haben, während Hot Pixel und Spalten-Fixmuster gleich bleiben. Ein Netzzyklus der Kühlbox und des PC/CCI-010 hilft nicht, starkes Licht erzeugt kein Signal, und die Kamera erholt sich manchmal von selbst. Mark Rivers schlägt vor, Andor um Hilfe bei der Fehleridentifikation zu bitten, und fragt, was sie geantwortet haben; ein Ergebnis wird nicht genannt.",
+      "en": "A user reports that an Andor DV440 / e2v CCD42-10 frame-transfer CCD produces a good image and then an empty next frame about 9–10 s later, with lower noise in bad frames while hot pixels and column fixed pattern remain. Power cycling the cooling box and PC/CCI-010 does not help, strong light produces no signal, and the camera sometimes recovers on its own. Mark Rivers suggests asking Andor for fault identification and asks what they said; no resolution is stated.",
+      "fr": "Un utilisateur signale qu’un CCD à transfert de trame Andor DV440 / e2v CCD42-10 produit une image correcte puis une trame suivante vide environ 9–10 s plus tard, les mauvaises trames ayant un bruit plus faible tandis que les pixels chauds et la structure fixe de colonnes restent identiques. La mise hors tension puis sous tension du boîtier de refroidissement et du PC/CCI-010 n’aide pas, une forte lumière ne produit aucun signal, et la caméra se rétablit parfois d’elle-même. Mark Rivers suggère de demander à Andor d’identifier la panne et demande ce qu’ils ont répondu ; aucun résultat n’est indiqué.",
+      "ja": "ユーザーは、Andor DV440 / e2v CCD42-10 フレームトランスファーCCD が正常な画像を出した後、約9～10秒後の次のフレームが空になる不具合を報告している。不良フレームではノイズが低く、ホットピクセルと列固定パターンは良好フレームと同じままで、冷却ボックスや PC/CCI-010 の電源再投入は効かず、強い光でも信号が出ず、カメラが自然に復帰することもある。Mark Rivers は Andor に問い合わせて故障特定を依頼するよう提案し、その回答を尋ねているが、解決結果は示されていない。",
+      "ko": "사용자는 Andor DV440 / e2v CCD42-10 프레임 전송 CCD가 정상 이미지를 출력한 뒤 약 9–10초 후 다음 프레임이 비어 버리는 증상을 보고했다. 불량 프레임에서는 노이즈가 더 낮고 핫 픽셀과 열 고정 패턴은 정상 프레임과 동일하며, 냉각 박스와 PC/CCI-010 전원 재인가는 효과가 없고 강한 빛에도 신호가 없으며 카메라가 스스로 복구되기도 한다. Mark Rivers는 Andor에 문의해 고장 원인을 확인해 보라고 제안하고 그 답변을 물었지만, 해결 결과는 명시되지 않았다.",
+      "ru": "Пользователь сообщает, что ПЗС с кадровым переносом Andor DV440 / e2v CCD42-10 выдаёт нормальное изображение, а примерно через 9–10 с следующий кадр оказывается пустым; в плохих кадрах шум ниже, тогда как горячие пиксели и фиксированный столбцовый паттерн остаются такими же. Перезапуск питания охлаждающего блока и PC/CCI-010 не помогает, сильный свет не даёт сигнала, и камера иногда восстанавливается сама. Mark Rivers предлагает обратиться в Andor для определения неисправности и спрашивает, что они ответили; результат не указан.",
+      "zh": "用户报告 Andor DV440 / e2v CCD42-10 帧转移 CCD 先输出正常图像，约 9–10 秒后的下一帧却为空；坏帧噪声更低，而热像素和列固定图案仍与好帧相同。对冷却盒和 PC/CCI-010 断电重启均无效，强光也不产生信号，相机有时会自行恢复。Mark Rivers 建议向 Andor 求助以定位故障，并询问对方如何答复；线程未说明最终结果。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "Andor DV440",
+      "frame-transfer CCD",
+      "CCI-010",
+      "fault diagnosis"
+    ],
+    "title": {
+      "de": "Frame-Transfer-CCD: Bild funktioniert, dann im nächsten Frame tot — 10 Sekunden Abstand",
+      "en": "Frame-transfer CCD: image works, then goes dead in the very next frame — 10 seconds apart",
+      "fr": "CCD à transfert de trame : l’image fonctionne, puis meurt à la trame suivante — à 10 secondes d’intervalle",
+      "ja": "フレームトランスファーCCD：画像は正常だが、まさに次のフレームで死ぬ—10秒間隔",
+      "ko": "프레임 전송 CCD: 이미지는 정상이지만 바로 다음 프레임에서 죽음 — 10초 간격",
+      "ru": "ПЗС с кадровым переносом: изображение работает, затем умирает в следующем кадре — с интервалом 10 секунд",
+      "zh": "帧转移 CCD：图像正常，但紧接着的下一帧就失效——间隔 10 秒"
+    }
+  },
+  "07356057cf208b5c43e49c6f7094e410a25c26fe9f6d3540fdfc1a4194647717": {
+    "category": "Survey",
+    "generated_at": "2026-12-14T18:49:44.261800+00:00",
+    "message_summaries": {
+      "CWXP265MB192572E2C911194CB51D31A6B0572@CWXP265MB1925.GBRP265.PROD.OUTLOOK.COM": {
+        "de": "Diese Nachricht leitet die Umfrageankündigung weiter, erläutert ihren Zweck für einen Artikel in einer JINST-Sonderausgabe, nennt die Frist 11. Dezember und bittet um Weiterleitung an relevante Kollegen.",
+        "en": "This message forwards the survey announcement, explains its purpose for a JINST Special Issue paper, gives the 11 December deadline, and asks recipients to forward it to relevant colleagues.",
+        "fr": "Ce message relaie l'annonce de l'enquête, explique son objectif pour un article d'un numéro spécial de JINST, indique la date limite du 11 décembre et demande de la transmettre aux collègues concernés.",
+        "ja": "このメッセージは調査告知を転送し、JINST 特集号論文のための目的、12 月 11 日の締切を説明し、関連する同僚への転送を依頼している。",
+        "ko": "이 메시지는 설문 공지를 전달하고 JINST 특집호 논문을 위한 목적과 12월 11일 마감일을 설명하며 관련 동료에게 전달해 달라고 요청한다.",
+        "ru": "Это сообщение пересылает объявление об опросе, объясняет его цель для статьи в специальном выпуске JINST, указывает срок 11 декабря и просит переслать его соответствующим коллегам.",
+        "zh": "该邮件转发了调查通知，说明其用于 JINST 特刊论文的目的，给出 12 月 11 日截止日期，并请收件人转发给相关同事。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "Nicht angegeben; der Thread kündigt nur die Umfrage und die Frist an.",
+      "en": "Not stated; the thread only announces the survey and deadline.",
+      "fr": "Non précisé ; le fil ne fait qu'annoncer l'enquête et la date limite.",
+      "ja": "明示されていない。このスレッドは調査と締切を告知しているだけである。",
+      "ko": "명시되지 않음. 이 스레드는 설문과 마감일만 공지한다.",
+      "ru": "Не указано; в ветке только объявляется опрос и срок.",
+      "zh": "未说明；该线程仅发布调查及截止日期。"
+    },
+    "status": "action_required",
+    "summary": {
+      "de": "Ivan Finch leitet eine Umfrage von Kollegen weiter, die Daten für einen Artikel in einer JINST-Sonderausgabe über Herausforderungen sammelt, die KI/ML-Projekte im Beschleunigerbetrieb daran hindern, zu starten oder den Routinebetrieb zu erreichen. Die Umfrage umfasst 24 Fragen, dauert etwa 6 Minuten und bittet um Antworten bis zum 11. Dezember; experimentseitige Projekte liegen wahrscheinlich außerhalb des Rahmens. Ergebnisse oder Schlussfolgerungen werden nicht genannt.",
+      "en": "Ivan Finch forwards a survey from colleagues collecting data for a JINST Special Issue paper on challenges preventing AI/ML projects in accelerator operations from starting or reaching routine use. The survey has 24 questions, takes about 6 minutes, and asks for responses by 11 December; experiment-side projects are probably out of scope. No results or conclusions are stated.",
+      "fr": "Ivan Finch relaie une enquête de collègues visant à collecter des données pour un article d'un numéro spécial de JINST sur les défis qui empêchent les projets IA/ML en exploitation d'accélérateur de démarrer ou d'atteindre un usage routinier. L'enquête comporte 24 questions, dure environ 6 minutes et demande des réponses avant le 11 décembre ; les projets côté expérience sont probablement hors périmètre. Aucun résultat ni conclusion n'est indiqué.",
+      "ja": "Ivan Finch が、加速器運用における AI/ML プロジェクトの開始や日常利用への到達を妨げる課題について、JINST 特集号の論文用データを収集する同僚の調査を転送した。調査は 24 問で約 6 分、12 月 11 日までの回答を求めている。実験側のプロジェクトはおそらく対象外である。結果や結論は示されていない。",
+      "ko": "Ivan Finch가 가속기 운영에서 AI/ML 프로젝트의 시작 또는 일상적 사용 도달을 막는 과제에 관한 JINST 특집호 논문용 데이터를 수집하는 동료의 설문을 전달했다. 설문은 24개 문항으로 약 6분이 걸리며 12월 11일까지 응답을 요청한다. 실험 측 프로젝트는 아마 범위 밖이다. 결과나 결론은 제시되지 않았다.",
+      "ru": "Ivan Finch пересылает опрос коллег, собирающий данные для статьи в специальном выпуске JINST о проблемах, которые мешают проектам ИИ/ML в эксплуатации ускорителей запускаться или доходить до регулярного использования. Опрос содержит 24 вопроса, занимает около 6 минут, ответы просят до 11 декабря; проекты со стороны экспериментов, вероятно, вне области охвата. Результаты или выводы не указаны.",
+      "zh": "Ivan Finch 转发了一项同事开展的调查，旨在为 JINST 特刊论文收集数据，主题是阻碍加速器运行中的 AI/ML 项目启动或达到常规使用的挑战。该调查包含 24 个问题，约需 6 分钟，并要求在 12 月 11 日前提交回复；实验侧项目可能不在范围内。未说明结果或结论。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "AI/ML",
+      "accelerators",
+      "JINST",
+      "survey"
+    ],
+    "title": {
+      "de": "Umfrage – Herausforderungen bei KI/ML an Beschleunigern",
+      "en": "Survey - Challenges in AI/ML at Accelerators",
+      "fr": "Enquête - Défis de l'IA/ML dans les accélérateurs",
+      "ja": "調査 - 加速器における AI/ML の課題",
+      "ko": "설문 - 가속기에서의 AI/ML 과제",
+      "ru": "Опрос — проблемы ИИ/ML на ускорителях",
+      "zh": "调查——加速器中 AI/ML 的挑战"
+    }
+  },
+  "1008d1007165b1b7418ce86256a264ff10ac752949cf97af3138e0708cd5404c": {
+    "category": "Question",
+    "generated_at": "2026-12-14T18:51:43.261802+00:00",
+    "message_summaries": {
+      "DU0PR10MB93258752DC3ADF143A857CEB974B2@DU0PR10MB9325.EURPRD10.PROD.OUTLOOK.COM": {
+        "de": "Gabriel Fedel erklärt, dass State-I keine interruptbasierte Aktualisierung in der Geräteunterstützung hat (und mrf sie für dieses Register nicht unterstützt), dass daher ein Scan schneller als der Puls nötig ist, und empfiehlt den Event-Zähler für triggergetriebene PV-Aktualisierungen.",
+        "en": "Gabriel Fedel explains that State-I has no interrupt-based update in the device support (and mrf does not support it for that register), so a scan faster than the pulse is needed, and recommends the event counter for trigger-driven PV updates.",
+        "fr": "Gabriel Fedel explique que State-I n'a pas de mise à jour par interruption dans le support de périphérique (et que mrf ne la prend pas en charge pour ce registre), qu'un balayage plus rapide que l'impulsion est donc nécessaire, et recommande le compteur d'événements pour les mises à jour de PV pilotées par déclenchement.",
+        "ja": "Gabriel Fedel は、State-I にはデバイスサポートにおける割り込みベースの更新がなく（mrf もそのレジスタに対してサポートしていない）、パルスより速いスキャンが必要であると説明し、トリガー駆動の PV 更新にはイベントカウンタを推奨しています。",
+        "ko": "Gabriel Fedel은 State-I에 device support의 인터럽트 기반 갱신이 없으며(mrf도 해당 레지스터에 대해 지원하지 않음), 펄스보다 빠른 스캔이 필요하다고 설명하고, 트리거 기반 PV 갱신에는 이벤트 카운터를 권장합니다.",
+        "ru": "Gabriel Fedel объясняет, что для State-I нет обновления по прерыванию в поддержке устройства (и mrf не поддерживает его для этого регистра), поэтому требуется сканирование быстрее импульса, и рекомендует счётчик событий для обновлений PV, управляемых триггером.",
+        "zh": "Gabriel Fedel 解释说，设备支持未对 State-I 实现基于中断的更新（且 mrf 对该寄存器不支持），因此需要比脉冲更快的扫描，并建议使用事件计数器来实现由触发驱动的 PV 更新。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "Nicht angegeben — der Thread endet mit Gabriel Fedels Empfehlung, den Event-Zähler zu verwenden; eine Bestätigung des ursprünglichen Fragestellers fehlt.",
+      "en": "Not stated — the thread ends with Gabriel Fedel's recommendation to use the event counter, with no confirmation from the original poster.",
+      "fr": "Non précisé — le fil se termine par la recommandation de Gabriel Fedel d'utiliser le compteur d'événements, sans confirmation de l'auteur initial.",
+      "ja": "明示されていません — スレッドは Gabriel Fedel のイベントカウンタ使用の推奨で終わっており、元の投稿者からの確認はありません。",
+      "ko": "명시되지 않음 — 스레드는 Gabriel Fedel의 이벤트 카운터 사용 권장으로 끝나며, 원래 게시자의 확인은 없습니다.",
+      "ru": "Не указано — ветка завершается рекомендацией Gabriel Fedel использовать счётчик событий, подтверждения от автора исходного вопроса нет.",
+      "zh": "未说明——该线程以 Gabriel Fedel 建议使用事件计数器结束，原发帖人未作确认。"
+    },
+    "status": "open",
+    "summary": {
+      "de": "Gabriel Fedel berichtet, dass der State-I-Wert nicht aktualisiert wird, weil die Geräteunterstützung keine interruptbasierte Aktualisierung für diesen Wert implementiert und mrf ihn nach seinem Kenntnisstand für dieses spezifische Register nicht unterstützt. Er merkt an, dass ein Scan des Records (z. B. SCAN auf 0,1 Sekunden gesetzt) Pulse kürzer als 100 ms verpassen würde, und sagt, der Event-Zähler sei wahrscheinlich die beste Möglichkeit, eine PV-Aktualisierung zu erhalten, wenn ein Eingang einen Trigger empfängt.",
+      "en": "Gabriel Fedel reports that the State-I value does not update because the device support does not implement an interrupt-based update for that value, and as far as he can tell mrf does not support it for that specific register. He notes that scanning the record (e.g. SCAN set to 0.1 second) would miss pulses shorter than 100 ms, and says the event counter is probably the best way to get a PV update when an input receives a trigger.",
+      "fr": "Gabriel Fedel indique que la valeur State-I ne se met pas à jour parce que le support de périphérique n'implémente pas de mise à jour par interruption pour cette valeur, et qu'autant qu'il puisse en juger, mrf ne la prend pas en charge pour ce registre précis. Il note qu'un balayage de l'enregistrement (par exemple SCAN réglé à 0,1 seconde) manquerait les impulsions plus courtes que 100 ms, et estime que le compteur d'événements est probablement le meilleur moyen d'obtenir une mise à jour de PV lorsqu'une entrée reçoit un déclenchement.",
+      "ja": "Gabriel Fedel は、State-I の値が更新されないのはデバイスサポートがその値に対する割り込みベースの更新を実装していないためで、彼が確認した限りでは mrf もその特定のレジスタに対してそれをサポートしていないと報告しています。レコードをスキャン（例: SCAN を 0.1 秒に設定）すると 100 ms より短いパルスを取りこぼすと指摘し、入力がトリガーを受けたときに PV を更新する最善の方法はおそらくイベントカウンタだと述べています。",
+      "ko": "Gabriel Fedel은 State-I 값이 갱신되지 않는 이유는 device support가 해당 값에 대해 인터럽트 기반 갱신을 구현하지 않았기 때문이며, 그가 확인한 바로는 mrf도 해당 특정 레지스터에 대해 이를 지원하지 않는다고 보고합니다. 그는 레코드를 스캔(예: SCAN을 0.1초로 설정)하면 100ms보다 짧은 펄스를 놓치게 된다고 지적하며, 입력이 트리거를 받을 때 PV를 갱신하는 가장 좋은 방법은 아마도 이벤트 카운터일 것이라고 말합니다.",
+      "ru": "Gabriel Fedel сообщает, что значение State-I не обновляется, поскольку поддержка устройства не реализует обновление по прерыванию для этого значения, и, насколько он может судить, mrf не поддерживает его для этого конкретного регистра. Он отмечает, что сканирование записи (например, SCAN, установленный в 0,1 секунды) будет пропускать импульсы короче 100 мс, и говорит, что счётчик событий, вероятно, является лучшим способом получить обновление PV, когда вход получает триггер.",
+      "zh": "Gabriel Fedel 回复称，State-I 值不更新是因为设备支持未对该值实现基于中断的更新，并且据他所知 mrf 对该特定寄存器也不支持中断更新。他指出，对记录进行扫描（例如将 SCAN 设为 0.1 秒）会漏掉短于 100 ms 的脉冲，并表示事件计数器很可能是输入收到触发时获得 PV 更新的最佳方式。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "mrfioc2",
+      "EVR",
+      "MTCA-EVR-300u",
+      "State-I",
+      "event counter",
+      "device support"
+    ],
+    "title": {
+      "de": "Re: mrfioc2 evr-mtca-300u.uv.db UnivIn-Konfigurationshilfe",
+      "en": "Re: mrfioc2 evr-mtca-300u.uv.db UnivIn Configuration Help",
+      "fr": "Re : aide à la configuration de mrfioc2 evr-mtca-300u.uv.db UnivIn",
+      "ja": "Re: mrfioc2 evr-mtca-300u.uv.db UnivIn 設定に関する質問",
+      "ko": "Re: mrfioc2 evr-mtca-300u.uv.db UnivIn 구성 도움 요청",
+      "ru": "Re: помощь по настройке mrfioc2 evr-mtca-300u.uv.db UnivIn",
+      "zh": "回复：mrfioc2 evr-mtca-300u.uv.db UnivIn 配置求助"
+    }
+  },
+  "6ae9a253917e640066793cfa759896c440fde3a754a46e75f200dba368d72bf7": {
+    "category": "Question",
+    "generated_at": "2026-12-14T18:42:19.860359+00:00",
+    "message_summaries": {
+      "28BCB89D-9C2D-472F-9CCF-80DE27CF7B8B@frib.msu.edu": {
+        "de": "David Dudley berichtet, dass sein erster Versand fehlgeschlagen ist, und fragt, wie er auf die für einen Record-Typ definierte report-Routine zugreifen kann, wobei er anmerkt, dass dbior offenbar die report-Routine des drvet aufruft.",
+        "en": "David Dudley reports that his first send failed and asks how to access the report routine defined for a record type, noting that dbior seems to call the drvet report routine.",
+        "fr": "David Dudley indique que son premier envoi a échoué et demande comment accéder à la routine report définie pour un type d’enregistrement, en notant que dbior semble appeler la routine report du drvet.",
+        "ja": "David Dudley さんは最初の送信が失敗したと述べ、dbior が drvet の report ルーチンを呼び出すように見えると指摘しつつ、レコードタイプ用に定義した report ルーチンへのアクセス方法を尋ねています。",
+        "ko": "David Dudley는 첫 전송이 실패했다고 말하며, dbior가 drvet의 report 루틴을 호출하는 것으로 보인다고 언급하고 레코드 타입에 정의된 report 루틴에 접근하는 방법을 묻습니다.",
+        "ru": "David Dudley сообщает, что первая отправка не удалась, и спрашивает, как получить доступ к процедуре report, определённой для типа записи, отмечая, что dbior, по-видимому, вызывает процедуру report из drvet.",
+        "zh": "David Dudley 表示第一次发送失败，并询问如何访问为记录类型定义的 report 例程，同时指出 dbior 似乎会调用 drvet 的 report 例程。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "Es wird keine Antwort oder Schlussfolgerung genannt.",
+      "en": "No answer or conclusion is stated.",
+      "fr": "Aucune réponse ni conclusion n’est indiquée.",
+      "ja": "回答や結論は示されていません。",
+      "ko": "답변이나 결론이 제시되지 않았습니다.",
+      "ru": "Ответ или вывод не указаны.",
+      "zh": "未给出回答或结论。"
+    },
+    "status": "open",
+    "summary": {
+      "de": "David Dudley fragt nach den report-Routinen, die in dset-Definitionen von Record-Typen (ai, ao, bi, bo, mbbi, mbbo usw.) und in drvet-Definitionen definiert sind. Er merkt an, dass dbior offenbar die report-Routine des drvet aufruft, und fragt, wie oder ob er auf die für einen Record-Typ definierte report-Routine zugreifen kann. In dem Thread wird keine Antwort oder Schlussfolgerung genannt.",
+      "en": "David Dudley asks about the report routines defined in record type dsets (ai, ao, bi, bo, mbbi, mbbo, etc.) and in drvet definitions. He notes that dbior appears to call the drvet report routine and asks how, or whether, he can access the report routine defined for a record type. No answer or conclusion is stated in the thread.",
+      "fr": "David Dudley pose une question sur les routines report définies dans les dset de types d’enregistrement (ai, ao, bi, bo, mbbi, mbbo, etc.) et dans les définitions drvet. Il note que dbior semble appeler la routine report du drvet et demande comment, ou s’il faut, accéder à la routine report définie pour un type d’enregistrement. Aucune réponse ni conclusion n’est indiquée dans le fil.",
+      "ja": "David Dudley さんは、レコードタイプの dset（ai、ao、bi、bo、mbbi、mbbo など）と drvet 定義で定義される report ルーチンについて質問しています。dbior は drvet の report ルーチンを呼び出すように見えると述べ、レコードタイプ用に定義した report ルーチンにどうアクセスできるか、または気にする必要があるかを尋ねています。このスレッドでは回答や結論は示されていません。",
+      "ko": "David Dudley는 레코드 타입 dset(ai, ao, bi, bo, mbbi, mbbo 등)와 drvet 정의에 있는 report 루틴에 대해 질문합니다. 그는 dbior가 drvet의 report 루틴을 호출하는 것으로 보인다며, 레코드 타입에 정의한 report 루틴에 어떻게 접근할 수 있는지, 또는 신경 쓸 필요가 있는지 묻습니다. 이 스레드에는 답변이나 결론이 제시되지 않았습니다.",
+      "ru": "David Dudley спрашивает о процедурах report, определённых в dset типов записей (ai, ao, bi, bo, mbbi, mbbo и т. д.) и в определениях drvet. Он отмечает, что dbior, по-видимому, вызывает процедуру report из drvet, и спрашивает, как или нужно ли получать доступ к процедуре report, определённой для типа записи. Ответ или вывод в ветке не указаны.",
+      "zh": "David Dudley 询问记录类型 dset（ai、ao、bi、bo、mbbi、mbbo 等）和 drvet 定义中定义的 report 例程。他指出 dbior 似乎会调用 drvet 的 report 例程，并询问如何访问为记录类型定义的 report 例程，或者是否有必要这样做。线程中没有给出回答或结论。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "EPICS",
+      "dset",
+      "drvet",
+      "dbior",
+      "report"
+    ],
+    "title": {
+      "de": "Gerätetreiber-Berichterstattung",
+      "en": "Device driver reporting",
+      "fr": "Rapport de pilote de périphérique",
+      "ja": "デバイスドライバのレポート",
+      "ko": "장치 드라이버 보고",
+      "ru": "Отчётность драйвера устройства",
+      "zh": "设备驱动报告"
+    }
+  },
+  "dc4214fdaf2bdbfde40b9629983a668a18aac808f8e4188a9ed9d6cc39a9d076": {
+    "category": "Release",
+    "generated_at": "2026-12-14T18:50:30.318157+00:00",
+    "message_summaries": {
+      "CAGJXJ2G86wH3wQAKMCB+4UjqZ_esX_sVzW3KxX+7DKhOX=hG6w@mail.gmail.com": {
+        "de": "Kündigt die Veröffentlichung von CA Gateway 2.2.0 an und listet inkompatible Änderungen, neue Optionen, Bugfixes, Verbesserungen sowie Links zu Details und Issue-Meldung auf.",
+        "en": "Announces the CA Gateway 2.2.0 release, listing incompatible changes, new options, bugfixes, improvements, and links for details and issue reporting.",
+        "fr": "Annonce la publication de CA Gateway 2.2.0 et liste les changements incompatibles, les nouvelles options, les corrections de bugs, les améliorations et les liens pour les détails et le signalement d’issues.",
+        "ja": "CA Gateway 2.2.0 のリリースを告知し、互換性のない変更、新しいオプション、バグ修正、改善、詳細と issue 報告へのリンクを挙げています。",
+        "ko": "CA Gateway 2.2.0 릴리스을 알리고 호환되지 않는 변경, 새 옵션, 버그 수정, 개선 사항, 세부 정보 및 이슈 보고 링크를 나열합니다.",
+        "ru": "Объявляет о выпуске CA Gateway 2.2.0 и перечисляет несовместимые изменения, новые опции, исправления ошибок, улучшения и ссылки для подробностей и сообщения об issues.",
+        "zh": "宣布 CA Gateway 2.2.0 发布，列出不兼容变更、新选项、错误修复、改进，以及详细信息和问题报告链接。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "Über die Release-Ankündigung hinaus wird kein Ergebnis genannt.",
+      "en": "No outcome beyond the release announcement is stated.",
+      "fr": "Aucun résultat au-delà de l’annonce de publication n’est indiqué.",
+      "ja": "リリース告知以外の結果は示されていません。",
+      "ko": "릴리스 공지 외의 결과는 언급되지 않았습니다.",
+      "ru": "Иных итогов, кроме объявления о выпуске, не указано.",
+      "zh": "除发布公告外，未说明其他结果。"
+    },
+    "status": "announced",
+    "summary": {
+      "de": "Ralph Lange hat nach fünf Jahren CA Gateway 2.2.0 veröffentlicht. Enthalten sind inkompatible Änderungen (Umstellung von der alten PCRE-Bibliothek auf PCRE2, Abbruch des Starts bei fehlgeschlagenem -uid/-gid), neue Optionen -caputlogjson und -no_scripts, Bugfixes und Verbesserungen. Links zur Release-Seite und zum Issue-Tracker sind angegeben.",
+      "en": "Ralph Lange announced CA Gateway 2.2.0 after five years. It includes incompatible changes (PCRE2 replacing legacy PCRE, -uid/-gid startup abort on failure), new -caputlogjson and -no_scripts options, bugfixes, and improvements. Full details and issue tracker links are provided.",
+      "fr": "Ralph Lange a publié CA Gateway 2.2.0 après cinq ans. La version comprend des changements incompatibles (passage de l’ancienne bibliothèque PCRE à PCRE2, abandon du démarrage si -uid/-gid échoue), de nouvelles options -caputlogjson et -no_scripts, des corrections de bugs et des améliorations. Le lien vers la page de release et le tracker d’issues est fourni.",
+      "ja": "Ralph Lange が5年ぶりに CA Gateway 2.2.0 を公開しました。互換性のない変更（旧来の PCRE から PCRE2 への移行、-uid/-gid の設定失敗時に起動を中止）、新しい -caputlogjson と -no_scripts オプション、バグ修正、改善が含まれます。完全な一覧と issue tracker へのリンクが示されています。",
+      "ko": "Ralph Lange가 5년 만에 CA Gateway 2.2.0을 공개했습니다. 호환되지 않는 변경(레거시 PCRE에서 PCRE2로 전환, -uid/-gid 설정 실패 시 시작 중단), 새로운 -caputlogjson 및 -no_scripts 옵션, 버그 수정과 개선이 포함됩니다. 전체 목록과 이슈 트래커 링크가 제공됩니다.",
+      "ru": "Ralph Lange выпустил CA Gateway 2.2.0 спустя пять лет. В версии есть несовместимые изменения (переход с устаревшей библиотеки PCRE на PCRE2, прерывание запуска при неудачной установке -uid/-gid), новые опции -caputlogjson и -no_scripts, исправления ошибок и улучшения. Приведены ссылки на страницу релиза и трекер issues.",
+      "zh": "Ralph Lange 在五年后发布了 CA Gateway 2.2.0。该版本包含不兼容变更（用 PCRE2 取代旧版 PCRE，-uid/-gid 设置失败时启动中止）、新增 -caputlogjson 和 -no_scripts 选项，以及错误修复和改进。帖子提供了完整发布说明和问题跟踪器链接。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "CA Gateway",
+      "release",
+      "PCRE2",
+      "caPutLog",
+      "EPICS 7"
+    ],
+    "title": {
+      "de": "CA Gateway 2.2.0 veröffentlicht",
+      "en": "CA Gateway 2.2.0 released",
+      "fr": "CA Gateway 2.2.0 publié",
+      "ja": "CA Gateway 2.2.0 リリース",
+      "ko": "CA Gateway 2.2.0 출시",
+      "ru": "Выпущен CA Gateway 2.2.0",
+      "zh": "CA Gateway 2.2.0 已发布"
+    }
+  },
+  "e1cb5e928b7d7ae25e5baa22e5589b4be9382539a32bd709cfe241e694265609": {
+    "category": "Question",
+    "generated_at": "2026-12-14T18:41:17.148656+00:00",
+    "message_summaries": {
+      "69521581-DEA4-49A7-8BBE-D3FAB5AE5064@cars.uchicago.edu": {
+        "de": "Mark Rivers bestätigt, dass C9_HOMEALLOWED_CMD auf Reverse zu setzen korrekt ist.",
+        "en": "Mark Rivers confirms that setting C9_HOMEALLOWED_CMD to Reverse is correct.",
+        "fr": "Mark Rivers confirme que régler C9_HOMEALLOWED_CMD sur Reverse est correct.",
+        "ja": "Mark Rivers さんは、C9_HOMEALLOWED_CMD を Reverse に設定するのが正しいと確認しています。",
+        "ko": "Mark Rivers는 C9_HOMEALLOWED_CMD를 Reverse로 설정하는 것이 맞다고 확인했습니다.",
+        "ru": "Mark Rivers подтверждает, что установка C9_HOMEALLOWED_CMD в Reverse верна.",
+        "zh": "Mark Rivers 确认将 C9_HOMEALLOWED_CMD 设为 Reverse 是正确的。"
+      },
+      "BN0PR10MB52220B2450BF4153837157C692532@BN0PR10MB5222.namprd10.prod.outlook.com": {
+        "de": "Jesse Hopkins fragt, wie eine GALIL-Homing-Suche initialisiert wird, ob ein HMX-Befehl über SEND_STR_CMD gesendet werden muss und ob C9_HOMEALLOWED_CMD für seine Negative-Limit/Index-Sequenz Reverse sein sollte.",
+        "en": "Jesse Hopkins asks how to initialize a GALIL home search, whether an HMX command must be sent via SEND_STR_CMD, and whether C9_HOMEALLOWED_CMD should be Reverse for his negative-limit/index sequence.",
+        "fr": "Jesse Hopkins demande comment initialiser une recherche de homing GALIL, si une commande HMX doit être envoyée via SEND_STR_CMD, et si C9_HOMEALLOWED_CMD doit être Reverse pour sa séquence negative limit/index.",
+        "ja": "Jesse Hopkins さんは、GALIL のホーミング探索を開始する方法、SEND_STR_CMD 経由で HMX コマンドを送る必要があるか、また自身の負限界/インデックス手順で C9_HOMEALLOWED_CMD を Reverse にすべきかを尋ねています。",
+        "ko": "Jesse Hopkins는 GALIL 홈 검색을 시작하는 방법과 SEND_STR_CMD를 통해 HMX 명령을 보내야 하는지, 그리고 자신의 negative limit/index 순서에서 C9_HOMEALLOWED_CMD를 Reverse로 해야 하는지 질문했습니다.",
+        "ru": "Jesse Hopkins спрашивает, как инициализировать поиск домашнего положения GALIL, нужно ли отправлять команду HMX через SEND_STR_CMD и следует ли задать C9_HOMEALLOWED_CMD как Reverse для его последовательности negative limit/index.",
+        "zh": "Jesse Hopkins 询问如何启动 GALIL 回零搜索、是否必须通过 SEND_STR_CMD 发送 HMX 命令，以及针对其负限位/索引序列 C9_HOMEALLOWED_CMD 是否应设为 Reverse。"
+      },
+      "C9E266F5-B3EA-4126-B6C9-14037FEF1286@cars.uchicago.edu": {
+        "de": "Mark Rivers sagt, dass das Homing mit den Feldern HOMF oder HOMR im motor record gestartet wird und die Homing-Einstellungen auf dem galil_extras-Bildschirm erlaubte Richtungen, Limits/Home-Switch und die Index-Nutzung steuern.",
+        "en": "Mark Rivers says homing is started with the HOMF or HOMR fields in the motor record, with home settings on the galil_extras screen controlling allowed directions, limits/home switch, and index use.",
+        "fr": "Mark Rivers indique que le homing se lance avec les champs HOMF ou HOMR du motor record, les réglages de homing sur l’écran galil_extras contrôlant les directions autorisées, les limits/home switch et l’utilisation de l’index.",
+        "ja": "Mark Rivers さんは、ホーミングは motor record の HOMF または HOMR フィールドで開始し、galil_extras 画面のホーミング設定で許可方向、リミット/ホームスイッチ、インデックス使用を制御すると述べています。",
+        "ko": "Mark Rivers는 홈잉이 motor record의 HOMF 또는 HOMR 필드로 시작되며, galil_extras 화면의 홈 설정이 허용 방향, limit/home switch, index 사용을 제어한다고 말했습니다.",
+        "ru": "Mark Rivers говорит, что хомирование запускается полями HOMF или HOMR в motor record, а настройки хомирования на экране galil_extras управляют разрешёнными направлениями, limits/home switch и использованием index.",
+        "zh": "Mark Rivers 表示，回零由 motor record 中的 HOMF 或 HOMR 字段启动，galil_extras 屏幕上的回零设置控制允许方向、限位/回零开关以及是否使用索引。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "Mark Rivers beantwortete, wie das Homing gestartet wird, und bestätigte Reverse für C9_HOMEALLOWED_CMD; ein abgeschlossener Homing-Test wurde nicht berichtet.",
+      "en": "Mark Rivers answered how to start homing and confirmed Reverse for C9_HOMEALLOWED_CMD; no completed homing test was reported.",
+      "fr": "Mark Rivers a répondu sur la façon de lancer le homing et confirmé Reverse pour C9_HOMEALLOWED_CMD ; aucun test de homing terminé n’a été rapporté.",
+      "ja": "Mark Rivers さんがホーミングの開始方法に答え、C9_HOMEALLOWED_CMD は Reverse でよいと確認しましたが、完了したホーミング試験の報告はありません。",
+      "ko": "Mark Rivers가 홈잉 시작 방법을 답하고 C9_HOMEALLOWED_CMD에 Reverse가 맞다고 확인했지만, 완료된 홈잉 테스트 보고는 없습니다.",
+      "ru": "Mark Rivers ответил, как запускать хомирование, и подтвердил Reverse для C9_HOMEALLOWED_CMD; о завершённом тесте хомирования не сообщалось.",
+      "zh": "Mark Rivers 回答了如何启动回零，并确认 C9_HOMEALLOWED_CMD 应设为 Reverse；邮件中没有报告已完成的回零测试。"
+    },
+    "status": "answered",
+    "summary": {
+      "de": "Jesse Hopkins fragte, wie sich eine GALIL-Motor-Homing-Suche in EPICS initialisieren lässt, einschließlich ob ein HMX-Befehl über SEND_STR_CMD gesendet werden muss und welcher Wert für C9_HOMEALLOWED_CMD bei einer Negative-Limit/Index-Sequenz geeignet ist. Mark Rivers antwortete, dass das Homing mit den Feldern HOMF oder HOMR im motor record gestartet wird, die Homing-Einstellungen auf dem galil_extras-Bildschirm liegen, und bestätigte, dass Reverse für C9_HOMEALLOWED_CMD korrekt ist. Ein Bericht über einen abgeschlossenen Homing-Test ist nicht enthalten.",
+      "en": "Jesse Hopkins asked how to initialize a GALIL motor home search in EPICS, including whether an HMX command must be sent via SEND_STR_CMD and what C9_HOMEALLOWED_CMD should be for a negative-limit/index sequence. Mark Rivers replied that homing is started with the HOMF or HOMR fields in the motor record, with home settings on the galil_extras screen, and confirmed that Reverse is correct for C9_HOMEALLOWED_CMD. No report of a completed homing test is included.",
+      "fr": "Jesse Hopkins a demandé comment initialiser une recherche de homing d’un moteur GALIL dans EPICS, notamment s’il faut envoyer une commande HMX via SEND_STR_CMD et quelle valeur utiliser pour C9_HOMEALLOWED_CMD dans une séquence negative limit/index. Mark Rivers a répondu que le homing se lance avec les champs HOMF ou HOMR du motor record, que les réglages de homing se trouvent sur l’écran galil_extras, et il a confirmé que Reverse est correct pour C9_HOMEALLOWED_CMD. Aucun compte rendu de test de homing réussi n’est inclus.",
+      "ja": "Jesse Hopkins さんは、EPICS で GALIL モータのホーミング探索を開始する方法について、SEND_STR_CMD 経由で HMX コマンドを送る必要があるか、また負限界/インデックスを使う手順で C9_HOMEALLOWED_CMD を何にすべきかを尋ねました。Mark Rivers さんは、ホーミングは motor record の HOMF または HOMR フィールドで開始し、ホーミング設定は galil_extras 画面にあると答え、C9_HOMEALLOWED_CMD は Reverse で正しいと確認しました。ホーミング試験の完了報告は含まれていません。",
+      "ko": "Jesse Hopkins는 EPICS에서 GALIL 모터 홈 검색을 시작하는 방법과 SEND_STR_CMD를 통해 HMX 명령을 보내야 하는지, 그리고 negative limit/index 순서에서 C9_HOMEALLOWED_CMD를 무엇으로 설정해야 하는지 질문했습니다. Mark Rivers는 홈잉은 motor record의 HOMF 또는 HOMR 필드로 시작하며 홈 설정은 galil_extras 화면에 있다고 답했고, C9_HOMEALLOWED_CMD는 Reverse가 맞다고 확인했습니다. 홈잉 테스트 완료 보고는 포함되지 않았습니다.",
+      "ru": "Jesse Hopkins спросил, как инициализировать поиск домашнего положения двигателя GALIL в EPICS, включая необходимость отправки команды HMX через SEND_STR_CMD и какое значение C9_HOMEALLOWED_CMD выбрать для последовательности negative limit/index. Mark Rivers ответил, что хомирование запускается полями HOMF или HOMR в motor record, настройки хомирования находятся на экране galil_extras, и подтвердил, что для C9_HOMEALLOWED_CMD правильно указать Reverse. Отчёта о завершённом тесте хомирования в ветке нет.",
+      "zh": "Jesse Hopkins 询问如何在 EPICS 中启动 GALIL 电机回零搜索，包括是否必须通过 SEND_STR_CMD 发送 HMX 命令，以及针对负限位/索引序列应把 C9_HOMEALLOWED_CMD 设为什么。Mark Rivers 回复说，回零由 motor record 中的 HOMF 或 HOMR 字段启动，回零设置位于 galil_extras 屏幕，并确认 C9_HOMEALLOWED_CMD 设为 Reverse 是正确的。邮件中没有包含回零测试完成的结果报告。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "GALIL",
+      "motor record",
+      "homing",
+      "C9_HOMEALLOWED_CMD",
+      "EPICS"
+    ],
+    "title": {
+      "de": "GALIL-Motor-Homing?",
+      "en": "GALIL motor homing?",
+      "fr": "Homing des moteurs GALIL ?",
+      "ja": "GALIL モータのホーミング？",
+      "ko": "GALIL 모터 홈잉?",
+      "ru": "Хомирование двигателя GALIL?",
+      "zh": "GALIL 电机回零？"
+    }
+  }
+}
