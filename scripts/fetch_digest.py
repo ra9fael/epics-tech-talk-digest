@@ -391,7 +391,7 @@ def thread_cache_key(thread: dict) -> str:
     changes the key, so the thread is re-summarised; an unchanged thread
     hits the cache and costs no API call."""
     ids = sorted(m.get("id", "") for m in thread.get("messages", []))
-    material = "v2\n" + "\n".join(ids) + "\n" + normalise_subject(thread.get("thread", ""))
+    material = "v3\n" + "\n".join(ids) + "\n" + normalise_subject(thread.get("thread", ""))
     return hashlib.sha256(material.encode("utf-8")).hexdigest()
 
 
@@ -409,14 +409,23 @@ def build_ai_prompt(thread: dict) -> list:
         "(IOC, PVA, CA, AreaDetector, Phoebus, dset, drvet, record names, "
         "version numbers).\n\n"
         + "\n\n".join(lines)
-        + "\n\nReply with JSON only, no markdown fences, in exactly this shape:\n"
-        '{"summary": {"en": "2-3 sentences", "zh": "2-3 sentences in Simplified Chinese", '
+        + "\n\nReply with JSON only, no markdown fences, in exactly this shape. "
+        "Every language field must actually be written in that language "
+        "(zh = Simplified Chinese), not copied English:\n"
+        '{"title": {"en": "thread title, original wording", "zh": "translated title", '
         '"ja": "...", "ko": "...", "fr": "...", "de": "..."}, '
+        '"summary": {"en": "2-3 sentences", "zh": "2-3 sentences in Simplified Chinese", '
+        '"ja": "...", "ko": "...", "fr": "...", "de": "..."}, '
+        '"messages": [{"i": 1, "summary": {"en": "one sentence: what this '
+        'message adds", "zh": "...", "ja": "...", "ko": "...", "fr": "...", '
+        '"de": "..."}}], '
         '"category": "Release|Question|Announcement|Survey|Discussion", '
         '"tags": ["short", "tags"], '
         '"status": "open|answered|announced|action_required|unknown", '
         '"outcome": {"en": "one sentence, or not stated", "zh": "...", '
         '"ja": "...", "ko": "...", "fr": "...", "de": "..."}}'
+        "\nThe messages array must have exactly one entry per numbered "
+        "message above, in order, with matching i values."
     )
     return [
         {"role": "system", "content": "You write accurate, concise digest "
@@ -470,8 +479,30 @@ def parse_ai_response(text: str) -> dict:
         outcome = {lang: raw_outcome.strip()[:500] for lang in AI_LANGUAGES}
     else:
         outcome = {lang: "not stated" for lang in AI_LANGUAGES}
+    def lang_dict(raw, limit):
+        if not isinstance(raw, dict):
+            return {}
+        out = {}
+        for lang in AI_LANGUAGES:
+            value = raw.get(lang)
+            if isinstance(value, str) and value.strip():
+                out[lang] = value.strip()[:limit]
+        return out
+
+    title = lang_dict(obj.get("title"), 300)
+    message_summaries = []
+    raw_messages = obj.get("messages")
+    if isinstance(raw_messages, list):
+        for entry in raw_messages:
+            if isinstance(entry, dict):
+                message_summaries.append({
+                    "i": entry.get("i"),
+                    "summary": lang_dict(entry.get("summary"), 600),
+                })
     return {
+        "title": title,
         "summary": clean_summary,
+        "message_summaries": message_summaries,
         # Tier 1 summaries are machine translation; label them as such.
         "summary_mt_languages": ["ja", "ko", "fr", "de"],
         "category": category,
@@ -620,7 +651,15 @@ def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
             if is_daily_limit_error(exc.status, exc.body):
                 daily_limit_hit = True
             continue
-        result = {**result, "model": model,
+        # Key per-message summaries by message id so the site can match
+        # them regardless of order; drop the list form from the cache.
+        by_id = {}
+        msgs = thread.get("messages", [])
+        for entry in result.pop("message_summaries", []):
+            idx = entry.get("i")
+            if isinstance(idx, int) and 1 <= idx <= len(msgs) and entry.get("summary"):
+                by_id[msgs[idx - 1]["id"]] = entry["summary"]
+        result = {**result, "message_summaries": by_id, "model": model,
                   "generated_at": datetime.now(timezone.utc).isoformat()}
         cache[key] = result
         thread["ai"] = result
@@ -761,12 +800,19 @@ def run_tests() -> int:
     }) == "deepseek/deepseek-v4.1-flash"
 
     ai_obj = {
+        "title": {lang: f"title-{lang}" for lang in AI_LANGUAGES},
         "summary": {lang: f"summary-{lang}" for lang in AI_LANGUAGES},
+        "messages": [
+            {"i": 1, "summary": {lang: f"msg1-{lang}" for lang in AI_LANGUAGES}},
+            {"i": 2, "summary": {lang: f"msg2-{lang}" for lang in AI_LANGUAGES}},
+        ],
         "category": "Release", "tags": ["mrfioc2"],
         "status": "announced", "outcome": {lang: "2.8.0 is out." for lang in AI_LANGUAGES},
     }
     parsed = parse_ai_response("```json\n" + json.dumps(ai_obj) + "\n```")
     assert parsed["summary"]["zh"] == "summary-zh"
+    assert parsed["title"]["zh"] == "title-zh"
+    assert parsed["message_summaries"][1]["summary"]["zh"] == "msg2-zh"
     assert parsed["summary_mt_languages"] == ["ja", "ko", "fr", "de"]
     try:
         parse_ai_response('{"summary": {"en": "only english"}}')
@@ -796,6 +842,8 @@ def run_tests() -> int:
                                       transport=fake_ok, sleep=lambda s: None)
         assert stats == {"enabled": True, "calls": 1, "cached": 0, "fallback": 0}, stats
         assert d["threads"][0]["ai_status"] == "ok"
+        assert d["threads"][0]["ai"]["title"]["zh"] == "title-zh"
+        assert d["threads"][0]["ai"]["message_summaries"]["b"]["zh"] == "msg2-zh"
         assert d["threads"][0]["ai"]["summary"]["en"] == "summary-en"
         # Second run over the same thread must hit the cache: no new call.
         d2 = build_digest(items_to_messages([{
