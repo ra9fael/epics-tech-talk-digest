@@ -3,10 +3,19 @@
 html[data-theme="dark"]{--bg:#16181d;--surface:#1e2128;--text:#e6e3dc;--muted:#a39d92;
       --border:#33373f;--accent:#d99a86;--link:#8ab4f8;--chip:#262a33}
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;
      max-width:760px;margin:0 auto;padding:32px 18px 64px;line-height:1.75;
      color:var(--text);background:var(--bg)}
-h1,h2{font-family:Georgia,"Times New Roman","Songti SC","STSong","SimSun",serif}
+/* CJK body text: put the CJK font first so Latin identifiers render in
+   its matching Latin face instead of Segoe UI, whose small x-height
+   clashes with YaHei/PingFang in mixed text (Ren, 2026-12-15). */
+html[lang^="zh"] body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",
+     "Noto Sans CJK SC","Noto Sans SC",sans-serif;line-height:1.85;letter-spacing:.01em}
+html[lang="ja"] body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",
+     "Noto Sans CJK JP","Noto Sans JP",sans-serif;line-height:1.85}
+html[lang="ko"] body{font-family:"Apple SD Gothic Neo","Malgun Gothic",
+     "Noto Sans CJK KR","Noto Sans KR",sans-serif;line-height:1.85}
+h1,h2{font-family:Georgia,"Times New Roman","Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
 .meta{color:var(--muted);font-size:.88rem}
