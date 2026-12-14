@@ -5,37 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EPICS Tech-talk 每日简报</title>
 <style>
-  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:860px;margin:0 auto;padding:24px 16px 64px;line-height:1.6;color:#1a1a1a;background:#fff}
-  @media(prefers-color-scheme:dark){body{background:#14161a;color:#e8e8e8}a{color:#7ab8ff}.card{border-color:#333!important}.meta{color:#aaa!important}}
-  h1{font-size:1.5rem;margin:0 0 4px}
-  .sub{color:#666;margin:0 0 16px}
-  .langs button{margin:0 6px 12px 0;padding:4px 12px;border:1px solid #888;border-radius:999px;background:transparent;color:inherit;cursor:pointer}
-  .langs button.on{font-weight:700;border-width:2px}
-  .card{border:1px solid #ddd;border-radius:12px;padding:16px 18px;margin:0 0 16px}
-  .card h2{font-size:1.1rem;margin:0 0 6px}
-  .meta{color:#666;font-size:.88rem}
-  .tag{display:inline-block;border:1px solid #999;border-radius:999px;padding:0 8px;margin-right:6px;font-size:.8rem}
-  ol.chain{margin:10px 0 0;padding-left:22px}
-  ol.chain li{margin:6px 0}
-  .outcome{margin-top:10px}
+  :root{--bg:#faf9f6;--surface:#fff;--text:#1c1a17;--muted:#6b665e;--border:#e3ded4;
+        --accent:#7a3b2e;--link:#2456a6;--chip:#f1ede3}
+  html[data-theme="dark"]{--bg:#16181d;--surface:#1e2128;--text:#e6e3dc;--muted:#a39d92;
+        --border:#33373f;--accent:#d99a86;--link:#8ab4f8;--chip:#262a33}
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       max-width:760px;margin:0 auto;padding:32px 18px 64px;line-height:1.75;
+       color:var(--text);background:var(--bg)}
+  h1,h2{font-family:Georgia,"Times New Roman","Songti SC","STSong","SimSun",serif}
+  h1{font-size:1.7rem;margin:0 0 4px;letter-spacing:.02em}
+  .masthead{border-bottom:3px double var(--accent);padding-bottom:14px;margin-bottom:18px}
+  .sub{color:var(--muted);margin:0;font-size:.92rem}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .toolbar{position:sticky;top:0;background:var(--bg);padding:10px 0 4px;z-index:5}
+  .langs button{margin:0 6px 8px 0;padding:3px 12px;border:1px solid var(--border);
+       border-radius:999px;background:var(--surface);color:inherit;cursor:pointer;font-size:.9rem}
+  .langs button.on{font-weight:700;border-color:var(--accent);color:var(--accent)}
+  #search{width:100%;max-width:420px;padding:6px 14px;border:1px solid var(--border);
+       border-radius:999px;background:var(--surface);color:inherit;margin:2px 0 14px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+       padding:20px 22px;margin:0 0 18px}
+  .card h2{font-size:1.25rem;line-height:1.45;margin:0 0 6px}
+  .meta{color:var(--muted);font-size:.88rem}
+  .tag{display:inline-block;background:var(--chip);border-radius:999px;
+       padding:0 9px;margin-right:6px;font-size:.8rem}
+  .status{font-weight:700}
+  .status-open{color:#2456a6}.status-answered{color:#2e7d32}
+  .status-action_required{color:#b26a00}.status-announced{color:#6a4fa3}
+  html[data-theme="dark"] .status-open{color:#8ab4f8}
+  html[data-theme="dark"] .status-answered{color:#81c784}
+  html[data-theme="dark"] .status-action_required{color:#e0a458}
+  html[data-theme="dark"] .status-announced{color:#b39ddb}
+  ol.chain{list-style:none;margin:12px 0 0;padding:0 0 0 18px;position:relative}
+  ol.chain::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;
+       width:2px;background:var(--border)}
+  ol.chain li{margin:0 0 14px;position:relative}
+  ol.chain li::before{content:"";position:absolute;left:-17px;top:9px;width:8px;height:8px;
+       border-radius:50%;background:var(--accent)}
+  .outcome{margin-top:12px;padding:10px 14px;background:var(--chip);border-radius:8px}
   .notice{color:#b26a00;font-size:.9rem}
-  nav.links{margin-top:32px;border-top:1px solid #ddd;padding-top:16px}
-  nav.links h2{font-size:1.1rem;margin:0 0 10px}
-  nav.links .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+  html[data-theme="dark"] .notice{color:#e0a458}
+  .readbtn{float:right;border:1px solid var(--border);background:transparent;color:var(--muted);
+       border-radius:999px;padding:2px 12px;cursor:pointer;font-size:.85rem}
+  body.reading{max-width:680px;font-size:1.08rem;line-height:1.9}
+  body.reading .toolbar,body.reading nav.links,body.reading footer{display:none}
+  body.reading .card{border:none;background:transparent;padding:0}
+  nav.links{margin-top:36px;border-top:1px solid var(--border);padding-top:18px}
+  nav.links h2{font-size:1.15rem;margin:0 0 12px}
+  nav.links .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px}
   nav.links h3{font-size:.95rem;margin:0 0 6px}
   nav.links ul{list-style:none;margin:0;padding:0}
-  nav.links li{margin:4px 0}
-  footer{margin-top:32px;border-top:1px solid #ddd;padding-top:16px;color:#666;font-size:.88rem}
-  @media(prefers-color-scheme:dark){nav.links,footer{border-color:#333}footer{color:#aaa}}
-  @media(prefers-color-scheme:dark){.notice{color:#e0a458}}
+  nav.links li{margin:5px 0}
+  footer{margin-top:36px;border-top:3px double var(--accent);padding-top:16px;
+       color:var(--muted);font-size:.88rem}
+  @media print{.toolbar,nav.links,.readbtn{display:none}body{background:#fff;max-width:none}
+       .card{border:none;border-bottom:1px solid #ccc;border-radius:0}}
 </style>
 </head>
 <body>
+<header class="masthead">
 <h1 id="title">EPICS Tech-talk 每日简报</h1>
 <p class="sub" id="sub">加载中…</p>
-<div class="langs" id="langs"></div>
+</header>
+<div class="toolbar">
+<div class="langs"><span id="langs"></span><button id="theme" title="Theme">◐</button></div>
 <div class="langs" id="months"></div>
-<p><input id="search" type="search" style="width:100%;max-width:420px;padding:6px 10px;border:1px solid #888;border-radius:999px;background:transparent;color:inherit"></p>
+<input id="search" type="search">
+</div>
 <main id="main"></main>
 <nav class="links" id="nav"></nav>
 <footer>
@@ -49,27 +87,27 @@ const LANGS = [["zh","中文"],["en","English"],["ja","日本語"],["ko","한국
 // excerpt of the original mail, and the notice below says so in the
 // selected language -- switching language must never look like a no-op.
 const STRINGS = {
-  zh: {search:"模糊搜索标题 / 作者 / 标签…", nav:"EPICS 导航", navOfficial:"官方", navLists:"邮件列表", navCode:"源码与资源", navAbout:"关于本站", disclaimer:"摘要由 AI 根据公开的 EPICS Tech-talk 存档生成；邮件原文版权归作者所有。本站为社区简报，非 EPICS 官方站点。", chain:"邮件链", title:"EPICS Tech-talk 每日简报", updated:"更新", topics:"个主题", messages:"封邮件", total:"共",
+  zh: {read:"阅读", back:"← 返回简报", search:"模糊搜索标题 / 作者 / 标签…", nav:"EPICS 导航", navOfficial:"官方", navLists:"邮件列表", navCode:"源码与资源", navAbout:"关于本站", disclaimer:"摘要由 AI 根据公开的 EPICS Tech-talk 存档生成；邮件原文版权归作者所有。本站为社区简报，非 EPICS 官方站点。", chain:"邮件链", title:"EPICS Tech-talk 每日简报", updated:"更新", topics:"个主题", messages:"封邮件", total:"共",
        originals:"原文见每条链接", outcome:"结论：", loading:"加载中…", empty:"暂无数据。",
        noData:"还没有数据：先手动 Run workflow 跑一次。",
        noAi:"AI 摘要暂不可用，以下为英文原文摘录。", mt:"机翻"},
-  en: {search:"Fuzzy search title / author / tags…", nav:"EPICS Links", navOfficial:"Official", navLists:"Mailing lists", navCode:"Code & resources", navAbout:"About this site", disclaimer:"Summaries are AI-generated from the public EPICS Tech-talk archive; original messages © their authors. This is a community digest, not an official EPICS site.", chain:"Message chain", title:"EPICS Tech-talk Daily Digest", updated:"updated", topics:"topics", messages:"messages", total:"",
+  en: {read:"Read", back:"← Back to digest", search:"Fuzzy search title / author / tags…", nav:"EPICS Links", navOfficial:"Official", navLists:"Mailing lists", navCode:"Code & resources", navAbout:"About this site", disclaimer:"Summaries are AI-generated from the public EPICS Tech-talk archive; original messages © their authors. This is a community digest, not an official EPICS site.", chain:"Message chain", title:"EPICS Tech-talk Daily Digest", updated:"updated", topics:"topics", messages:"messages", total:"",
        originals:"originals linked per message", outcome:"Outcome: ", loading:"Loading…", empty:"No data yet.",
        noData:"No data yet: run the workflow once manually.",
        noAi:"AI summary unavailable; showing an excerpt of the original English mail.", mt:"machine translation"},
-  ja: {search:"タイトル / 著者 / タグをあいまい検索…", nav:"EPICS リンク", navOfficial:"公式", navLists:"メーリングリスト", navCode:"ソースと資料", navAbout:"このサイトについて", disclaimer:"要約は公開 EPICS Tech-talk アーカイブから AI が生成しています。原文の著作権は各著者に帰属します。本サイトはコミュニティによるダイジェストで、EPICS 公式サイトではありません。", chain:"メールチェーン", title:"EPICS Tech-talk デイリーダイジェスト", updated:"更新", topics:"件のトピック", messages:"件のメール", total:"全",
+  ja: {read:"読む", back:"← 一覧に戻る", search:"タイトル / 著者 / タグをあいまい検索…", nav:"EPICS リンク", navOfficial:"公式", navLists:"メーリングリスト", navCode:"ソースと資料", navAbout:"このサイトについて", disclaimer:"要約は公開 EPICS Tech-talk アーカイブから AI が生成しています。原文の著作権は各著者に帰属します。本サイトはコミュニティによるダイジェストで、EPICS 公式サイトではありません。", chain:"メールチェーン", title:"EPICS Tech-talk デイリーダイジェスト", updated:"更新", topics:"件のトピック", messages:"件のメール", total:"全",
        originals:"原文は各リンク先", outcome:"結論：", loading:"読み込み中…", empty:"データがありません。",
        noData:"まだデータがありません：ワークフローを一度手動実行してください。",
        noAi:"AI 要約は利用できません。以下は英語原文の抜粋です。", mt:"機械翻訳"},
-  ko: {search:"제목 / 작성자 / 태그 퍼지 검색…", nav:"EPICS 링크", navOfficial:"공식", navLists:"메일링 리스트", navCode:"소스 및 자료", navAbout:"이 사이트 소개", disclaimer:"요약은 공개 EPICS Tech-talk 아카이브를 바탕으로 AI가 생성합니다. 원문 저작권은 각 작성자에게 있습니다. 이 사이트는 커뮤니티 다이제스트이며 EPICS 공식 사이트가 아닙니다.", chain:"메일 체인", title:"EPICS Tech-talk 일일 다이제스트", updated:"업데이트", topics:"개 주제", messages:"개 메일", total:"총",
+  ko: {read:"읽기", back:"← 목록으로", search:"제목 / 작성자 / 태그 퍼지 검색…", nav:"EPICS 링크", navOfficial:"공식", navLists:"메일링 리스트", navCode:"소스 및 자료", navAbout:"이 사이트 소개", disclaimer:"요약은 공개 EPICS Tech-talk 아카이브를 바탕으로 AI가 생성합니다. 원문 저작권은 각 작성자에게 있습니다. 이 사이트는 커뮤니티 다이제스트이며 EPICS 공식 사이트가 아닙니다.", chain:"메일 체인", title:"EPICS Tech-talk 일일 다이제스트", updated:"업데이트", topics:"개 주제", messages:"개 메일", total:"총",
        originals:"원문은 각 링크 참조", outcome:"결론: ", loading:"로딩 중…", empty:"데이터가 없습니다.",
        noData:"아직 데이터가 없습니다: 워크플로를 한 번 수동 실행하세요.",
        noAi:"AI 요약을 사용할 수 없어 영어 원문 발췌를 표시합니다.", mt:"기계 번역"},
-  fr: {search:"Recherche floue : titre / auteur / étiquettes…", nav:"Liens EPICS", navOfficial:"Officiel", navLists:"Listes de diffusion", navCode:"Code et ressources", navAbout:"À propos de ce site", disclaimer:"Les résumés sont générés par IA à partir des archives publiques EPICS Tech-talk ; les messages originaux appartiennent à leurs auteurs. Ceci est un résumé communautaire, pas un site officiel EPICS.", chain:"Chaîne de messages", title:"EPICS Tech-talk — Résumé quotidien", updated:"mis à jour le", topics:"sujets", messages:"messages", total:"",
+  fr: {read:"Lire", back:"← Retour au résumé", search:"Recherche floue : titre / auteur / étiquettes…", nav:"Liens EPICS", navOfficial:"Officiel", navLists:"Listes de diffusion", navCode:"Code et ressources", navAbout:"À propos de ce site", disclaimer:"Les résumés sont générés par IA à partir des archives publiques EPICS Tech-talk ; les messages originaux appartiennent à leurs auteurs. Ceci est un résumé communautaire, pas un site officiel EPICS.", chain:"Chaîne de messages", title:"EPICS Tech-talk — Résumé quotidien", updated:"mis à jour le", topics:"sujets", messages:"messages", total:"",
        originals:"originaux liés à chaque message", outcome:"Conclusion : ", loading:"Chargement…", empty:"Aucune donnée.",
        noData:"Aucune donnée : lancez le workflow une fois manuellement.",
        noAi:"Résumé IA indisponible ; extrait du courriel original en anglais ci-dessous.", mt:"traduction automatique"},
-  de: {search:"Fuzzy-Suche: Titel / Autor / Tags…", nav:"EPICS-Links", navOfficial:"Offiziell", navLists:"Mailinglisten", navCode:"Code & Ressourcen", navAbout:"Über diese Seite", disclaimer:"Die Zusammenfassungen werden per KI aus dem öffentlichen EPICS-Tech-talk-Archiv erstellt; die Originalnachrichten gehören ihren Autoren. Dies ist ein Community-Digest, keine offizielle EPICS-Seite.", chain:"Nachrichtenverlauf", title:"EPICS Tech-talk Tagesdigest", updated:"aktualisiert", topics:"Themen", messages:"Nachrichten", total:"",
+  de: {read:"Lesen", back:"← Zurück zur Übersicht", search:"Fuzzy-Suche: Titel / Autor / Tags…", nav:"EPICS-Links", navOfficial:"Offiziell", navLists:"Mailinglisten", navCode:"Code & Ressourcen", navAbout:"Über diese Seite", disclaimer:"Die Zusammenfassungen werden per KI aus dem öffentlichen EPICS-Tech-talk-Archiv erstellt; die Originalnachrichten gehören ihren Autoren. Dies ist ein Community-Digest, keine offizielle EPICS-Seite.", chain:"Nachrichtenverlauf", title:"EPICS Tech-talk Tagesdigest", updated:"aktualisiert", topics:"Themen", messages:"Nachrichten", total:"",
        originals:"Originale je Nachricht verlinkt", outcome:"Ergebnis: ", loading:"Laden…", empty:"Keine Daten.",
        noData:"Noch keine Daten: Workflow einmal manuell ausführen.",
        noAi:"KI-Zusammenfassung nicht verfügbar; unten ein Auszug aus der englischen Originalmail.", mt:"maschinelle Übersetzung"},
@@ -94,7 +132,7 @@ const NAV = [
     ["IMP-CAS (Institute of Modern Physics)", "https://english.imp.cas.cn/"],
   ]],
 ];
-let lang = "zh", digest = null, selMonth = null, query = "";
+let lang = "zh", digest = null, selMonth = null, query = "", readingId = null;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const S = () => STRINGS[lang] || STRINGS.en;
 
@@ -148,10 +186,14 @@ function render(){
   document.querySelectorAll("#months button").forEach(b =>
     b.addEventListener("click", () => { selMonth = b.dataset.month; render(); }));
   // Browsing is per month; searching looks across all months.
+  document.body.classList.toggle("reading", !!readingId);
   const visible = (digest.threads || []).filter(t =>
-    (query.trim() ? threadMatches(t)
+    readingId ? ((t.messages||[])[0]||{}).id === readingId
+    : (query.trim() ? threadMatches(t)
                   : threadMonth(t) === selMonth));
-  document.getElementById("main").innerHTML = visible.map(t => {
+  document.getElementById("main").innerHTML =
+    (readingId ? `<p><button class="readbtn" style="float:none" id="back">${esc(s.back)}</button></p>` : "")
+    + visible.map(t => {
     const msgs = t.messages || [];
     const first = msgs[0] || {};
     const tags = [...new Set(msgs.flatMap(m => m.tags || []))];
@@ -169,14 +211,18 @@ function render(){
       return `<li><a href="${esc(m.link)}">${esc(m.title)}</a><br><span class="meta">${esc(m.author)} · ${esc(m.date)}</span>` +
         (text ? `<br>${esc(text)}` : "") + `</li>`;
     }).join("");
-    return `<section class="card"><h2>${esc(title)}</h2>
+    return `<section class="card">${readingId ? "" : `<button class="readbtn" data-read="${esc(first.id||"")}">${esc(s.read)}</button>`}<h2>${esc(title)}</h2>
       ${showOriginal ? `<div class="meta">${esc(t.thread)}</div>` : ""}
-      <div class="meta">${esc(ai.category || first.category || "")}${ai.status ? " · " + esc(ai.status) : ""} ${tags.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
+      <div class="meta">${esc(ai.category || first.category || "")}${ai.status ? ` · <span class="status status-${esc(ai.status)}">${esc(ai.status)}</span>` : ""} ${tags.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
       ${sum.isAi ? "" : `<p class="notice">${esc(s.noAi)}</p>`}
       <p>${esc(sum.text)}${isMt ? ` <span class="meta">(${esc(s.mt)})</span>` : ""}</p>
       ${outcome && outcome !== "not stated" ? `<p class="outcome"><strong>${esc(s.outcome)}</strong>${esc(outcome)}</p>` : ""}
       <p class="meta" style="margin-top:12px">${esc(s.chain)}</p><ol class="chain">${chain}</ol></section>`;
   }).join("") || `<p>${esc(s.empty)}</p>`;
+  document.querySelectorAll("[data-read]").forEach(b =>
+    b.addEventListener("click", () => { readingId = b.dataset.read; render(); window.scrollTo(0,0); }));
+  const back = document.getElementById("back");
+  if (back) back.addEventListener("click", () => { readingId = null; render(); });
 }
 document.getElementById("langs").innerHTML =
   LANGS.map(([code,label]) => `<button data-lang="${code}">${label}</button>`).join("");
@@ -186,6 +232,26 @@ document.getElementById("search").addEventListener("input", e => {
   query = e.target.value; render();
   const el = document.getElementById("search");
   el.focus(); el.setSelectionRange(el.value.length, el.value.length);
+});
+// Theme: system default, manual override remembered locally.
+const themeBtn = document.getElementById("theme");
+function applyTheme(){
+  const saved = localStorage.getItem("epics-theme");
+  const dark = saved ? saved === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  themeBtn.textContent = saved ? (dark ? "☾" : "☀") : "◐";
+}
+themeBtn.addEventListener("click", () => {
+  const cur = localStorage.getItem("epics-theme");
+  const next = !cur ? "light" : cur === "light" ? "dark" : null;
+  if (next) localStorage.setItem("epics-theme", next);
+  else localStorage.removeItem("epics-theme");
+  applyTheme();
+});
+applyTheme();
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && readingId) { readingId = null; render(); }
 });
 render();
 
