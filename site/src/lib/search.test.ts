@@ -27,6 +27,11 @@ describe("fuzzyMatch", () => {
   it("finds best alignment, not greedy earliest", () => {
     expect(fuzzyMatch("aab", "ab")?.indices).toEqual([1, 2]);
   });
+  it("rejects matches scattered across a long text", () => {
+    const summary = "A CCD camera fails. " + "filler words here. ".repeat(10)
+      + "Mark Rivers replies.";
+    expect(fuzzyMatch(summary, "ccdmark")).toBeNull();
+  });
   it("matches CJK by character subsequence", () => {
     expect(fuzzyMatch("帧转移相机故障", "帧故障")?.indices).toEqual([0, 5, 6]);
   });

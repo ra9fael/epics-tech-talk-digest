@@ -31,3 +31,7 @@
 - No query / no indices renders plain text.
 - Text is rendered as text nodes only (no v-html), so mail content
   cannot inject markup.
+- Match span is bounded: last index - first index + 1 must be at most
+  4x the query length. Without this, any long summary matches almost
+  any query as a scattered subsequence (e.g. "ccdmark" inside a
+  paragraph mentioning CCD early and Mark much later).

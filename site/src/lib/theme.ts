@@ -1,24 +1,19 @@
-// Theme: system default, manual override remembered locally.
-export type ThemeChoice = "light" | "dark" | null;
+// Theme: light by default, toggle switches light <-> dark only.
+// The choice is remembered locally; no system-following third state.
+export type ThemeChoice = "light" | "dark";
 
 export function currentChoice(): ThemeChoice {
-  const saved = localStorage.getItem("epics-theme");
-  return saved === "light" || saved === "dark" ? saved : null;
+  return localStorage.getItem("epics-theme") === "dark" ? "dark" : "light";
 }
 
 export function applyTheme(): ThemeChoice {
-  const saved = currentChoice();
-  const dark = saved
-    ? saved === "dark"
-    : matchMedia("(prefers-color-scheme: dark)").matches;
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
-  return saved;
+  const choice = currentChoice();
+  document.documentElement.dataset.theme = choice;
+  return choice;
 }
 
 export function cycleTheme(): ThemeChoice {
-  const cur = currentChoice();
-  const next: ThemeChoice = !cur ? "light" : cur === "light" ? "dark" : null;
-  if (next) localStorage.setItem("epics-theme", next);
-  else localStorage.removeItem("epics-theme");
+  const next: ThemeChoice = currentChoice() === "light" ? "dark" : "light";
+  localStorage.setItem("epics-theme", next);
   return applyTheme();
 }

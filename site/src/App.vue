@@ -17,12 +17,10 @@ const loaded = ref(false);
 const selMonth = ref<string | null>(null);
 const query = ref("");
 const readingId = ref<string | null>(null);
-const themeChoice = ref<ThemeChoice>(null);
+const themeChoice = ref<ThemeChoice>("light");
 
 const s = computed(() => STRINGS[lang.value]);
-const themeIcon = computed(() =>
-  themeChoice.value ? (themeChoice.value === "dark" ? "☾" : "☀") : "◐",
-);
+const themeIcon = computed(() => (themeChoice.value === "dark" ? "☾" : "☀"));
 const months = computed(() => index.value?.months || []);
 const allThreads = computed(() =>
   months.value.flatMap((m) => monthCache.value[m] || []),

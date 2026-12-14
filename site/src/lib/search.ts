@@ -57,11 +57,14 @@ export function fuzzyMatch(text: string, query: string): FuzzyMatch | null {
   let best = NEG, bestIdx = -1;
   for (let i = 0; i < n; i++) if (prev[i] > best) { best = prev[i]; bestIdx = i; }
   if (bestIdx < 0) return null;
+  // Bounded span: a match scattered across a long paragraph is noise.
+  // (Checked after reconstructing indices below.)
   const indices: number[] = [];
   for (let j = m - 1, i = bestIdx; j >= 0; j--) {
     indices.unshift(i);
     i = parents[j][i];
   }
+  if (indices[indices.length - 1] - indices[0] + 1 > m * 4) return null;
   return { score: best, indices };
 }
 
