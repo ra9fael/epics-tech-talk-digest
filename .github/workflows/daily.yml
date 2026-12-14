@@ -1,0 +1,92 @@
+# EPICS Tech-talk daily digest -- $0 pipeline.
+# Runs once a day on GitHub Actions (free tier), fetches the official RSS,
+# merges new messages into data/messages.json, refreshes AI summaries in
+# data/ai-cache.json, and publishes the static site to GitHub Pages.
+# No server, no paid domain. GITHUB_TOKEN is issued automatically by
+# Actions -- nothing to buy or paste.
+#
+# Commit policy (2026-12-14): only state is committed, never a daily
+# snapshot. data/latest.json is generated at deploy time and gitignored.
+# A scheduled run with no new messages and no new AI summaries changes
+# nothing, so it skips both the commit and the Pages deploy -- the repo
+# only gets a bot commit on days when something actually arrived.
+# Manual runs and pushes that change the site/script always deploy.
+#
+# Optional SandBase free AI summaries:
+#   1. Create a SandBase API key and set a $0 / small spending limit on it.
+#   2. In the GitHub repo: Settings -> Secrets and variables -> Actions ->
+#      New repository secret, name SANDBASE_API_KEY, value = that key.
+#      Never commit the key to the repo and never paste it into chat/issues.
+#   3. That is all. The script calls deepseek/deepseek-v4.1-flash:free
+#      (hard-coded, $0 model; non-:free models are refused by default),
+#      one call per new/changed thread, cached in data/ai-cache.json.
+#   If the secret is missing or the free daily limit (200/day, Bronze,
+#   checked 2026-12-13) is hit, the run still succeeds with no-AI
+#   summaries -- AI is an enhancement, never a single point of failure.
+#   To turn AI off entirely, delete the EPICS_DIGEST_AI env line below.
+name: daily-digest
+
+on:
+  schedule:
+    # 00:30 UTC daily (~08:30 Beijing). RSS is updated overnight by EPICS,
+    # so running in the morning catches the previous day's messages.
+    - cron: "30 0 * * *"
+  workflow_dispatch: {}  # "Run workflow" button for a manual test run
+  push:
+    # Site/script changes deploy immediately. Bot commits only touch
+    # data/, so they never retrigger this workflow.
+    paths:
+      - "site/**"
+      - "scripts/**"
+      - ".github/workflows/daily.yml"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch RSS, merge into store, build digest
+        env:
+          EPICS_DIGEST_AI: sandbase
+          SANDBASE_API_KEY: ${{ secrets.SANDBASE_API_KEY }}
+        run: python3 scripts/fetch_digest.py
+      - name: Commit state if it changed
+        id: state
+        run: |
+          git config user.name "epics-digest-bot"
+          git config user.email "epics-digest-bot@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No new messages or summaries; skipping commit and deploy."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "digest: $(date -u +%F)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Assemble site (page + latest digest JSON)
+        if: steps.state.outputs.changed == 'true' || github.event_name != 'schedule'
+        run: |
+          mkdir -p site/data
+          cp data/latest.json site/data/latest.json
+      - name: Publish to GitHub Pages
+        if: steps.state.outputs.changed == 'true' || github.event_name != 'schedule'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy
+        if: steps.state.outputs.changed == 'true' || github.event_name != 'schedule'
+        uses: actions/deploy-pages@v4
+
