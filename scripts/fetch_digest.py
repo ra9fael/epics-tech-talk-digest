@@ -391,7 +391,7 @@ def thread_cache_key(thread: dict) -> str:
     changes the key, so the thread is re-summarised; an unchanged thread
     hits the cache and costs no API call."""
     ids = sorted(m.get("id", "") for m in thread.get("messages", []))
-    material = "\n".join(ids) + "\n" + normalise_subject(thread.get("thread", ""))
+    material = "v2\n" + "\n".join(ids) + "\n" + normalise_subject(thread.get("thread", ""))
     return hashlib.sha256(material.encode("utf-8")).hexdigest()
 
 
@@ -415,7 +415,8 @@ def build_ai_prompt(thread: dict) -> list:
         '"category": "Release|Question|Announcement|Survey|Discussion", '
         '"tags": ["short", "tags"], '
         '"status": "open|answered|announced|action_required|unknown", '
-        '"outcome": "one sentence, or not stated"}'
+        '"outcome": {"en": "one sentence, or not stated", "zh": "...", '
+        '"ja": "...", "ko": "...", "fr": "...", "de": "..."}}'
     )
     return [
         {"role": "system", "content": "You write accurate, concise digest "
@@ -457,8 +458,18 @@ def parse_ai_response(text: str) -> dict:
     clean_tags = []
     if isinstance(tags, list):
         clean_tags = [str(t).strip()[:40] for t in tags if str(t).strip()][:8]
-    outcome = obj.get("outcome")
-    outcome = outcome.strip()[:500] if isinstance(outcome, str) and outcome.strip() else "not stated"
+    # Outcome is per-language like the summary; accept the old plain
+    # string shape too so older cache entries / model slips still parse.
+    raw_outcome = obj.get("outcome")
+    if isinstance(raw_outcome, dict):
+        outcome = {}
+        for lang in AI_LANGUAGES:
+            value = raw_outcome.get(lang)
+            outcome[lang] = value.strip()[:500] if isinstance(value, str) and value.strip() else "not stated"
+    elif isinstance(raw_outcome, str) and raw_outcome.strip():
+        outcome = {lang: raw_outcome.strip()[:500] for lang in AI_LANGUAGES}
+    else:
+        outcome = {lang: "not stated" for lang in AI_LANGUAGES}
     return {
         "summary": clean_summary,
         # Tier 1 summaries are machine translation; label them as such.
@@ -752,7 +763,7 @@ def run_tests() -> int:
     ai_obj = {
         "summary": {lang: f"summary-{lang}" for lang in AI_LANGUAGES},
         "category": "Release", "tags": ["mrfioc2"],
-        "status": "announced", "outcome": "2.8.0 is out.",
+        "status": "announced", "outcome": {lang: "2.8.0 is out." for lang in AI_LANGUAGES},
     }
     parsed = parse_ai_response("```json\n" + json.dumps(ai_obj) + "\n```")
     assert parsed["summary"]["zh"] == "summary-zh"

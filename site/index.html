@@ -84,6 +84,8 @@ function render(){
     const tags = [...new Set(msgs.flatMap(m => m.tags || []))];
     const ai = t.ai || {};
     const sum = summaryOf(t);
+    const outcome = typeof ai.outcome === "string" ? ai.outcome
+      : (ai.outcome && (ai.outcome[lang] || ai.outcome.en)) || "";
     const isMt = sum.isAi && (ai.summary_mt_languages || []).includes(lang);
     const chain = msgs.map(m =>
       `<li><a href="${esc(m.link)}">${esc(m.title)}</a><br><span class="meta">${esc(m.author)} · ${esc(m.date)}</span>` +
@@ -92,7 +94,7 @@ function render(){
       <div class="meta">${esc(ai.category || first.category || "")}${ai.status ? " · " + esc(ai.status) : ""} ${tags.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
       ${sum.isAi ? "" : `<p class="notice">${esc(s.noAi)}</p>`}
       <p>${esc(sum.text)}${isMt ? ` <span class="meta">(${esc(s.mt)})</span>` : ""}</p>
-      ${ai.outcome && ai.outcome !== "not stated" ? `<p class="outcome"><strong>${esc(s.outcome)}</strong>${esc(ai.outcome)}</p>` : ""}
+      ${outcome && outcome !== "not stated" ? `<p class="outcome"><strong>${esc(s.outcome)}</strong>${esc(outcome)}</p>` : ""}
       <ol class="chain">${chain}</ol></section>`;
   }).join("") || `<p>${esc(s.empty)}</p>`;
 }
