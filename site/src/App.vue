@@ -10,6 +10,7 @@ import { applyTheme, cycleTheme, type ThemeChoice } from "./lib/theme";
 import Toolbar from "./components/Toolbar.vue";
 import ThreadCard from "./components/ThreadCard.vue";
 import LinkNav from "./components/LinkNav.vue";
+import VisitorCount from "./components/VisitorCount.vue";
 
 // English is the default language.
 const lang = ref<Lang>("en");
@@ -201,6 +202,7 @@ onMounted(async () => {
     <div>© 2026 IMP-CAS Beam Feedback and Machine Protection Group · Ren Fei</div>
     <div>{{ s.disclaimer }}</div>
     <div class="shortcuts">{{ s.shortcuts }}</div>
+    <VisitorCount :strings="s" />
   </footer>
 </template>
 
