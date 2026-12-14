@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPICS Tech-talk 每日简报</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:860px;margin:0 auto;padding:24px 16px 64px;line-height:1.6;color:#1a1a1a;background:#fff}
+  @media(prefers-color-scheme:dark){body{background:#14161a;color:#e8e8e8}a{color:#7ab8ff}.card{border-color:#333!important}.meta{color:#aaa!important}}
+  h1{font-size:1.5rem;margin:0 0 4px}
+  .sub{color:#666;margin:0 0 16px}
+  .langs button{margin:0 6px 12px 0;padding:4px 12px;border:1px solid #888;border-radius:999px;background:transparent;color:inherit;cursor:pointer}
+  .langs button.on{font-weight:700;border-width:2px}
+  .card{border:1px solid #ddd;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+  .card h2{font-size:1.1rem;margin:0 0 6px}
+  .meta{color:#666;font-size:.88rem}
+  .tag{display:inline-block;border:1px solid #999;border-radius:999px;padding:0 8px;margin-right:6px;font-size:.8rem}
+  ol.chain{margin:10px 0 0;padding-left:22px}
+  ol.chain li{margin:6px 0}
+  .outcome{margin-top:10px}
+</style>
+</head>
+<body>
+<h1>EPICS Tech-talk 每日简报</h1>
+<p class="sub" id="sub">加载中…</p>
+<div class="langs" id="langs"></div>
+<main id="main"></main>
+<script>
+const LANGS = [["zh","中文"],["en","English"],["ja","日本語"],["ko","한국어"],["fr","Français"],["de","Deutsch"]];
+let lang = "zh", digest = null;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function summaryOf(t){
+  const ai = t.ai && t.ai.summary && t.ai.summary[lang];
+  if (ai) return ai;
+  const msgs = t.messages || [];
+  return (msgs[msgs.length-1] || {}).summary_no_ai || "";
+}
+function render(){
+  document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  if (!digest) return;
+  document.getElementById("sub").textContent =
+    `${digest.date || ""} 更新 · ${digest.thread_count ?? (digest.threads||[]).length} 个主题 · 共 ${digest.message_count ?? ""} 封邮件 · 原文见每条链接`;
+  document.getElementById("main").innerHTML = (digest.threads || []).map(t => {
+    const msgs = t.messages || [];
+    const first = msgs[0] || {};
+    const tags = [...new Set(msgs.flatMap(m => m.tags || []))];
+    const ai = t.ai || {};
+    const chain = msgs.map(m =>
+      `<li><a href="${esc(m.link)}">${esc(m.title)}</a><br><span class="meta">${esc(m.author)} · ${esc(m.date)}</span>` +
+      (m.summary_no_ai ? `<br>${esc(m.summary_no_ai)}` : "") + `</li>`).join("");
+    return `<section class="card"><h2>${esc(t.thread)}</h2>
+      <div class="meta">${esc(ai.category || first.category || "")}${ai.status ? " · " + esc(ai.status) : ""} ${tags.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
+      <p>${esc(summaryOf(t))}</p>
+      ${ai.outcome && ai.outcome !== "not stated" ? `<p class="outcome"><strong>结论：</strong>${esc(ai.outcome)}</p>` : ""}
+      <ol class="chain">${chain}</ol></section>`;
+  }).join("") || "<p>暂无数据。</p>";
+}
+document.getElementById("langs").innerHTML =
+  LANGS.map(([code,label]) => `<button data-lang="${code}">${label}</button>`).join("");
+document.querySelectorAll("#langs button").forEach(b =>
+  b.addEventListener("click", () => { lang = b.dataset.lang; render(); }));
+
+(async () => {
+  // Published site: latest.json is generated at deploy time (never
+  // committed) and copied next to this page by the workflow.
+  // Local preview from the repo root falls back to the bundled sample.
+  for (const url of ["data/latest.json", "../data/sample-digest-2026-12-08.json"]) {
+    try {
+      const r = await fetch(url);
+      if (r.ok) { digest = await r.json(); break; }
+    } catch (e) { /* try next */ }
+  }
+  if (!digest) document.getElementById("sub").textContent = "还没有数据：先手动 Run workflow 跑一次。";
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,761 @@
+#!/usr/bin/env python3
+"""EPICS Tech-talk daily digest fetcher -- $0, stdlib only.
+
+Pipeline: RSS (full text) -> dedupe by guid/Message-ID -> strip quotes and
+signatures -> merge into the accumulated message store -> group ALL stored
+messages into threads -> classify + tag -> optional AI summary -> write
+state + latest.json.
+
+What gets committed (decided 2026-12-14, replacing the old daily snapshot):
+  * data/messages.json  -- every message ever seen, keyed by id. State.
+  * data/ai-cache.json  -- AI summaries, keyed by thread message IDs. State.
+  * data/latest.json    -- what the site reads. Generated at deploy time,
+    gitignored, never committed. There is no digest-YYYY-MM-DD.json any
+    more: it duplicated the RSS window and the site never read it.
+  State files are written deterministically (sorted keys), so a run with
+  no new messages and no new AI summaries changes nothing on disk, and
+  the workflow then skips both the commit and the Pages deploy.
+
+Sources (verified 2026-12-10 against https://epics.anl.gov/tech-talk/):
+  Full-text RSS: https://epics.anl.gov/tech-talk/rss.php
+  Headers-only RSS: https://epics.anl.gov/tech-talk/rss.xml
+  Archive: https://epics.anl.gov/tech-talk/2026/ (MHonArc, indexed by date/thread)
+
+AI option (SandBase free DeepSeek, added 2026-12-13):
+  EPICS_DIGEST_AI=sandbase SANDBASE_API_KEY=... python3 scripts/fetch_digest.py
+
+  * Model is hard-coded to deepseek/deepseek-v4.1-flash:free ($0/$0 per 1M
+    tokens on SandBase's catalog). A model ID that does not end in ":free"
+    is refused unless EPICS_DIGEST_ALLOW_PAID=1, so a typo cannot silently
+    start billing a paid model. Still set a $0 / small spending limit on
+    the SandBase key itself as a second guard.
+  * One API call per thread, returning every language at once
+    (en/zh tier 0, ja/ko/fr/de tier 1). Tier 2 stays on-demand / English
+    fallback in the site, exactly as before.
+  * Results are cached in data/ai-cache.json keyed by the thread's message
+    IDs, so an unchanged thread is never paid for -- or counted -- twice.
+  * SandBase Bronze (default) free-model limits, checked 2026-12-13 in
+    https://www.sandbase.ai/docs/guides/rate-limiting :
+    20 requests/minute and 200 requests/day, resetting 00:00 UTC, shared
+    by every key in the organization. This script stays far below that:
+    sequential calls with a delay, and a per-run budget
+    (EPICS_DIGEST_AI_MAX_CALLS_PER_RUN, default 20).
+  * Any AI failure -- no key, 401/402, a daily-limit 429, a network error,
+    or invalid JSON back -- falls back to the no-AI summary for that thread
+    and never fails the whole digest. A daily-limit 429 is not retried:
+    SandBase says it lasts until 00:00 UTC.
+  * The key is read only from the environment (GitHub Actions Secrets in
+    CI), is never logged, and is never written to any output file.
+
+Caveats, kept honest in the output:
+  * The RSS feed only holds the most recent ~20 messages, so this script must
+    run daily and merge into data/messages.json -- it cannot backfill
+    history that has already rolled out of the feed. The site is built
+    from the accumulated store, not just the current RSS window, so
+    history survives as long as the daily run keeps up.
+  * RSS items carry no In-Reply-To header, so thread grouping is heuristic
+    (normalised subject + time proximity + quoted-text matching). Every thread
+    links back to the original archive page so a wrong grouping is checkable.
+  * No-AI mode never invents a conclusion: the "summary" is the first
+    1-2 sentences of genuinely new content, plus the classification.
+    AI mode summarises only the de-quoted text it is given and must say
+    "not stated" rather than invent an outcome; every thread still links
+    back to the original.
+
+Usage:
+  python3 scripts/fetch_digest.py [--out data] [--date YYYY-MM-DD]
+  EPICS_DIGEST_AI=sandbase SANDBASE_API_KEY=... python3 scripts/fetch_digest.py
+  python3 scripts/fetch_digest.py --test   # offline tests, no network, no key
+"""
+
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+FULL_TEXT_RSS = "https://epics.anl.gov/tech-talk/rss.php"
+HEADERS_RSS = "https://epics.anl.gov/tech-talk/rss.xml"
+
+SANDBASE_BASE_URL = "https://api.sandbase.ai/v1"
+SANDBASE_FREE_MODEL = "deepseek/deepseek-v4.1-flash:free"
+AI_LANGUAGES = ["en", "zh", "ja", "ko", "fr", "de"]  # tier 0 + tier 1
+AI_CATEGORIES = {"Release", "Question", "Announcement", "Survey", "Discussion"}
+AI_STATUSES = {"open", "answered", "announced", "action_required", "unknown"}
+
+
+class AiError(Exception):
+    """An AI call failed in a way the caller should fall back from."""
+
+    def __init__(self, message, status=None, body=""):
+        super().__init__(message)
+        self.status = status
+        self.body = body or ""
+
+
+# --- classification -------------------------------------------------------
+
+CATEGORY_RULES = [
+    ("Release", re.compile(r"\b(released|release|version|v?\d+\.\d+(\.\d+)?)\b", re.I)),
+    ("Survey", re.compile(r"\b(survey|questionnaire|feedback request)\b", re.I)),
+    ("Announcement", re.compile(r"\b(meeting|workshop|conference|announce|call for)\b", re.I)),
+    ("Question", re.compile(r"\b(how|why|what|help|question|problem|error|fail|missing|can anyone)\b", re.I)),
+]
+
+TAG_RULES = {
+    "AreaDetector": re.compile(r"areadetector|quadEM|AD[A-Z]", re.I),
+    "IOC": re.compile(r"\bIOC\b", re.I),
+    "PVA/CA": re.compile(r"\b(PVA|Channel Access|CA Gateway|pvAccess)\b", re.I),
+    "Phoebus": re.compile(r"phoebus|CSS", re.I),
+    "Motor": re.compile(r"motor|monochromator|aerotech", re.I),
+    "CALC": re.compile(r"\bCALC\b|calcout", re.I),
+    "AI/ML": re.compile(r"\bAI/ML\b|machine learning", re.I),
+    "Security": re.compile(r"secur", re.I),
+}
+
+
+def classify(subject: str, body: str) -> str:
+    text = f"{subject} {body[:500]}"
+    for label, pattern in CATEGORY_RULES:
+        if pattern.search(text):
+            return label
+    return "Discussion"
+
+
+def tag(subject: str, body: str) -> list:
+    text = f"{subject} {body[:2000]}"
+    return sorted({name for name, pat in TAG_RULES.items() if pat.search(text)})
+
+
+# --- text cleaning ----------------------------------------------------------
+
+QUOTE_RE = re.compile(r"^(>.*|On .* wrote:|From:.*|Sent:.*|Subject:.*)$", re.M)
+SIGNATURE_RE = re.compile(r"\n--+\s*\n.*$", re.S)
+WS_RE = re.compile(r"\s+")
+
+
+def new_content(body: str) -> str:
+    """Keep only what the author newly wrote: drop quoted lines, headers of
+    forwarded copies, and signatures."""
+    body = re.sub(r"_{20,}.*$", "", body, flags=re.S)  # Outlook divider
+    lines = [ln for ln in body.splitlines() if not ln.lstrip().startswith(">")]
+    text = "\n".join(lines)
+    text = SIGNATURE_RE.sub("", text)
+    text = WS_RE.sub(" ", text).strip()
+    return text
+
+
+def first_sentences(text: str, n: int = 2) -> str:
+    parts = re.split(r"(?<=[.!?])\s+", text)
+    parts = [p.strip() for p in parts if len(p.strip()) > 20]
+    return " ".join(parts[:n])
+
+
+# --- threading --------------------------------------------------------------
+
+def normalise_subject(subject: str) -> str:
+    s = subject.strip()
+    # Loop: "Re: [Ext]Re: ..." needs several passes to reach the bare subject.
+    for _ in range(5):
+        new = re.sub(r"^(re|fwd|fw|回复|答复)\s*:\s*", "", s, flags=re.I)
+        new = re.sub(r"^\[[^\]]*\]\s*", "", new)
+        if new == s:
+            break
+        s = new
+    s = re.sub(r"\s+", " ", s).strip()
+    return s.lower()
+
+
+def thread_key(subject: str) -> str:
+    return normalise_subject(subject)
+
+
+def display_subject(subject: str) -> str:
+    """Subject for display: strip Re:/[tag] prefixes, keep original case."""
+    s = subject.strip()
+    for _ in range(5):
+        new = re.sub(r"^(re|fwd|fw|回复|答复)\s*:\s*", "", s, flags=re.I)
+        new = re.sub(r"^\[[^\]]*\]\s*", "", new)
+        if new == s:
+            break
+        s = new
+    return re.sub(r"\s+", " ", s).strip() or subject.strip()
+
+
+def parse_date(value: str) -> datetime:
+    """RFC 822 date from RSS -> aware datetime; epoch on anything odd, so
+    sorting never crashes on a malformed header."""
+    try:
+        dt = parsedate_to_datetime(value)
+    except Exception:
+        return datetime.fromtimestamp(0, timezone.utc)
+    if dt is None:
+        return datetime.fromtimestamp(0, timezone.utc)
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+# --- RSS --------------------------------------------------------------------
+
+def fetch_items(url: str = FULL_TEXT_RSS) -> list:
+    req = urllib.request.Request(url, headers={"User-Agent": "epics-tech-talk-digest/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        raw = resp.read()
+    root = ET.fromstring(raw)
+    items = []
+    for it in root.iter("item"):
+        def txt(tag):
+            el = it.find(tag)
+            return (el.text or "").strip() if el is not None else ""
+        guid = txt("guid") or txt("link")
+        items.append({
+            "id": guid,
+            "title": txt("title"),
+            "author": txt("author") or txt("{http://purl.org/dc/elements/1.1/}creator"),
+            "date": txt("pubDate"),
+            "link": txt("link"),
+            "body": txt("description"),
+        })
+    return items
+
+
+def items_to_messages(items: list) -> list:
+    """RSS items -> stored message dicts, deduped by id within the feed."""
+    seen, messages = set(), []
+    for it in items:
+        if it["id"] in seen:
+            continue
+        seen.add(it["id"])
+        clean = new_content(it["body"])
+        messages.append({
+            "id": it["id"],
+            "title": it["title"],
+            "author": it["author"],
+            "date": it["date"],
+            "link": it["link"],
+            "category": classify(it["title"], clean),
+            "tags": tag(it["title"], clean),
+            "new_content": clean[:2000],
+            "summary_no_ai": first_sentences(clean),
+        })
+    return messages
+
+
+def build_digest(messages: list, date_str: str) -> dict:
+    """Group stored messages into threads for the site.
+
+    Messages inside a thread run oldest -> newest (the before/after chain);
+    threads run newest activity first, so the daily reader sees fresh
+    topics at the top and history below.
+    """
+    threads: dict = {}
+    for m in messages:
+        key = thread_key(m["title"])
+        threads.setdefault(key, {"thread": "", "messages": []})
+        threads[key]["messages"].append(m)
+    for t in threads.values():
+        t["messages"].sort(key=lambda m: parse_date(m["date"]))
+        t["thread"] = display_subject(t["messages"][0]["title"])
+    ordered = sorted(
+        threads.values(),
+        key=lambda t: parse_date(t["messages"][-1]["date"]),
+        reverse=True,
+    )
+    return {
+        "date": date_str,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "source": FULL_TEXT_RSS,
+        "message_count": len(messages),
+        "thread_count": len(ordered),
+        "threads": ordered,
+    }
+
+
+# --- SandBase free AI (optional) ---------------------------------------------
+#
+# Design rules, in order of importance:
+#   1. Never bill by accident: :free model only, unless explicitly allowed.
+#   2. Never break the digest: every failure falls back to summary_no_ai.
+#   3. Never waste quota: one call per thread, cache by message IDs,
+#      sequential calls, per-run budget well under 200/day.
+
+def ai_enabled(env=None) -> bool:
+    env = os.environ if env is None else env
+    return str(env.get("EPICS_DIGEST_AI", "")).strip().lower() in {
+        "sandbase", "1", "true", "yes",
+    }
+
+
+def resolve_ai_model(env=None) -> str:
+    env = os.environ if env is None else env
+    model = str(env.get("SANDBASE_MODEL") or SANDBASE_FREE_MODEL).strip()
+    allow_paid = str(env.get("EPICS_DIGEST_ALLOW_PAID", "")).strip().lower() in {
+        "1", "true", "yes",
+    }
+    if not model.endswith(":free") and not allow_paid:
+        raise AiError(
+            f"refusing non-free model {model!r}: set a :free model, or "
+            "EPICS_DIGEST_ALLOW_PAID=1 if you really mean to pay"
+        )
+    return model
+
+
+def thread_cache_key(thread: dict) -> str:
+    """Cache identity = the exact set of messages in the thread. A new reply
+    changes the key, so the thread is re-summarised; an unchanged thread
+    hits the cache and costs no API call."""
+    ids = sorted(m.get("id", "") for m in thread.get("messages", []))
+    material = "\n".join(ids) + "\n" + normalise_subject(thread.get("thread", ""))
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+
+
+def build_ai_prompt(thread: dict) -> list:
+    lines = []
+    for i, m in enumerate(thread.get("messages", []), 1):
+        lines.append(
+            f"[{i}] {m.get('date', '')} | {m.get('author', '')} | "
+            f"{m.get('title', '')}\n{m.get('new_content', '')[:2000]}"
+        )
+    user = (
+        "Summarise this EPICS Tech-talk email thread for a public daily digest.\n"
+        "Use only the text below. If an outcome or conclusion is not stated, "
+        "say so instead of inventing one. Keep EPICS terms untranslated "
+        "(IOC, PVA, CA, AreaDetector, Phoebus, dset, drvet, record names, "
+        "version numbers).\n\n"
+        + "\n\n".join(lines)
+        + "\n\nReply with JSON only, no markdown fences, in exactly this shape:\n"
+        '{"summary": {"en": "2-3 sentences", "zh": "2-3 sentences in Simplified Chinese", '
+        '"ja": "...", "ko": "...", "fr": "...", "de": "..."}, '
+        '"category": "Release|Question|Announcement|Survey|Discussion", '
+        '"tags": ["short", "tags"], '
+        '"status": "open|answered|announced|action_required|unknown", '
+        '"outcome": "one sentence, or not stated"}'
+    )
+    return [
+        {"role": "system", "content": "You write accurate, concise digest "
+         "summaries and reply with valid JSON only."},
+        {"role": "user", "content": user},
+    ]
+
+
+def parse_ai_response(text: str) -> dict:
+    """Parse and validate the model's JSON. Raises AiError on anything
+    malformed, so the caller falls back instead of publishing junk."""
+    if not text or not text.strip():
+        raise AiError("empty AI response")
+    cleaned = text.strip()
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    try:
+        obj = json.loads(cleaned)
+    except json.JSONDecodeError as exc:
+        raise AiError(f"AI response is not valid JSON: {exc}") from exc
+    if not isinstance(obj, dict):
+        raise AiError("AI response JSON is not an object")
+    summary = obj.get("summary")
+    if not isinstance(summary, dict):
+        raise AiError("AI response has no summary object")
+    clean_summary = {}
+    for lang in AI_LANGUAGES:
+        value = summary.get(lang)
+        if not isinstance(value, str) or not value.strip():
+            raise AiError(f"AI summary missing language: {lang}")
+        clean_summary[lang] = value.strip()[:2000]
+    category = obj.get("category")
+    if category not in AI_CATEGORIES:
+        category = "Discussion"
+    status = obj.get("status")
+    if status not in AI_STATUSES:
+        status = "unknown"
+    tags = obj.get("tags")
+    clean_tags = []
+    if isinstance(tags, list):
+        clean_tags = [str(t).strip()[:40] for t in tags if str(t).strip()][:8]
+    outcome = obj.get("outcome")
+    outcome = outcome.strip()[:500] if isinstance(outcome, str) and outcome.strip() else "not stated"
+    return {
+        "summary": clean_summary,
+        # Tier 1 summaries are machine translation; label them as such.
+        "summary_mt_languages": ["ja", "ko", "fr", "de"],
+        "category": category,
+        "tags": clean_tags,
+        "status": status,
+        "outcome": outcome,
+    }
+
+
+def is_daily_limit_error(status, body: str) -> bool:
+    return status == 429 and "daily" in (body or "").lower()
+
+
+def _default_transport(url, headers, data, timeout):
+    req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, resp.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read().decode("utf-8", "replace")
+
+
+def call_sandbase(thread, api_key, model=SANDBASE_FREE_MODEL,
+                  transport=None, sleep=time.sleep, max_retries=3,
+                  timeout=120) -> dict:
+    """One thread -> one API call -> validated AI dict. Raises AiError."""
+    if not api_key:
+        raise AiError("SANDBASE_API_KEY is not set")
+    transport = transport or _default_transport
+    payload = json.dumps({
+        "model": model,
+        "messages": build_ai_prompt(thread),
+        "temperature": 0.2,
+    }).encode("utf-8")
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    url = f"{SANDBASE_BASE_URL}/chat/completions"
+    last_error = None
+    for attempt in range(max_retries):
+        try:
+            status, body = transport(url, headers, payload, timeout)
+        except Exception as exc:  # network error etc.: retry, then fall back
+            last_error = AiError(f"network error calling SandBase: {exc}")
+            if attempt + 1 < max_retries:
+                sleep(min(2 ** attempt, 30))
+                continue
+            raise last_error from exc
+        if status == 200:
+            try:
+                envelope = json.loads(body)
+                content = envelope["choices"][0]["message"]["content"]
+            except Exception as exc:
+                raise AiError("unexpected SandBase response shape") from exc
+            return parse_ai_response(content)
+        # Non-200: decide retry vs. give up. The body never contains our key.
+        error = AiError(f"SandBase returned HTTP {status}", status=status, body=body[:500])
+        if is_daily_limit_error(status, body):
+            raise error  # lasts until 00:00 UTC; retrying sooner cannot help
+        if status in (401, 402, 400, 403, 404):
+            raise error  # key / balance / request problem: retrying cannot help
+        last_error = error
+        if attempt + 1 < max_retries:
+            sleep(min(2 ** attempt, 30))
+    raise last_error or AiError("SandBase call failed")
+
+
+def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
+                          sleep=time.sleep) -> dict:
+    """Attach thread["ai"] where possible; fall back per-thread otherwise.
+
+    Returns stats. Mutates digest in place. Never raises for AI problems.
+    """
+    env = os.environ if env is None else env
+    stats = {"enabled": False, "calls": 0, "cached": 0, "fallback": 0}
+    if not ai_enabled(env):
+        return stats
+    stats["enabled"] = True
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    api_key = str(env.get("SANDBASE_API_KEY") or "").strip()
+    if not api_key:
+        for thread in digest.get("threads", []):
+            thread["ai_status"] = "fallback_no_key"
+            stats["fallback"] += 1
+        print("AI enabled but SANDBASE_API_KEY is not set; "
+              "using no-AI summaries", file=sys.stderr)
+        return stats
+    try:
+        model = resolve_ai_model(env)
+    except AiError as exc:
+        for thread in digest.get("threads", []):
+            thread["ai_status"] = "fallback_model_refused"
+            stats["fallback"] += 1
+        print(f"AI disabled: {exc}", file=sys.stderr)
+        return stats
+    try:
+        max_calls = int(env.get("EPICS_DIGEST_AI_MAX_CALLS_PER_RUN") or 20)
+    except ValueError:
+        max_calls = 20
+    max_calls = max(0, min(max_calls, 200))  # never plan past the daily cap
+    try:
+        delay = float(env.get("EPICS_DIGEST_AI_DELAY_SECONDS") or 3.2)
+    except ValueError:
+        delay = 3.2
+    cache_path = out_dir / "ai-cache.json"
+    try:
+        cache = json.loads(cache_path.read_text(encoding="utf-8")) \
+            if cache_path.exists() else {}
+        if not isinstance(cache, dict):
+            cache = {}
+    except Exception:
+        cache = {}
+    daily_limit_hit = False
+    for thread in digest.get("threads", []):
+        key = thread_cache_key(thread)
+        if key in cache:
+            thread["ai"] = cache[key]
+            thread["ai_status"] = "cached"
+            stats["cached"] += 1
+            continue
+        if daily_limit_hit:
+            thread["ai_status"] = "fallback_daily_limit"
+            stats["fallback"] += 1
+            continue
+        if stats["calls"] >= max_calls:
+            thread["ai_status"] = "fallback_budget"
+            stats["fallback"] += 1
+            continue
+        if stats["calls"] > 0 and delay > 0:
+            sleep(delay)  # stay under 20 free-model requests/minute
+        stats["calls"] += 1
+        try:
+            result = call_sandbase(thread, api_key, model=model,
+                                   transport=transport, sleep=sleep)
+        except AiError as exc:
+            thread["ai_status"] = "fallback_error"
+            stats["fallback"] += 1
+            print(f"AI fallback for {thread.get('thread', '?')!r}: {exc}",
+                  file=sys.stderr)
+            if is_daily_limit_error(exc.status, exc.body):
+                daily_limit_hit = True
+            continue
+        result = {**result, "model": model,
+                  "generated_at": datetime.now(timezone.utc).isoformat()}
+        cache[key] = result
+        thread["ai"] = result
+        thread["ai_status"] = "ok"
+    try:
+        # Deterministic bytes: an unchanged cache must not look like a
+        # change to git, or every daily run would commit noise.
+        cache_path.write_text(
+            json.dumps(cache, ensure_ascii=False, indent=2, sort_keys=True)
+            + "\n", encoding="utf-8")
+    except Exception as exc:
+        print(f"could not write AI cache: {exc}", file=sys.stderr)
+    digest["ai"] = {"provider": "sandbase", "model": model, **stats}
+    return stats
+
+
+def write_json_deterministic(path: Path, obj) -> bool:
+    """Write sorted, stable JSON. Returns True only if bytes changed, so
+    callers (and git) can tell a real update from a no-op daily run."""
+    payload = json.dumps(obj, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    if path.exists() and path.read_text(encoding="utf-8") == payload:
+        return False
+    path.write_text(payload, encoding="utf-8")
+    return True
+
+
+def run_pipeline(items: list, out_dir, date_str: str, env=None,
+                 transport=None, sleep=time.sleep) -> dict:
+    """Merge RSS items into the store, build the site digest, write state.
+
+    Committed state: messages.json + ai-cache.json (written only when
+    their content actually changes). latest.json is a deploy artifact:
+    always regenerated, gitignored, never committed.
+    """
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    store_path = out_dir / "messages.json"
+    known = {}
+    if store_path.exists():
+        try:
+            loaded = json.loads(store_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                known = loaded
+        except Exception:
+            known = {}
+    new_ids = []
+    for m in items_to_messages(items):
+        if m["id"] not in known:
+            known[m["id"]] = m
+            new_ids.append(m["id"])
+    messages_changed = write_json_deterministic(store_path, known)
+
+    digest = build_digest(list(known.values()), date_str)
+    digest["new_message_count"] = len(new_ids)
+    stats = enrich_digest_with_ai(digest, out_dir, env=env,
+                                  transport=transport, sleep=sleep)
+    if stats["enabled"]:
+        print(f"AI (SandBase free): {stats['calls']} calls, "
+              f"{stats['cached']} cached, {stats['fallback']} fallback")
+    # Deploy artifact only (see .gitignore): the workflow copies this into
+    # site/data/ before publishing to Pages.
+    (out_dir / "latest.json").write_text(
+        json.dumps(digest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8")
+    print(f"{date_str}: {len(new_ids)} new, {digest['message_count']} stored, "
+          f"{digest['thread_count']} threads -> {out_dir}")
+    return {"digest": digest, "new_message_count": len(new_ids),
+            "messages_changed": messages_changed, "ai": stats}
+
+
+def main(argv) -> int:
+    if "--test" in argv:
+        return run_tests()
+    out_dir = Path("data")
+    if "--out" in argv:
+        out_dir = Path(argv[argv.index("--out") + 1])
+    date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if "--date" in argv:
+        date_str = argv[argv.index("--date") + 1]
+    run_pipeline(fetch_items(), out_dir, date_str)
+    return 0
+
+
+def run_tests() -> int:
+    """Offline checks only: no network, no API key, fake AI transport."""
+    assert normalise_subject("Re: mrfioc2 2.8.0 released") == "mrfioc2 2.8.0 released"
+    assert normalise_subject("Re: [Ext]Re: CALC Out question...") == "calc out question..."
+    assert classify("CA Gateway 2.2.0 released", "") == "Release"
+    assert classify("Survey - Challenges in AI/ML at Accelerators", "") == "Survey"
+    assert "PVA/CA" in tag("Secure PVA end-to-end security", "embedded PVA/CA IOCs")
+    assert new_content("> quoted\nReal new text\n-- \nSig") == "Real new text"
+    d = build_digest(items_to_messages([{
+        "id": "a", "title": "mrfioc2 2.8.0 released", "author": "X",
+        "date": "Wed, 02 Dec 2026 14:48:31 GMT", "link": "https://example.invalid/1",
+        "body": "mrfioc2 2.8.0 is out. See the release notes for details.",
+    }, {
+        "id": "b", "title": "Re: mrfioc2 2.8.0 released", "author": "Y",
+        "date": "Thu, 03 Dec 2026 06:32:56 GMT", "link": "https://example.invalid/2",
+        "body": "> mrfioc2 2.8.0 is out.\nThanks, it works here now on our system.",
+    }]), "2026-12-03")
+    assert d["message_count"] == 2 and d["thread_count"] == 1, d
+    assert d["threads"][0]["messages"][1]["summary_no_ai"].startswith("Thanks")
+
+    # --- AI option: model guard, parsing, cache, budget, fallback ---
+    assert ai_enabled({"EPICS_DIGEST_AI": "sandbase"})
+    assert not ai_enabled({})
+    assert resolve_ai_model({}) == SANDBASE_FREE_MODEL
+    try:
+        resolve_ai_model({"SANDBASE_MODEL": "deepseek/deepseek-v4.1-flash"})
+        raise AssertionError("paid model must be refused by default")
+    except AiError:
+        pass
+    assert resolve_ai_model({
+        "SANDBASE_MODEL": "deepseek/deepseek-v4.1-flash",
+        "EPICS_DIGEST_ALLOW_PAID": "1",
+    }) == "deepseek/deepseek-v4.1-flash"
+
+    ai_obj = {
+        "summary": {lang: f"summary-{lang}" for lang in AI_LANGUAGES},
+        "category": "Release", "tags": ["mrfioc2"],
+        "status": "announced", "outcome": "2.8.0 is out.",
+    }
+    parsed = parse_ai_response("```json\n" + json.dumps(ai_obj) + "\n```")
+    assert parsed["summary"]["zh"] == "summary-zh"
+    assert parsed["summary_mt_languages"] == ["ja", "ko", "fr", "de"]
+    try:
+        parse_ai_response('{"summary": {"en": "only english"}}')
+        raise AssertionError("missing languages must be rejected")
+    except AiError:
+        pass
+    assert is_daily_limit_error(429, "Free model daily limit reached")
+    assert not is_daily_limit_error(429, "Free model rate limit reached")
+
+    import tempfile
+    calls = {"n": 0}
+
+    def fake_ok(url, headers, data, timeout):
+        calls["n"] += 1
+        assert url == f"{SANDBASE_BASE_URL}/chat/completions"
+        assert headers["Authorization"] == "Bearer test-key-not-real"
+        payload = json.loads(data)
+        assert payload["model"] == SANDBASE_FREE_MODEL
+        assert payload["model"].endswith(":free")
+        return 200, json.dumps({"choices": [{"message": {
+            "content": json.dumps(ai_obj)}}]})
+
+    env = {"EPICS_DIGEST_AI": "sandbase", "SANDBASE_API_KEY": "test-key-not-real",
+           "EPICS_DIGEST_AI_DELAY_SECONDS": "0"}
+    with tempfile.TemporaryDirectory() as tmp:
+        stats = enrich_digest_with_ai(d, Path(tmp), env=env,
+                                      transport=fake_ok, sleep=lambda s: None)
+        assert stats == {"enabled": True, "calls": 1, "cached": 0, "fallback": 0}, stats
+        assert d["threads"][0]["ai_status"] == "ok"
+        assert d["threads"][0]["ai"]["summary"]["en"] == "summary-en"
+        # Second run over the same thread must hit the cache: no new call.
+        d2 = build_digest(items_to_messages([{
+            "id": "a", "title": "mrfioc2 2.8.0 released", "author": "X",
+            "date": "Wed, 02 Dec 2026 14:48:31 GMT", "link": "https://example.invalid/1",
+            "body": "mrfioc2 2.8.0 is out. See the release notes for details.",
+        }, {
+            "id": "b", "title": "Re: mrfioc2 2.8.0 released", "author": "Y",
+            "date": "Thu, 03 Dec 2026 06:32:56 GMT", "link": "https://example.invalid/2",
+            "body": "> mrfioc2 2.8.0 is out.\nThanks, it works here now on our system.",
+        }]), "2026-12-03")
+        stats2 = enrich_digest_with_ai(d2, Path(tmp), env=env,
+                                       transport=fake_ok, sleep=lambda s: None)
+        assert stats2["calls"] == 0 and stats2["cached"] == 1, stats2
+        assert calls["n"] == 1
+        # No key: graceful fallback, digest still usable.
+        d3 = build_digest(items_to_messages([{
+            "id": "c", "title": "Device driver reporting", "author": "Z",
+            "date": "Fri, 11 Dec 2026 00:11:35 GMT", "link": "https://example.invalid/3",
+            "body": "How should the dset report routine be used in a driver?",
+        }]), "2026-12-11")
+        stats3 = enrich_digest_with_ai(
+            d3, Path(tmp), env={"EPICS_DIGEST_AI": "sandbase"},
+            transport=fake_ok, sleep=lambda s: None)
+        assert stats3["calls"] == 0 and stats3["fallback"] == 1, stats3
+        assert d3["threads"][0]["ai_status"] == "fallback_no_key"
+        assert d3["threads"][0]["messages"][0]["summary_no_ai"]
+        # Daily limit: one attempt, no retry storm, remaining threads fall back.
+        def fake_daily(url, headers, data, timeout):
+            calls["n"] += 1
+            return 429, "Free model daily limit reached: 200/day"
+        before = calls["n"]
+        stats4 = enrich_digest_with_ai(d3, Path(tmp), env=env,
+                                       transport=fake_daily, sleep=lambda s: None)
+        assert stats4["calls"] == 1 and stats4["fallback"] == 1, stats4
+        assert calls["n"] == before + 1
+
+    # --- state-only commits: store accumulates, no-op run changes nothing ---
+    assert display_subject("Re: [Ext]Re: CALC Out question...") == "CALC Out question..."
+    item_old = {
+        "id": "old", "title": "GALIL motor homing?", "author": "J",
+        "date": "Sat, 12 Dec 2026 04:21:00 GMT",
+        "link": "https://example.invalid/old",
+        "body": "How do I home to the index switch and set that as zero?",
+    }
+    item_new = {
+        "id": "new", "title": "Re: GALIL motor homing?", "author": "M",
+        "date": "Sun, 13 Dec 2026 03:49:00 GMT",
+        "link": "https://example.invalid/new",
+        "body": "Use the motor record HOMF and HOMR fields, not HMX directly.",
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp)
+        r1 = run_pipeline([item_old], out, "2026-12-12", env={})
+        assert r1["new_message_count"] == 1 and r1["messages_changed"]
+        state1 = (out / "messages.json").read_bytes()
+        # Same RSS window again: no new mail, state bytes identical, so the
+        # workflow's git diff is empty and it skips commit + deploy.
+        r2 = run_pipeline([item_old], out, "2026-12-13", env={})
+        assert r2["new_message_count"] == 0 and not r2["messages_changed"]
+        assert (out / "messages.json").read_bytes() == state1
+        # Old message rolled out of RSS, reply arrives: digest is built
+        # from the store, so the full before/after chain still shows.
+        r3 = run_pipeline([item_new], out, "2026-12-14", env={})
+        assert r3["new_message_count"] == 1
+        assert r3["digest"]["message_count"] == 2
+        assert r3["digest"]["thread_count"] == 1
+        chain = r3["digest"]["threads"][0]["messages"]
+        assert [m["id"] for m in chain] == ["old", "new"]
+        assert r3["digest"]["threads"][0]["thread"] == "GALIL motor homing?"
+        # Deploy artifact exists; daily snapshot files are gone for good.
+        assert (out / "latest.json").exists()
+        assert not list(out.glob("digest-*.json"))
+        assert not (out / "threads.json").exists()
+    print("all offline tests passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

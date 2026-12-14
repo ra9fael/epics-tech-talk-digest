@@ -1,0 +1,6 @@
+# Deploy artifacts, regenerated every run -- never committed.
+# Committed state is only data/messages.json and data/ai-cache.json.
+data/latest.json
+site/data/
+__pycache__/
+*.pyc
