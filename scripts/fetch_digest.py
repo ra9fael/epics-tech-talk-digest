@@ -7,9 +7,10 @@ messages into threads -> classify + tag -> optional AI summary -> write
 state + latest.json.
 
 What gets committed (decided 2026-12-14, replacing the old daily snapshot):
-  * data/messages.json  -- every message ever seen, keyed by id. State.
-  * data/ai-cache.json  -- AI summaries, keyed by thread message IDs. State.
-  * data/latest.json    -- what the site reads. Generated at deploy time,
+  * data/messages/YYYY-MM.json -- every message ever seen, by month. State.
+  * data/ai/YYYY-MM.json       -- AI summaries by thread month. State.
+  * data/deploy/               -- index + per-month JSON the site reads,
+                                  generated at deploy time,
     gitignored, never committed. There is no digest-YYYY-MM-DD.json any
     more: it duplicated the RSS window and the site never read it.
   State files are written deterministically (sorted keys), so a run with
@@ -571,6 +572,21 @@ def call_sandbase(thread, api_key, model=SANDBASE_FREE_MODEL,
     raise last_error or AiError("SandBase call failed")
 
 
+def prune_and_write_ai_cache(digest, out_dir, cache) -> None:
+    """Keep only entries for current threads at the current cache
+    version, sharded by the thread's first-message month. Orphans from
+    older cache versions / vanished threads are dropped every run, so
+    the cache cannot grow without bound."""
+    grouped = {}
+    for thread in digest.get("threads", []):
+        key = thread_cache_key(thread)
+        if key in cache:
+            msgs = thread.get("messages", [])
+            month = month_of(msgs[0].get("date", "")) if msgs else "unknown"
+            grouped.setdefault(month, {})[key] = cache[key]
+    write_sharded(Path(out_dir), "ai", "ai-cache.json", grouped)
+
+
 def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
                           sleep=time.sleep) -> dict:
     """Attach thread["ai"] where possible; fall back per-thread otherwise.
@@ -584,13 +600,21 @@ def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
     stats["enabled"] = True
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    cache = load_sharded(out_dir, "ai", "ai-cache.json")
     api_key = str(env.get("SANDBASE_API_KEY") or "").strip()
     if not api_key:
         for thread in digest.get("threads", []):
-            thread["ai_status"] = "fallback_no_key"
-            stats["fallback"] += 1
+            key = thread_cache_key(thread)
+            if key in cache:
+                thread["ai"] = cache[key]
+                thread["ai_status"] = "cached"
+                stats["cached"] += 1
+            else:
+                thread["ai_status"] = "fallback_no_key"
+                stats["fallback"] += 1
         print("AI enabled but SANDBASE_API_KEY is not set; "
-              "using no-AI summaries", file=sys.stderr)
+              "using cached/no-AI summaries", file=sys.stderr)
+        prune_and_write_ai_cache(digest, out_dir, cache)
         return stats
     try:
         model = resolve_ai_model(env)
@@ -609,14 +633,7 @@ def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
         delay = float(env.get("EPICS_DIGEST_AI_DELAY_SECONDS") or 3.2)
     except ValueError:
         delay = 3.2
-    cache_path = out_dir / "ai-cache.json"
-    try:
-        cache = json.loads(cache_path.read_text(encoding="utf-8")) \
-            if cache_path.exists() else {}
-        if not isinstance(cache, dict):
-            cache = {}
-    except Exception:
-        cache = {}
+    cache = load_sharded(out_dir, "ai", "ai-cache.json")
     daily_limit_hit = False
     for thread in digest.get("threads", []):
         key = thread_cache_key(thread)
@@ -665,11 +682,7 @@ def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
         thread["ai"] = result
         thread["ai_status"] = "ok"
     try:
-        # Deterministic bytes: an unchanged cache must not look like a
-        # change to git, or every daily run would commit noise.
-        cache_path.write_text(
-            json.dumps(cache, ensure_ascii=False, indent=2, sort_keys=True)
-            + "\n", encoding="utf-8")
+        prune_and_write_ai_cache(digest, out_dir, cache)
     except Exception as exc:
         print(f"could not write AI cache: {exc}", file=sys.stderr)
     digest["ai"] = {"provider": "sandbase", "model": model, **stats}
@@ -685,6 +698,68 @@ def write_json_deterministic(path: Path, obj) -> bool:
     path.write_text(payload, encoding="utf-8")
     return True
 
+def month_of(date_str: str) -> str:
+    """YYYY-MM bucket for a stored message date; 'unknown' if unparsable."""
+    try:
+        return parse_date(date_str).strftime("%Y-%m")
+    except Exception:
+        return "unknown"
+
+
+def load_sharded(out_dir: Path, subdir: str, legacy_name: str) -> dict:
+    """Load state from data/<subdir>/YYYY-MM.json shards, falling back to
+    the legacy single file (pre-sharding layout) when present."""
+    merged = {}
+    shard_dir = out_dir / subdir
+    if shard_dir.is_dir():
+        for shard in sorted(shard_dir.glob("*.json")):
+            try:
+                data = json.loads(shard.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    merged.update(data)
+            except Exception:
+                continue
+    legacy = out_dir / legacy_name
+    if legacy.exists():
+        try:
+            data = json.loads(legacy.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                for k, v in data.items():
+                    merged.setdefault(k, v)
+        except Exception:
+            pass
+    return merged
+
+
+def write_sharded(out_dir: Path, subdir: str, legacy_name: str,
+                  grouped: dict) -> bool:
+    """Write {month: {key: value}} as data/<subdir>/YYYY-MM.json shards.
+
+    Only shards whose bytes changed are rewritten, stale shards are
+    removed, and the legacy single file is deleted once shards exist --
+    so bot commits touch only the month that actually changed.
+    """
+    shard_dir = out_dir / subdir
+    shard_dir.mkdir(parents=True, exist_ok=True)
+    changed = False
+    wanted = set()
+    for month, entries in sorted(grouped.items()):
+        if not entries:
+            continue
+        wanted.add(f"{month}.json")
+        if write_json_deterministic(shard_dir / f"{month}.json", entries):
+            changed = True
+    for shard in shard_dir.glob("*.json"):
+        if shard.name not in wanted:
+            shard.unlink()
+            changed = True
+    legacy = out_dir / legacy_name
+    if legacy.exists():
+        legacy.unlink()
+        changed = True
+    return changed
+
+
 
 def run_pipeline(items: list, out_dir, date_str: str, env=None,
                  transport=None, sleep=time.sleep) -> dict:
@@ -696,15 +771,7 @@ def run_pipeline(items: list, out_dir, date_str: str, env=None,
     """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    store_path = out_dir / "messages.json"
-    known = {}
-    if store_path.exists():
-        try:
-            loaded = json.loads(store_path.read_text(encoding="utf-8"))
-            if isinstance(loaded, dict):
-                known = loaded
-        except Exception:
-            known = {}
+    known = load_sharded(out_dir, "messages", "messages.json")
     new_ids = []
     updated_ids = []
     for m in items_to_messages(items):
@@ -720,7 +787,11 @@ def run_pipeline(items: list, out_dir, date_str: str, env=None,
     repaired = repair_stored_messages(known)
     if repaired:
         print(f"repaired {repaired} stored message(s) from archive pages")
-    messages_changed = write_json_deterministic(store_path, known)
+    grouped = {}
+    for m in known.values():
+        grouped.setdefault(month_of(m.get("date", "")), {})[m["id"]] = m
+    messages_changed = write_sharded(out_dir, "messages", "messages.json",
+                                     grouped)
 
     digest = build_digest(list(known.values()), date_str)
     digest["new_message_count"] = len(new_ids)
@@ -729,8 +800,31 @@ def run_pipeline(items: list, out_dir, date_str: str, env=None,
     if stats["enabled"]:
         print(f"AI (SandBase free): {stats['calls']} calls, "
               f"{stats['cached']} cached, {stats['fallback']} fallback")
-    # Deploy artifact only (see .gitignore): the workflow copies this into
-    # site/data/ before publishing to Pages.
+    # Deploy artifacts only (see .gitignore): the workflow copies
+    # data/deploy/ into site/dist/data/ before publishing to Pages.
+    # The site loads index.json + one month file at a time, so first
+    # paint stays constant-size however much history accumulates.
+    deploy_dir = out_dir / "deploy"
+    deploy_dir.mkdir(parents=True, exist_ok=True)
+    by_month = {}
+    for thread in digest["threads"]:
+        msgs = thread.get("messages", [])
+        month = month_of(msgs[-1].get("date", "")) if msgs else "unknown"
+        by_month.setdefault(month, []).append(thread)
+    months = sorted(by_month, reverse=True)
+    for month, threads in by_month.items():
+        (deploy_dir / f"{month}.json").write_text(
+            json.dumps({"date": date_str, "month": month,
+                        "thread_count": len(threads), "threads": threads},
+                       ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8")
+    (deploy_dir / "index.json").write_text(
+        json.dumps({"date": date_str, "generated_at": digest.get("generated_at"),
+                    "message_count": digest["message_count"],
+                    "thread_count": digest["thread_count"],
+                    "months": months},
+                   ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8")
     (out_dir / "latest.json").write_text(
         json.dumps(digest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
@@ -899,12 +993,13 @@ def run_tests() -> int:
         out = Path(tmp)
         r1 = run_pipeline([item_old], out, "2026-12-12", env={})
         assert r1["new_message_count"] == 1 and r1["messages_changed"]
-        state1 = (out / "messages.json").read_bytes()
+        state1 = (out / "messages" / "2026-12.json").read_bytes()
+        assert not (out / "messages.json").exists()  # sharded, no legacy
         # Same RSS window again: no new mail, state bytes identical, so the
         # workflow's git diff is empty and it skips commit + deploy.
         r2 = run_pipeline([item_old], out, "2026-12-13", env={})
         assert r2["new_message_count"] == 0 and not r2["messages_changed"]
-        assert (out / "messages.json").read_bytes() == state1
+        assert (out / "messages" / "2026-12.json").read_bytes() == state1
         # Old message rolled out of RSS, reply arrives: digest is built
         # from the store, so the full before/after chain still shows.
         r3 = run_pipeline([item_new], out, "2026-12-14", env={})
@@ -916,6 +1011,10 @@ def run_tests() -> int:
         assert r3["digest"]["threads"][0]["thread"] == "GALIL motor homing?"
         # Deploy artifact exists; daily snapshot files are gone for good.
         assert (out / "latest.json").exists()
+        index = json.loads((out / "deploy" / "index.json").read_text())
+        assert index["months"] == ["2026-12"] and index["thread_count"] == 1
+        month = json.loads((out / "deploy" / "2026-12.json").read_text())
+        assert month["threads"][0]["thread"] == "GALIL motor homing?"
         assert not list(out.glob("digest-*.json"))
         assert not (out / "threads.json").exists()
     print("all offline tests passed")

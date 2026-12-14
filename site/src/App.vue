@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
-import type { Digest, Lang } from "./types";
+import type { Lang, Thread } from "./types";
 import { STRINGS } from "./i18n";
-import { loadDigest, threadMatches, threadMonth } from "./lib/digest";
+import { loadIndex, loadLegacyDigest, loadMonth, threadMatches, threadMonth, type DigestIndex } from "./lib/digest";
 import { applyTheme, cycleTheme, type ThemeChoice } from "./lib/theme";
 import Toolbar from "./components/Toolbar.vue";
 import ThreadCard from "./components/ThreadCard.vue";
@@ -10,7 +10,8 @@ import LinkNav from "./components/LinkNav.vue";
 
 // English is the default language.
 const lang = ref<Lang>("en");
-const digest = ref<Digest | null>(null);
+const index = ref<DigestIndex | null>(null);
+const monthCache = ref<Record<string, Thread[]>>({});
 const loaded = ref(false);
 const selMonth = ref<string | null>(null);
 const query = ref("");
@@ -21,24 +22,21 @@ const s = computed(() => STRINGS[lang.value]);
 const themeIcon = computed(() =>
   themeChoice.value ? (themeChoice.value === "dark" ? "☾" : "☀") : "◐",
 );
-const months = computed(() =>
-  [...new Set((digest.value?.threads || []).map(threadMonth).filter(Boolean))]
-    .sort()
-    .reverse(),
+const months = computed(() => index.value?.months || []);
+const allThreads = computed(() =>
+  months.value.flatMap((m) => monthCache.value[m] || []),
 );
-const visible = computed(() =>
-  (digest.value?.threads || []).filter((t) =>
-    readingId.value
-      ? t.messages[0]?.id === readingId.value
-      : query.value.trim()
-        ? threadMatches(t, query.value, lang.value)
-        : threadMonth(t) === selMonth.value,
-  ),
-);
+const visible = computed(() => {
+  if (readingId.value)
+    return allThreads.value.filter((t) => t.messages[0]?.id === readingId.value);
+  if (query.value.trim())
+    return allThreads.value.filter((t) => threadMatches(t, query.value, lang.value));
+  return selMonth.value ? monthCache.value[selMonth.value] || [] : [];
+});
 const subtitle = computed(() => {
-  if (!digest.value) return loaded.value ? s.value.noData : s.value.loading;
-  const d = digest.value;
-  return `${d.date || ""} ${s.value.updated} · ${d.thread_count ?? d.threads.length} ${s.value.topics} · ${s.value.total}${d.message_count ?? ""} ${s.value.messages} · ${s.value.originals}`;
+  if (!index.value) return loaded.value ? s.value.noData : s.value.loading;
+  const d = index.value;
+  return `${d.date || ""} ${s.value.updated} · ${d.thread_count ?? ""} ${s.value.topics} · ${s.value.total}${d.message_count ?? ""} ${s.value.messages} · ${s.value.originals}`;
 });
 
 watch(lang, () => {
@@ -47,6 +45,15 @@ watch(lang, () => {
 });
 watch(months, (m) => {
   if (!selMonth.value || !m.includes(selMonth.value)) selMonth.value = m[0] || null;
+});
+watch(selMonth, async (m) => {
+  if (m && !monthCache.value[m]) monthCache.value[m] = await loadMonth(m);
+});
+watch(query, async (q) => {
+  // Searching looks across all months: fetch any not yet loaded.
+  if (!q.trim()) return;
+  for (const m of months.value)
+    if (!monthCache.value[m]) monthCache.value[m] = await loadMonth(m);
 });
 watch(readingId, (id) => document.body.classList.toggle("reading", !!id));
 
@@ -64,7 +71,23 @@ onMounted(async () => {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") readingId.value = null;
   });
-  digest.value = await loadDigest();
+  index.value = await loadIndex();
+  if (!index.value) {
+    // Legacy/sample single-file fallback, grouped by month locally.
+    const legacy = await loadLegacyDigest();
+    if (legacy) {
+      const grouped: Record<string, Thread[]> = {};
+      for (const t of legacy.threads)
+        (grouped[threadMonth(t)] ||= []).push(t);
+      monthCache.value = grouped;
+      index.value = {
+        date: legacy.date,
+        message_count: legacy.message_count,
+        thread_count: legacy.thread_count,
+        months: Object.keys(grouped).sort().reverse(),
+      };
+    }
+  }
   loaded.value = true;
 });
 </script>
@@ -96,7 +119,7 @@ onMounted(async () => {
       :reading="!!readingId"
       @read="onRead"
     />
-    <p v-if="loaded && digest && !visible.length">{{ s.empty }}</p>
+    <p v-if="loaded && index && !visible.length">{{ s.empty }}</p>
   </main>
   <LinkNav :strings="s" />
   <footer>
