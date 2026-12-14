@@ -97,8 +97,11 @@ const rows = computed<Row[]>(() => {
   for (const hit of visible.value) {
     const key = dayOf(hit);
     counts.set(key, (counts.get(key) || 0) + 1);
-    if ((flashSlug.value && threadMatchesSlug(hit.thread, flashSlug.value))
-      || focusedSlug.value === threadSlug(hit.thread)) forcedOpen.add(key);
+    // Only a deep link forces its day open; keyboard focus opens the
+    // group persistently in moveFocus, so manual collapsing still works
+    // while a thread inside is focused.
+    if (flashSlug.value && threadMatchesSlug(hit.thread, flashSlug.value))
+      forcedOpen.add(key);
   }
   const out: Row[] = [];
   let prevDay = "";
