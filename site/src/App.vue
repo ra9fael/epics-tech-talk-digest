@@ -185,7 +185,10 @@ function onCycleTheme() {
   themeChoice.value = cycleTheme();
 }
 async function moveFocus(delta: number) {
-  const list = visible.value;
+  // j/k moves only among rendered cards: threads inside collapsed day
+  // groups are skipped, and navigation never changes fold state
+  // (Ren, 2026-12-15).
+  const list = rows.value.flatMap((r) => (r.hit ? [r.hit] : []));
   if (!list.length) return;
   const slugs = list.map((h) => threadSlug(h.thread));
   const i = focusedSlug.value ? slugs.indexOf(focusedSlug.value) : -1;
@@ -193,13 +196,6 @@ async function moveFocus(delta: number) {
     ? (delta > 0 ? 0 : slugs.length - 1)
     : Math.min(slugs.length - 1, Math.max(0, i + delta));
   focusedSlug.value = slugs[next];
-  // If the target sits in a collapsed day group, open that group for
-  // good (not just while focused) so the card exists and the layout
-  // does not jump when focus moves on; then scroll after re-render.
-  const msgs = list[next].thread.messages;
-  const key = dayKey(msgs[msgs.length - 1]?.date || "");
-  if (key && !dayOpen(key))
-    dayToggles.value = { ...dayToggles.value, [key]: true };
   await nextTick();
   document.getElementById(`thread-${slugs[next]}`)
     ?.scrollIntoView({ behavior: "smooth", block: "start" });
