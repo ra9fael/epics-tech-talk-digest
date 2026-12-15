@@ -96,6 +96,15 @@ export function dayLabel(
 
 export type SortMode = "activity" | "newest" | "replies";
 
+// Day dividers are keyed by each thread's latest message, so they only
+// form contiguous groups under activity sort. Newest-topic and
+// reply-count sorts interleave days, which would repeat the same date
+// divider (each showing the full day count) and scatter one day's
+// threads across several foldable fragments.
+export function usesDayGroups(mode: SortMode): boolean {
+  return mode === "activity";
+}
+
 export function sortHits<T extends { thread: Thread }>(hits: T[], mode: SortMode): T[] {
   const last = (t: Thread) => Date.parse(t.messages[t.messages.length - 1]?.date || "") || 0;
   const first = (t: Thread) => Date.parse(t.messages[0]?.date || "") || 0;

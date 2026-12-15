@@ -8,7 +8,7 @@ import { parseThreadHash, threadMatchesSlug, threadSlug } from "./lib/deeplink";
 import { shortcutAction } from "./lib/shortcuts";
 import { collectTags, filterActive, matchesFilter } from "./lib/filter";
 import { countNew, isNewThread, LAST_VISIT_KEY, parseLastVisit } from "./lib/lastvisit";
-import { dayKey, dayLabel, sortHits, type SortMode } from "./lib/time";
+import { dayKey, dayLabel, sortHits, usesDayGroups, type SortMode } from "./lib/time";
 import { applyTheme, cycleTheme, type ThemeChoice } from "./lib/theme";
 import Toolbar from "./components/Toolbar.vue";
 import ThreadCard from "./components/ThreadCard.vue";
@@ -66,11 +66,13 @@ const visible = computed(() => {
   // defaulting to latest reply first.
   return query.value.trim() ? filtered : sortHits(filtered, selSort.value);
 });
-// Date dividers while browsing (not searching/reading/filtering), keyed
-// by each thread's latest message day so the sort order stays visible.
+// Date dividers while browsing by latest activity (not searching,
+// reading, filtering, or sorting by newest topic / reply count, where
+// days would interleave), keyed by each thread's latest message day.
 // Day groups older than 7 days start collapsed (Ren, 2026-12-15) so the
 // list does not grow unbounded; clicking a divider toggles its group,
-// and a deep-linked or keyboard-focused thread forces its day open.
+// m/o fold or unfold all groups, and a deep-linked thread forces its
+// day open. Keyboard navigation never changes fold state.
 const dayToggles = ref<Record<string, boolean>>({});
 function dayOpen(key: string): boolean {
   if (key in dayToggles.value) return dayToggles.value[key];
@@ -86,7 +88,7 @@ type Row = {
 };
 const rows = computed<Row[]>(() => {
   const browsing = !readingId.value && !query.value.trim()
-    && !filterActive(threadFilter.value);
+    && !filterActive(threadFilter.value) && usesDayGroups(selSort.value);
   if (!browsing) return visible.value.map((hit) => ({ hit }));
   const dayOf = (hit: (typeof visible.value)[number]) => {
     const msgs = hit.thread.messages;

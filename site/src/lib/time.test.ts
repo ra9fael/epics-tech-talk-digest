@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  authorColor, authorInitials, cleanAuthor, dayLabel, intervalText,
-  participants, relativeTime, sortHits,
+  authorColor, authorInitials, cleanAuthor, dayKey, dayLabel, intervalText,
+  participants, relativeTime, sortHits, usesDayGroups,
 } from "./time";
 import type { Thread } from "../types";
 
@@ -52,5 +52,23 @@ describe("time/author", () => {
     expect(sortHits([b, c, a], "activity")).toEqual([a, b, c]);
     expect(sortHits([a, c, b], "newest")).toEqual([b, c, a]);
     expect(sortHits([a, b, c], "replies")).toEqual([c, a, b]);
+  });
+
+  it("only groups by day under activity sort, where days are contiguous", () => {
+    expect(usesDayGroups("activity")).toBe(true);
+    expect(usesDayGroups("newest")).toBe(false);
+    expect(usesDayGroups("replies")).toBe(false);
+    // Reply counts 3/2/1 with latest days 14th/13th/14th: reply-count
+    // sort interleaves the 14th around the 13th.
+    const hits = [
+      { thread: thread([msg("A", "2026-12-12T01:00:00Z"), msg("B", "2026-12-13T01:00:00Z"), msg("C", "2026-12-14T01:00:00Z")]) },
+      { thread: thread([msg("D", "2026-12-12T02:00:00Z"), msg("E", "2026-12-13T02:00:00Z")]) },
+      { thread: thread([msg("F", "2026-12-14T03:00:00Z")]) },
+    ];
+    const lastDay = (h: (typeof hits)[number]) =>
+      dayKey(h.thread.messages[h.thread.messages.length - 1].date);
+    const days = sortHits(hits, "replies").map(lastDay);
+    expect(new Set(days).size).toBeLessThan(days.length);
+    expect(days[0]).toBe(days[2]);
   });
 });
