@@ -107,6 +107,19 @@
     ],
     "title": "CA Gateway 2.2.0 released"
   },
+  "CAGJXJ2Gb0DtwVWAxTGZC4BS9hhQBOzaCu5c69fS6_H9ftnh6Nw@mail.gmail.com": {
+    "author": "Ralph Lange via Tech-talk",
+    "category": "Release",
+    "date": "Tue, 15 Dec 2026 14:28:19 GMT",
+    "id": "CAGJXJ2Gb0DtwVWAxTGZC4BS9hhQBOzaCu5c69fS6_H9ftnh6Nw@mail.gmail.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01126.php",
+    "new_content": "I just tagged R2-2-10 of the SNC/Sequencer module.This is the first release in five years and the first since the move to epics-modules@GitHub. It collects bitrot fixes and some improvements. From the release notes: - seq: use size_t for the size of the user variable area The varSize member of struct seqProgram has been changed to allow for programs with very large variable storage. Needs recompilation of existing sequencer programs. - seq: improve seq_queue implementation and tests The queue now uses epicsAtomic operations and memory barriers. - lemon: add missing arguments to prototypes Allows compilation under C23 (default for GCC 15). All the details are available on the release page. This update needs recompilation of existing sequencer programs. Thanks to all contributors! ~Ralph ps. If it doesn't work in your CI builds, check the repository URL.",
+    "summary_no_ai": "I just tagged R2-2-10 of the SNC/Sequencer module.This is the first release in five years and the first since the move to epics-modules@GitHub. It collects bitrot fixes and some improvements.",
+    "tags": [
+      "AreaDetector"
+    ],
+    "title": "SNC/Sequencer 2.2.10 released"
+  },
   "CWXP265MB192572E2C911194CB51D31A6B0572@CWXP265MB1925.GBRP265.PROD.OUTLOOK.COM": {
     "author": "Ivan Finch - STFC UKRI via Tech-talk",
     "category": "Survey",
