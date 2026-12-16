@@ -805,10 +805,12 @@ def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
         stats["by_provider"][used["name"]] = \
             stats["by_provider"].get(used["name"], 0) + 1
         if errors:
-            skipped = ", ".join(name for name, _ in errors)
             print(f"AI summary via {used['name']} for "
-                  f"{thread.get('thread', '?')!r} (failed first: {skipped})",
-                  file=sys.stderr)
+                  f"{thread.get('thread', '?')!r}", file=sys.stderr)
+            for name, exc in errors:
+                detail = f" -- {exc.body[:300]}" if exc.body else ""
+                print(f"  earlier failure ({name}): {exc}{detail}",
+                      file=sys.stderr)
     try:
         prune_and_write_ai_cache(digest, out_dir, cache)
     except Exception as exc:
