@@ -50,53 +50,55 @@ official EPICS site. Live site: https://ra9fael.github.io/epics-tech-talk-digest
 | GitHub token | $0 | Actions 部署用的 `GITHUB_TOKEN` 是自动发的，不用买、不用贴 |
 | AI token | $0 | 默认无 AI 也能跑；开启 SandBase 免费模型 `deepseek/deepseek-v4.1-flash:free`（目录标价 $0/$0 每百万 token）后，一天通常 0–5 次调用，远低于免费额度 |
 
-## SandBase 免费 AI 选项（2026-12-13 新增）
+## AI 摘要：多供应商链（2026-12-16 改）
 
-查的是 SandBase 公开文档，不是任何人的 key 页面：
+不绑死一家供应商。脚本按 `priority` 从高到低逐个试 OpenAI 兼容接口
+（不写默认 0，相同优先级按 JSON 顺序），
+一家失败（401/402/429/5xx、超时、返回坏 JSON）就换下一家，
+全部失败才用无 AI 摘要；某家报每日限额就整轮跳过它。
+摘要缓存与供应商无关，换供应商不会重新生成已有主题。
 
-- 免费模型：`deepseek/deepseek-v4.1-flash:free`，脚本里写死了这个 ID。
-  不是 `:free` 结尾的模型会被脚本直接拒绝（除非你显式设
-  `EPICS_DIGEST_ALLOW_PAID=1`），写错 ID 不会悄悄开始扣费。
-  再给这把 key 本身设一个很小的**非零**消费上限（比如 $1），双保险。注意不能设 $0：2026-12-14 实测，$0 上限会连免费模型一起挡掉，返回 402 `API key spending limit exceeded`。脚本只允许 `:free` 模型，设 $1 上限正常不会真扣费。
-- 免费额度（Bronze 默认档，2026-12-13 查
-  https://www.sandbase.ai/docs/guides/rate-limiting ）：
-  **20 次/分钟、200 次/天**，00:00 UTC 重置，组织里所有 key 共用。
-  每天那 100 次免费调用是数据 API 的，和大模型无关，别搞混。
-- 用量为什么够：一个主题只调一次，一次返回全部语言
-  （en/zh 是 tier 0，ja/ko/fr/de 是 tier 1 并在 JSON 里标了机翻；
-  tier 2 还是按需/回落英文）。Tech-talk 一天通常 0–5 个主题，
-  也就是 0–5 次调用。脚本还有每轮上限
-  `EPICS_DIGEST_AI_MAX_CALLS_PER_RUN`（默认 20）和调用间隔，
-  不会一口气冲爆额度。
-- 失败自动降级：没设 key、key 失效、撞到每日限额、网络出错、
-  模型返回的不是合法 JSON——那条主题就用原来的无 AI 摘要，
-  整轮照样成功。每日限额的 429 不重试（要等 00:00 UTC，
-  重试也没用）。
-- 免费额度会变（12 月 3 号的文章还写 30 次/分钟，现在是 20），
-  所以无 AI 降级是常驻的，免费模型没了站点也不会挂。
+默认（不配供应商列表）还是单家 SandBase 免费模型
+`deepseek/deepseek-v4.1-flash:free`，现有 workflow 不改也能跑。
+注意 SandBase 的 key 消费上限要设小额**非零**（比如 $1）：
+2026-12-14 实测 $0 上限会连免费模型一起挡掉，返回 402。
 
-### 怎么开启
-
-1. 在 SandBase 建一把 API key，给它设一个很小的非零消费上限（比如 $1；设 $0 会挡掉免费模型，见上）。
-2. GitHub 仓库 Settings → Secrets and variables → Actions →
-   New repository secret，名字 `SANDBASE_API_KEY`，值填那把 key。
-   **不要把 key 写进仓库，也不要贴到聊天或 issue 里。**
-3. 工作流里已经设了 `EPICS_DIGEST_AI=sandbase` 并把 secret 传进去，
-   手动 Run workflow 跑一次，看日志里
-   `AI (SandBase free): N calls, M cached, K fallback`。
-   secret 没设时日志会提示并用无 AI 摘要，不会报错。
-4. 想关掉 AI：删掉工作流里 `EPICS_DIGEST_AI` 那一行即可。
-
-本地试（key 只放你自己终端的环境变量里）：
+多家配置：环境变量 `EPICS_DIGEST_AI_PROVIDERS` 放一个 JSON 数组，
+每项 `{name, base_url, model, api_key}`，可选 `priority`、
+`delay_seconds`、
+`timeout`、`headers`（也可以用 `key_env` 指向另一个环境变量，
+二选一）。推荐把**整个 JSON 存成一个 GitHub Actions secret**
+（名字就叫 `EPICS_DIGEST_AI_PROVIDERS`），workflow 只传这一行，
+以后加/换供应商只改 secret 内容，不用再改 yaml。JSON 里含 key，
+绝不能进仓库。用什么模型（免费或付费）由配置决定，脚本不做限制。
 
 ```bash
-EPICS_DIGEST_AI=sandbase SANDBASE_API_KEY=你的key python3 scripts/fetch_digest.py
+EPICS_DIGEST_AI=providers \
+EPICS_DIGEST_AI_PROVIDERS='[
+  {"name":"sandbase","base_url":"https://api.sandbase.ai/v1",
+   "model":"deepseek/deepseek-v4.1-flash:free","api_key":"...",
+   "priority":10},
+  {"name":"openrouter","base_url":"https://openrouter.ai/api/v1",
+   "model":"<model id>","api_key":"sk-or-..."}]' \
+python3 scripts/fetch_digest.py
 ```
 
-输出的每个主题会多两个字段：`ai`（六种语言摘要、分类、标签、
-状态、结论、模型名）和 `ai_status`
-（`ok` / `cached` / `fallback_*`），前端按 `ai_status` 决定
-显示 AI 摘要还是无 AI 摘要。
+在 Actions 里用：建一个 repository secret
+`EPICS_DIGEST_AI_PROVIDERS`，值是上面的 JSON 数组（key 直接写在
+里面）；workflow env 里传
+`EPICS_DIGEST_AI_PROVIDERS: ${{ secrets.EPICS_DIGEST_AI_PROVIDERS }}`
+这一行即可，之后增删供应商只改 secret。没 key 的供应商会被
+跳过；一家 key 都没有时用缓存/无 AI 摘要，整轮照样成功。
+
+用量：一个主题一次成功调用，一次返回全部语言
+（en/zh tier 0，ja/ko/fr/de/ru tier 1 并标机翻）。
+每轮尝试上限 `EPICS_DIGEST_AI_MAX_CALLS_PER_RUN`（默认 20，
+跨供应商共享），调用间隔默认 3.2 秒（每家可单独设）。
+日志会写每个主题最终用了哪家、前面几家为什么失败。
+
+输出的每个主题多两个字段：`ai`（各语言标题/摘要/邮件链摘要、
+分类、标签、状态、结论、供应商和模型名）和 `ai_status`
+（`ok` / `cached` / `fallback_*`）。
 
 ## 5 步上线
 

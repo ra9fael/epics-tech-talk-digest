@@ -22,33 +22,43 @@ Sources (verified 2026-12-10 against https://epics.anl.gov/tech-talk/):
   Headers-only RSS: https://epics.anl.gov/tech-talk/rss.xml
   Archive: https://epics.anl.gov/tech-talk/2026/ (MHonArc, indexed by date/thread)
 
-AI option (SandBase free DeepSeek, added 2026-12-13):
+AI option (multi-provider, OpenAI-compatible; SandBase default):
   EPICS_DIGEST_AI=sandbase SANDBASE_API_KEY=... python3 scripts/fetch_digest.py
+  EPICS_DIGEST_AI=providers EPICS_DIGEST_AI_PROVIDERS='[
+    {"name": "sandbase", "base_url": "https://api.sandbase.ai/v1",
+     "model": "deepseek/deepseek-v4.1-flash:free",
+     "key_env": "SANDBASE_API_KEY"},
+    {"name": "openrouter", "base_url": "https://openrouter.ai/api/v1",
+     "model": "<model id>", "key_env": "OPENROUTER_API_KEY"}]'
+    python3 scripts/fetch_digest.py
 
-  * Model is hard-coded to deepseek/deepseek-v4.1-flash:free ($0/$0 per 1M
-    tokens on SandBase's catalog). A model ID that does not end in ":free"
-    is refused unless EPICS_DIGEST_ALLOW_PAID=1, so a typo cannot silently
-    start billing a paid model. Still set a small NONZERO spending limit
-    (e.g. $1) on the SandBase key itself as a second guard: a $0 limit
-    blocks even the free model with 402 "API key spending limit
-    exceeded" (verified live 2026-12-14, first site run).
-  * One API call per thread, returning every language at once
-    (en/zh tier 0, ja/ko/fr/de tier 1). Tier 2 stays on-demand / English
-    fallback in the site, exactly as before.
-  * Results are cached in data/ai-cache.json keyed by the thread's message
-    IDs, so an unchanged thread is never paid for -- or counted -- twice.
-  * SandBase Bronze (default) free-model limits, checked 2026-12-13 in
-    https://www.sandbase.ai/docs/guides/rate-limiting :
-    20 requests/minute and 200 requests/day, resetting 00:00 UTC, shared
-    by every key in the organization. This script stays far below that:
-    sequential calls with a delay, and a per-run budget
-    (EPICS_DIGEST_AI_MAX_CALLS_PER_RUN, default 20).
-  * Any AI failure -- no key, 401/402, a daily-limit 429, a network error,
-    or invalid JSON back -- falls back to the no-AI summary for that thread
-    and never fails the whole digest. A daily-limit 429 is not retried:
-    SandBase says it lasts until 00:00 UTC.
-  * The key is read only from the environment (GitHub Actions Secrets in
-    CI), is never logged, and is never written to any output file.
+  * Providers are tried per thread by descending "priority"
+    (default 0, ties keep JSON order); any failure
+    (401/402/429/5xx, timeout, invalid JSON) falls through to the next
+    provider, and only when every provider fails does the thread use
+    the no-AI summary. A provider that reports a daily limit is skipped
+    for the rest of the run. Without EPICS_DIGEST_AI_PROVIDERS the
+    single default provider is SandBase (model overridable via
+    SANDBASE_MODEL), exactly as before.
+  * Each provider carries its key inline ("api_key") or names an
+    environment variable holding it ("key_env"). The intended setup
+    is the whole EPICS_DIGEST_AI_PROVIDERS JSON stored as ONE GitHub
+    Actions secret, so adding a provider edits that secret only and
+    never the workflow YAML. Keys are never logged and never written
+    to any output file. Which models to use --
+    free or paid -- is the operator's choice in config; the script
+    imposes no model restriction. (SandBase note, verified live
+    2026-12-14: a $0 spending limit on its key blocks even its free
+    model with 402, so keep that key's limit small but nonzero.)
+  * One successful API call per thread, returning every language at
+    once (en/zh tier 0, ja/ko/fr/de/ru tier 1). Results are cached
+    sharded under data/ai/ keyed by the thread's message IDs and are
+    provider-independent: switching providers never regenerates
+    unchanged threads.
+  * Calls are sequential with a per-provider delay (delay_seconds in
+    config, else EPICS_DIGEST_AI_DELAY_SECONDS, default 3.2) and a
+    per-run attempt budget (EPICS_DIGEST_AI_MAX_CALLS_PER_RUN,
+    default 20) shared across providers.
 
 Caveats, kept honest in the output:
   * The RSS feed only holds the most recent ~20 messages, so this script must
@@ -361,33 +371,94 @@ def build_digest(messages: list, date_str: str) -> dict:
     }
 
 
-# --- SandBase free AI (optional) ---------------------------------------------
+# --- AI providers (optional, OpenAI-compatible) ------------------------------
 #
 # Design rules, in order of importance:
-#   1. Never bill by accident: :free model only, unless explicitly allowed.
-#   2. Never break the digest: every failure falls back to summary_no_ai.
-#   3. Never waste quota: one call per thread, cache by message IDs,
-#      sequential calls, per-run budget well under 200/day.
+#   1. Never break the digest: every failure falls back to summary_no_ai.
+#   2. Never lock into one provider: config-order fallback chain.
+#   3. Never waste quota: one successful call per thread, cache by
+#      message IDs, sequential calls, per-run attempt budget.
 
 def ai_enabled(env=None) -> bool:
     env = os.environ if env is None else env
+    if str(env.get("EPICS_DIGEST_AI_PROVIDERS") or "").strip():
+        return True
     return str(env.get("EPICS_DIGEST_AI", "")).strip().lower() in {
-        "sandbase", "1", "true", "yes",
+        "sandbase", "providers", "multi", "1", "true", "yes",
     }
 
 
 def resolve_ai_model(env=None) -> str:
+    """Legacy single-provider model (SandBase default, env override)."""
     env = os.environ if env is None else env
-    model = str(env.get("SANDBASE_MODEL") or SANDBASE_FREE_MODEL).strip()
-    allow_paid = str(env.get("EPICS_DIGEST_ALLOW_PAID", "")).strip().lower() in {
-        "1", "true", "yes",
-    }
-    if not model.endswith(":free") and not allow_paid:
-        raise AiError(
-            f"refusing non-free model {model!r}: set a :free model, or "
-            "EPICS_DIGEST_ALLOW_PAID=1 if you really mean to pay"
-        )
-    return model
+    return str(env.get("SANDBASE_MODEL") or SANDBASE_FREE_MODEL).strip()
+
+
+def parse_ai_providers(env=None) -> list:
+    """Ordered provider chain from EPICS_DIGEST_AI_PROVIDERS (JSON list
+    of {name, base_url, model, api_key|key_env[, priority,
+    delay_seconds, timeout, headers]}), or the legacy single SandBase
+    provider when
+    unset. api_key carries the key inline -- intended for when the
+    whole JSON lives in one GitHub Actions secret, so adding a
+    provider means editing that secret only, never the workflow.
+    key_env names an environment variable holding the key instead.
+    Providers are tried by descending priority (default 0); equal
+    priorities keep JSON order. Raises AiError on malformed config
+    so the caller falls back to no-AI instead of guessing."""
+    env = os.environ if env is None else env
+    raw = str(env.get("EPICS_DIGEST_AI_PROVIDERS") or "").strip()
+    if not raw:
+        return [{
+            "name": "sandbase",
+            "base_url": SANDBASE_BASE_URL,
+            "model": resolve_ai_model(env),
+            "key_env": "SANDBASE_API_KEY",
+        }]
+    try:
+        items = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise AiError(f"EPICS_DIGEST_AI_PROVIDERS is not valid JSON: {exc}") from exc
+    if not isinstance(items, list) or not items:
+        raise AiError("EPICS_DIGEST_AI_PROVIDERS must be a non-empty JSON list")
+    providers = []
+    for i, item in enumerate(items):
+        if not isinstance(item, dict):
+            raise AiError(f"AI provider #{i + 1} is not an object")
+        provider = {}
+        for field in ("name", "base_url", "model"):
+            value = str(item.get(field) or "").strip()
+            if not value:
+                raise AiError(f"AI provider #{i + 1} is missing {field!r}")
+            provider[field] = value
+        for field in ("api_key", "key_env"):
+            value = str(item.get(field) or "").strip()
+            if value:
+                provider[field] = value
+        if "api_key" not in provider and "key_env" not in provider:
+            raise AiError(
+                f"AI provider #{i + 1} needs 'api_key' or 'key_env'")
+        provider["base_url"] = provider["base_url"].rstrip("/")
+        try:
+            provider["priority"] = float(item.get("priority") or 0)
+        except (TypeError, ValueError) as exc:
+            raise AiError(
+                f"AI provider {provider['name']!r}: bad priority") from exc
+        for field in ("delay_seconds", "timeout"):
+            if item.get(field) is not None:
+                try:
+                    provider[field] = float(item[field])
+                except (TypeError, ValueError) as exc:
+                    raise AiError(
+                        f"AI provider {provider['name']!r}: bad {field}") from exc
+        headers = item.get("headers")
+        if isinstance(headers, dict):
+            provider["headers"] = {str(k): str(v) for k, v in headers.items()}
+        providers.append(provider)
+    # Descending priority; Python's sort is stable, so equal
+    # priorities keep their JSON order.
+    providers.sort(key=lambda pr: -pr["priority"])
+    return providers
 
 
 def thread_cache_key(thread: dict) -> str:
@@ -529,29 +600,35 @@ def _default_transport(url, headers, data, timeout):
         return exc.code, exc.read().decode("utf-8", "replace")
 
 
-def call_sandbase(thread, api_key, model=SANDBASE_FREE_MODEL,
-                  transport=None, sleep=time.sleep, max_retries=3,
-                  timeout=120) -> dict:
-    """One thread -> one API call -> validated AI dict. Raises AiError."""
+def call_provider(thread, provider, api_key, transport=None,
+                  sleep=time.sleep, max_retries=3) -> dict:
+    """One thread -> one OpenAI-compatible chat call -> validated AI
+    dict. Raises AiError. Retries transient failures (network, 429
+    rate limit, 5xx) with backoff; key/balance/request errors and
+    daily limits raise immediately so the caller can try the next
+    provider."""
+    name = provider.get("name", "?")
     if not api_key:
-        raise AiError("SANDBASE_API_KEY is not set")
+        raise AiError(f"no API key for provider {name!r}")
     transport = transport or _default_transport
     payload = json.dumps({
-        "model": model,
+        "model": provider["model"],
         "messages": build_ai_prompt(thread),
         "temperature": 0.2,
     }).encode("utf-8")
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
+        **provider.get("headers", {}),
     }
-    url = f"{SANDBASE_BASE_URL}/chat/completions"
+    url = f"{provider['base_url']}/chat/completions"
+    timeout = provider.get("timeout", 120)
     last_error = None
     for attempt in range(max_retries):
         try:
             status, body = transport(url, headers, payload, timeout)
         except Exception as exc:  # network error etc.: retry, then fall back
-            last_error = AiError(f"network error calling SandBase: {exc}")
+            last_error = AiError(f"network error calling {name}: {exc}")
             if attempt + 1 < max_retries:
                 sleep(min(2 ** attempt, 30))
                 continue
@@ -561,18 +638,30 @@ def call_sandbase(thread, api_key, model=SANDBASE_FREE_MODEL,
                 envelope = json.loads(body)
                 content = envelope["choices"][0]["message"]["content"]
             except Exception as exc:
-                raise AiError("unexpected SandBase response shape") from exc
+                raise AiError(f"unexpected {name} response shape") from exc
             return parse_ai_response(content)
         # Non-200: decide retry vs. give up. The body never contains our key.
-        error = AiError(f"SandBase returned HTTP {status}", status=status, body=body[:500])
+        error = AiError(f"{name} returned HTTP {status}",
+                        status=status, body=body[:500])
         if is_daily_limit_error(status, body):
-            raise error  # lasts until 00:00 UTC; retrying sooner cannot help
+            raise error  # lasts until reset; retrying sooner cannot help
         if status in (401, 402, 400, 403, 404):
-            raise error  # key / balance / request problem: retrying cannot help
+            raise error  # key / balance / request problem: try next provider
         last_error = error
         if attempt + 1 < max_retries:
             sleep(min(2 ** attempt, 30))
-    raise last_error or AiError("SandBase call failed")
+    raise last_error or AiError(f"{name} call failed")
+
+
+def call_sandbase(thread, api_key, model=SANDBASE_FREE_MODEL,
+                  transport=None, sleep=time.sleep, max_retries=3,
+                  timeout=120) -> dict:
+    """Legacy single-provider entry point, kept for compatibility."""
+    provider = {"name": "sandbase", "base_url": SANDBASE_BASE_URL,
+                "model": model, "key_env": "SANDBASE_API_KEY",
+                "timeout": timeout}
+    return call_provider(thread, provider, api_key, transport=transport,
+                         sleep=sleep, max_retries=max_retries)
 
 
 def prune_and_write_ai_cache(digest, out_dir, cache) -> None:
@@ -594,18 +683,40 @@ def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
                           sleep=time.sleep) -> dict:
     """Attach thread["ai"] where possible; fall back per-thread otherwise.
 
-    Returns stats. Mutates digest in place. Never raises for AI problems.
+    Providers are tried in config order; a provider that reports a
+    daily limit is skipped for the rest of the run. Returns stats.
+    Mutates digest in place. Never raises for AI problems.
     """
     env = os.environ if env is None else env
-    stats = {"enabled": False, "calls": 0, "cached": 0, "fallback": 0}
+    stats = {"enabled": False, "calls": 0, "cached": 0, "fallback": 0,
+             "by_provider": {}}
     if not ai_enabled(env):
         return stats
     stats["enabled"] = True
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     cache = load_sharded(out_dir, "ai", "ai-cache.json")
-    api_key = str(env.get("SANDBASE_API_KEY") or "").strip()
-    if not api_key:
+    try:
+        providers = parse_ai_providers(env)
+    except AiError as exc:
+        for thread in digest.get("threads", []):
+            key = thread_cache_key(thread)
+            if key in cache:
+                thread["ai"] = cache[key]
+                thread["ai_status"] = "cached"
+                stats["cached"] += 1
+            else:
+                thread["ai_status"] = "fallback_config"
+                stats["fallback"] += 1
+        print(f"AI provider config invalid: {exc}; "
+              "using cached/no-AI summaries", file=sys.stderr)
+        prune_and_write_ai_cache(digest, out_dir, cache)
+        return stats
+    for provider in providers:
+        provider["_key"] = provider.get("api_key") or str(
+            env.get(provider.get("key_env", "")) or "").strip()
+    usable = [pr for pr in providers if pr["_key"]]
+    if not usable:
         for thread in digest.get("threads", []):
             key = thread_cache_key(thread)
             if key in cache:
@@ -615,29 +726,22 @@ def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
             else:
                 thread["ai_status"] = "fallback_no_key"
                 stats["fallback"] += 1
-        print("AI enabled but SANDBASE_API_KEY is not set; "
+        names = ", ".join(pr.get("key_env", pr["name"]) for pr in providers)
+        print(f"AI enabled but no provider key is set ({names}); "
               "using cached/no-AI summaries", file=sys.stderr)
         prune_and_write_ai_cache(digest, out_dir, cache)
-        return stats
-    try:
-        model = resolve_ai_model(env)
-    except AiError as exc:
-        for thread in digest.get("threads", []):
-            thread["ai_status"] = "fallback_model_refused"
-            stats["fallback"] += 1
-        print(f"AI disabled: {exc}", file=sys.stderr)
         return stats
     try:
         max_calls = int(env.get("EPICS_DIGEST_AI_MAX_CALLS_PER_RUN") or 20)
     except ValueError:
         max_calls = 20
-    max_calls = max(0, min(max_calls, 200))  # never plan past the daily cap
+    max_calls = max(0, min(max_calls, 200))
     try:
-        delay = float(env.get("EPICS_DIGEST_AI_DELAY_SECONDS") or 3.2)
+        default_delay = float(env.get("EPICS_DIGEST_AI_DELAY_SECONDS") or 3.2)
     except ValueError:
-        delay = 3.2
-    cache = load_sharded(out_dir, "ai", "ai-cache.json")
-    daily_limit_hit = False
+        default_delay = 3.2
+    exhausted = set()   # provider names that hit a daily limit this run
+    called = set()      # provider names already called (for spacing)
     for thread in digest.get("threads", []):
         key = thread_cache_key(thread)
         if key in cache:
@@ -645,31 +749,44 @@ def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
             thread["ai_status"] = "cached"
             stats["cached"] += 1
             continue
-        if daily_limit_hit:
-            thread["ai_status"] = "fallback_daily_limit"
+        result = None
+        used = None
+        errors = []
+        for provider in usable:
+            if provider["name"] in exhausted:
+                continue
+            if stats["calls"] >= max_calls:
+                break
+            delay = provider.get("delay_seconds", default_delay)
+            if provider["name"] in called and delay > 0:
+                sleep(delay)
+            called.add(provider["name"])
+            stats["calls"] += 1
+            try:
+                result = call_provider(thread, provider, provider["_key"],
+                                       transport=transport, sleep=sleep)
+                used = provider
+                break
+            except AiError as exc:
+                errors.append((provider["name"], exc))
+                if is_daily_limit_error(exc.status, exc.body):
+                    exhausted.add(provider["name"])
+        if result is None:
+            if errors:
+                thread["ai_status"] = "fallback_error"
+                for name, exc in errors:
+                    # Provider error body never contains our key; a bare
+                    # "HTTP 402" does not say whether it is balance or a
+                    # key spending limit, and that decides the fix.
+                    detail = f" -- {exc.body[:300]}" if exc.body else ""
+                    print(f"AI fallback ({name}) for "
+                          f"{thread.get('thread', '?')!r}: {exc}{detail}",
+                          file=sys.stderr)
+            elif all(pr["name"] in exhausted for pr in usable):
+                thread["ai_status"] = "fallback_daily_limit"
+            else:
+                thread["ai_status"] = "fallback_budget"
             stats["fallback"] += 1
-            continue
-        if stats["calls"] >= max_calls:
-            thread["ai_status"] = "fallback_budget"
-            stats["fallback"] += 1
-            continue
-        if stats["calls"] > 0 and delay > 0:
-            sleep(delay)  # stay under 20 free-model requests/minute
-        stats["calls"] += 1
-        try:
-            result = call_sandbase(thread, api_key, model=model,
-                                   transport=transport, sleep=sleep)
-        except AiError as exc:
-            thread["ai_status"] = "fallback_error"
-            stats["fallback"] += 1
-            # Include the provider's error body (never contains our key):
-            # a bare "HTTP 402" does not say whether it is balance or a
-            # key spending limit, and that distinction decides the fix.
-            detail = f" -- {exc.body[:300]}" if exc.body else ""
-            print(f"AI fallback for {thread.get('thread', '?')!r}: {exc}{detail}",
-                  file=sys.stderr)
-            if is_daily_limit_error(exc.status, exc.body):
-                daily_limit_hit = True
             continue
         # Key per-message summaries by message id so the site can match
         # them regardless of order; drop the list form from the cache.
@@ -679,16 +796,29 @@ def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
             idx = entry.get("i")
             if isinstance(idx, int) and 1 <= idx <= len(msgs) and entry.get("summary"):
                 by_id[msgs[idx - 1]["id"]] = entry["summary"]
-        result = {**result, "message_summaries": by_id, "model": model,
+        result = {**result, "message_summaries": by_id,
+                  "provider": used["name"], "model": used["model"],
                   "generated_at": datetime.now(timezone.utc).isoformat()}
         cache[key] = result
         thread["ai"] = result
         thread["ai_status"] = "ok"
+        stats["by_provider"][used["name"]] = \
+            stats["by_provider"].get(used["name"], 0) + 1
+        if errors:
+            skipped = ", ".join(name for name, _ in errors)
+            print(f"AI summary via {used['name']} for "
+                  f"{thread.get('thread', '?')!r} (failed first: {skipped})",
+                  file=sys.stderr)
     try:
         prune_and_write_ai_cache(digest, out_dir, cache)
     except Exception as exc:
         print(f"could not write AI cache: {exc}", file=sys.stderr)
-    digest["ai"] = {"provider": "sandbase", "model": model, **stats}
+    digest["ai"] = {
+        "providers": [pr["name"] for pr in providers],
+        "provider": providers[0]["name"],
+        "model": providers[0]["model"],
+        **stats,
+    }
     return stats
 
 
@@ -864,8 +994,11 @@ def run_pipeline(items: list, out_dir, date_str: str, env=None,
     stats = enrich_digest_with_ai(digest, out_dir, env=env,
                                   transport=transport, sleep=sleep)
     if stats["enabled"]:
-        print(f"AI (SandBase free): {stats['calls']} calls, "
-              f"{stats['cached']} cached, {stats['fallback']} fallback")
+        by = ", ".join(f"{k}:{v}" for k, v in
+                       sorted(stats.get("by_provider", {}).items()))
+        print(f"AI: {stats['calls']} calls, {stats['cached']} cached, "
+              f"{stats['fallback']} fallback"
+              + (f" (by provider: {by})" if by else ""))
     # Deploy artifacts only (see .gitignore): the workflow copies
     # data/deploy/ into site/dist/data/ before publishing to Pages.
     # The site loads index.json + one month file at a time, so first
@@ -959,19 +1092,50 @@ def run_tests() -> int:
     assert d["message_count"] == 2 and d["thread_count"] == 1, d
     assert d["threads"][0]["messages"][1]["summary_no_ai"].startswith("Thanks")
 
-    # --- AI option: model guard, parsing, cache, budget, fallback ---
+    # --- AI option: providers, parsing, cache, budget, fallback ---
     assert ai_enabled({"EPICS_DIGEST_AI": "sandbase"})
+    assert ai_enabled({"EPICS_DIGEST_AI_PROVIDERS": "[]"})
     assert not ai_enabled({})
     assert resolve_ai_model({}) == SANDBASE_FREE_MODEL
-    try:
-        resolve_ai_model({"SANDBASE_MODEL": "deepseek/deepseek-v4.1-flash"})
-        raise AssertionError("paid model must be refused by default")
-    except AiError:
-        pass
-    assert resolve_ai_model({
-        "SANDBASE_MODEL": "deepseek/deepseek-v4.1-flash",
-        "EPICS_DIGEST_ALLOW_PAID": "1",
-    }) == "deepseek/deepseek-v4.1-flash"
+    # No model restriction: config decides, free or paid.
+    assert resolve_ai_model(
+        {"SANDBASE_MODEL": "deepseek/deepseek-v4.1-flash"}
+    ) == "deepseek/deepseek-v4.1-flash"
+    legacy = parse_ai_providers({})
+    assert legacy == [{"name": "sandbase", "base_url": SANDBASE_BASE_URL,
+                       "model": SANDBASE_FREE_MODEL,
+                       "key_env": "SANDBASE_API_KEY"}], legacy
+    chain = parse_ai_providers({"EPICS_DIGEST_AI_PROVIDERS": json.dumps([
+        {"name": "a", "base_url": "https://a.example/v1/", "model": "m-a",
+         "key_env": "A_KEY", "delay_seconds": 0},
+        {"name": "b", "base_url": "https://b.example/v1", "model": "m-b",
+         "key_env": "B_KEY"},
+    ])})
+    assert [pr["name"] for pr in chain] == ["a", "b"]
+    assert chain[0]["base_url"] == "https://a.example/v1"  # slash trimmed
+    prio = parse_ai_providers({"EPICS_DIGEST_AI_PROVIDERS": json.dumps([
+        {"name": "low", "base_url": "https://x.example/v1", "model": "m",
+         "api_key": "k", "priority": 1},
+        {"name": "high-a", "base_url": "https://x.example/v1", "model": "m",
+         "api_key": "k", "priority": 10},
+        {"name": "default", "base_url": "https://x.example/v1", "model": "m",
+         "api_key": "k"},
+        {"name": "high-b", "base_url": "https://x.example/v1", "model": "m",
+         "api_key": "k", "priority": 10},
+    ])})
+    # Higher priority first; ties keep JSON order; unset counts as 0.
+    assert [pr["name"] for pr in prio] == \
+        ["high-a", "high-b", "low", "default"], prio
+    inline = parse_ai_providers({"EPICS_DIGEST_AI_PROVIDERS": json.dumps([
+        {"name": "a", "base_url": "https://a.example/v1", "model": "m-a",
+         "api_key": "key-a-not-real"}])})
+    assert inline[0]["api_key"] == "key-a-not-real"
+    for bad in ("not json", "[]", '[{"name": "x"}]'):
+        try:
+            parse_ai_providers({"EPICS_DIGEST_AI_PROVIDERS": bad})
+            raise AssertionError(f"bad provider config accepted: {bad}")
+        except AiError:
+            pass
 
     ai_obj = {
         "title": {lang: f"title-{lang}" for lang in AI_LANGUAGES},
@@ -1014,7 +1178,8 @@ def run_tests() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         stats = enrich_digest_with_ai(d, Path(tmp), env=env,
                                       transport=fake_ok, sleep=lambda s: None)
-        assert stats == {"enabled": True, "calls": 1, "cached": 0, "fallback": 0}, stats
+        assert stats == {"enabled": True, "calls": 1, "cached": 0,
+                         "fallback": 0, "by_provider": {"sandbase": 1}}, stats
         assert d["threads"][0]["ai_status"] == "ok"
         assert d["threads"][0]["ai"]["title"]["zh"] == "title-zh"
         assert d["threads"][0]["ai"]["message_summaries"]["b"]["zh"] == "msg2-zh"
@@ -1054,6 +1219,45 @@ def run_tests() -> int:
                                        transport=fake_daily, sleep=lambda s: None)
         assert stats4["calls"] == 1 and stats4["fallback"] == 1, stats4
         assert calls["n"] == before + 1
+
+        # Provider chain: first provider 402s, second succeeds; the
+        # thread is summarised by the second and cached provider-free.
+        d5 = build_digest(items_to_messages([{
+            "id": "e", "title": "SNC/Sequencer 2.2.10 released",
+            "author": "W", "date": "Tue, 15 Dec 2026 14:28:19 GMT",
+            "link": "https://example.invalid/5",
+            "body": "Sequencer 2.2.10 is out with bug fixes.",
+        }]), "2026-12-15")
+        seen = []
+
+        def fake_chain(url, headers, data, timeout):
+            seen.append(url)
+            if url.startswith("https://a.example/"):
+                return 402, "API key spending limit exceeded"
+            assert headers["Authorization"] == "Bearer key-b-not-real"
+            return 200, json.dumps({"choices": [{"message": {
+                "content": json.dumps(ai_obj)}}]})
+
+        env5 = {"EPICS_DIGEST_AI": "providers",
+                "EPICS_DIGEST_AI_PROVIDERS": json.dumps([
+                    {"name": "a", "base_url": "https://a.example/v1",
+                     "model": "m-a", "key_env": "A_KEY", "delay_seconds": 0},
+                    {"name": "b", "base_url": "https://b.example/v1",
+                     "model": "m-b", "api_key": "key-b-not-real",
+                     "delay_seconds": 0},
+                    {"name": "nokey", "base_url": "https://c.example/v1",
+                     "model": "m-c", "key_env": "C_KEY", "delay_seconds": 0},
+                ]),
+                "A_KEY": "key-a-not-real"}
+        stats5 = enrich_digest_with_ai(d5, Path(tmp), env=env5,
+                                       transport=fake_chain,
+                                       sleep=lambda s: None)
+        assert stats5["calls"] == 2 and stats5["fallback"] == 0, stats5
+        assert stats5["by_provider"] == {"b": 1}, stats5
+        assert d5["threads"][0]["ai_status"] == "ok"
+        assert d5["threads"][0]["ai"]["provider"] == "b"
+        assert seen == ["https://a.example/v1/chat/completions",
+                        "https://b.example/v1/chat/completions"], seen
 
     # --- state-only commits: store accumulates, no-op run changes nothing ---
     assert display_subject("Re: [Ext]Re: CALC Out question...") == "CALC Out question..."
