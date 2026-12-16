@@ -181,6 +181,67 @@
       "zh": "回复：mrfioc2 evr-mtca-300u.uv.db UnivIn 配置求助"
     }
   },
+  "46b6da44884a1e5a802ef2183a3b5cc81358c7c7ab5c2b847daa31c4b9b3c78e": {
+    "category": "Release",
+    "generated_at": "2026-12-16T09:21:22.307536+00:00",
+    "message_summaries": {
+      "CAGJXJ2Gb0DtwVWAxTGZC4BS9hhQBOzaCu5c69fS6_H9ftnh6Nw@mail.gmail.com": {
+        "de": "Kündigt SNC/Sequencer 2.2.10 mit Bitrot-Fixes und Verbesserungen an, die Neukompilierung erfordern.",
+        "en": "Announces SNC/Sequencer 2.2.10 release with bitrot fixes and improvements requiring recompilation.",
+        "fr": "Annonce la sortie de SNC/Sequencer 2.2.10 avec corrections de bitrot et améliorations nécessitant une recompilation.",
+        "ja": "SNC/Sequencer 2.2.10 のリリースを発表し、ビットロット修正と再コンパイルが必要な改善が含まれています。",
+        "ko": "SNC/Sequencer 2.2.10 릴리스를 발표하며, 비트롯 수정과 재컴파일이 필요한 개선 사항이 포함되어 있습니다.",
+        "ru": "Объявляет о выпуске SNC/Sequencer 2.2.10 с исправлениями битрота и улучшениями, требующими перекомпиляции.",
+        "zh": "宣布发布 SNC/Sequencer 2.2.10，包含修复代码腐烂和需要重新编译的改进。"
+      }
+    },
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "outcome": {
+      "de": "nicht angegeben",
+      "en": "not stated",
+      "fr": "non précisé",
+      "ja": "記載なし",
+      "ko": "언급되지 않음",
+      "ru": "не указано",
+      "zh": "未说明"
+    },
+    "provider": "openrouter/nemotron-3-ultra",
+    "status": "announced",
+    "summary": {
+      "de": "Ralph Lange kündigt die Veröffentlichung von SNC/Sequencer 2.2.10 an, dem ersten Release seit fünf Jahren und dem ersten seit dem Umzug zur epics-modules GitHub-Organisation. Das Release enthält Bitrot-Fixes und Verbesserungen wie die Verwendung von size_t für die Variablenspeichergröße, die Verbesserung von seq_queue mit epicsAtomic-Operationen und das Hinzufügen fehlender Argumente zu lemon-Prototypen für C23-Kompatibilität. Bestehende Sequencer-Programme müssen neu kompiliert werden.",
+      "en": "Ralph Lange announces the release of SNC/Sequencer 2.2.10, the first release in five years and the first since moving to the epics-modules GitHub organization. The release includes fixes for bitrot and improvements such as using size_t for variable storage size, enhancing seq_queue with epicsAtomic operations, and adding missing arguments to lemon prototypes for C23 compatibility. Existing sequencer programs must be recompiled.",
+      "fr": "Ralph Lange annonce la publication de SNC/Sequencer 2.2.10, la première version en cinq ans et la première depuis le passage à l'organisation GitHub epics-modules. Cette version inclut des corrections de bitrot et des améliorations telles que l'utilisation de size_t pour la taille du stockage des variables, l'amélioration de seq_queue avec des opérations epicsAtomic, et l'ajout d'arguments manquants aux prototypes lemon pour la compatibilité C23. Les programmes sequencer existants doivent être recompilés.",
+      "ja": "Ralph Lange が SNC/Sequencer 2.2.10 のリリースを発表しました。これは 5 年ぶりのリリースであり、epics-modules GitHub 組織への移行後初のリリースです。このリリースには、ビットロット修正と改善が含まれており、変数ストレージサイズに size_t を使用すること、epicsAtomic 操作による seq_queue の改善、C23 互換性のための lemon プロトタイプへの引数追加などがあります。既存のシーケンサプログラムの再コンパイルが必要です。",
+      "ko": "Ralph Lange가 SNC/Sequencer 2.2.10 출시를 발표했습니다. 이는 5년 만의 첫 릴리스이자 epics-modules GitHub 조직으로 이전 후 첫 릴리스입니다. 이 릴리스에는 비트롯 수정과 개선 사항이 포함되어 있으며, 변수 저장소 크기에 size_t 사용, epicsAtomic 연산으로 seq_queue 개선, C23 호환성을 위한 lemon 프로토타입에 누락된 인수 추가 등이 있습니다. 기존 시퀀서 프로그램은 재컴파일해야 합니다.",
+      "ru": "Ralph Lange объявляет о выпуске SNC/Sequencer 2.2.10 — первого релиза за пять лет и первого после перехода в организацию epics-modules на GitHub. Релиз включает исправления битрота и улучшения: использование size_t для размера хранилища переменных, улучшение seq_queue с операциями epicsAtomic, добавление недостающих аргументов в прототипы lemon для совместимости с C23. Существующие программы sequencer требуют перекомпиляции.",
+      "zh": "Ralph Lange 宣布发布 SNC/Sequencer 2.2.10，这是五年来的首个版本，也是迁移到 epics-modules GitHub 组织后的首个版本。该版本包含修复代码腐烂的补丁和改进，例如使用 size_t 表示变量存储大小、利用 epicsAtomic 操作改进 seq_queue，以及为 lemon 原型添加缺失参数以支持 C23 编译。现有的 sequencer 程序需要重新编译。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "SNC",
+      "Sequencer",
+      "release",
+      "GitHub",
+      "recompilation",
+      "C23",
+      "epicsAtomic"
+    ],
+    "title": {
+      "de": "SNC/Sequencer 2.2.10 veröffentlicht",
+      "en": "SNC/Sequencer 2.2.10 released",
+      "fr": "SNC/Sequencer 2.2.10 publié",
+      "ja": "SNC/Sequencer 2.2.10 がリリース",
+      "ko": "SNC/Sequencer 2.2.10 릴리스",
+      "ru": "Выпущен SNC/Sequencer 2.2.10",
+      "zh": "SNC/Sequencer 2.2.10 发布"
+    }
+  },
   "6ae9a253917e640066793cfa759896c440fde3a754a46e75f200dba368d72bf7": {
     "category": "Question",
     "generated_at": "2026-12-14T18:42:19.860359+00:00",
