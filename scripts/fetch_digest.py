@@ -817,6 +817,101 @@ def prune_and_write_ai_cache(digest, out_dir, cache) -> None:
     write_sharded(Path(out_dir), "ai", "ai-cache.json", grouped)
 
 
+# --- provider probe -------------------------------------------------------
+# A ping ("reply ok") only proves the key works; it does not prove the
+# provider can do the digest's actual job. Seen live 2026-12-18:
+# SandBase pinged in 3s then timed out generating, while another
+# provider ping-timed-out yet generated (with invalid JSON). So the
+# probe is a miniature of the real task: summarise a fixed technical
+# snippet into en/zh/ja JSON and validate the structure. That tests
+# generation, JSON compliance and multilingual output in one call.
+
+PROBE_TEXT = (
+    "The IOC rebooted after the record database was reloaded, and the "
+    "motor record homed to the index switch before reporting ready.")
+PROBE_PROMPT = (
+    "Summarise the following text in one short sentence in each of "
+    "English, Chinese and Japanese. Reply with ONLY a JSON object of "
+    'the form {"en": "...", "zh": "...", "ja": "..."} and no other '
+    f"text.\n\n{PROBE_TEXT}")
+
+
+def probe_provider(provider, api_key, transport=None) -> dict:
+    """One miniature-summary probe. Returns a result dict with
+    ok/kind/elapsed/detail/usage; never raises, never prints the key."""
+    name = provider.get("name", "?")
+    transport = transport or _default_transport
+    payload = json.dumps({
+        "model": provider["model"],
+        "messages": [{"role": "user", "content": PROBE_PROMPT}],
+        "temperature": 0,
+        # Reasoning models spend tokens thinking before content
+        # appears; too small a cap starves them into empty content.
+        "max_tokens": 1024,
+    }).encode("utf-8")
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        **provider.get("headers", {}),
+    }
+    url = f"{provider['base_url']}/chat/completions"
+    timeout = min(float(provider.get("timeout", 60)), 45)
+    total_timeout = min(float(provider.get("total_timeout", 180)), 60)
+    started = time.monotonic()
+    try:
+        if transport is _default_transport:
+            status, body = transport(url, headers, payload, timeout,
+                                     total_timeout=total_timeout)
+        else:
+            status, body = transport(url, headers, payload, timeout)
+    except Exception as exc:
+        kind = ("deadline" if "total runtime limit" in str(exc)
+                else "transient")
+        return {"name": name, "ok": False, "kind": kind,
+                "elapsed": time.monotonic() - started,
+                "detail": str(exc), "usage": {}}
+    elapsed = time.monotonic() - started
+    if status != 200:
+        kind = ("rate_limit" if status == 429 else
+                "config" if status in (401, 402, 400, 403, 404) else
+                "transient")
+        return {"name": name, "ok": False, "kind": kind,
+                "elapsed": elapsed, "status": status,
+                "detail": f"HTTP {status} -- {body[:300].strip()}",
+                "usage": {}}
+    try:
+        envelope = json.loads(body)
+        choice = envelope["choices"][0]
+        content = choice["message"]["content"]
+        parsed = json.loads(
+            content[content.index("{"):content.rindex("}") + 1])
+        missing = [lang for lang in ("en", "zh", "ja")
+                   if not str(parsed.get(lang) or "").strip()]
+        if missing:
+            raise ValueError(f"probe JSON missing/empty: {missing}")
+    except Exception as exc:
+        return {"name": name, "ok": False, "kind": "bad_content",
+                "elapsed": elapsed,
+                "detail": f"HTTP 200 but probe output unusable: {exc}",
+                "usage": {}}
+    return {"name": name, "ok": True, "kind": "ok", "elapsed": elapsed,
+            "detail": f"en={parsed['en'][:60]!r}",
+            "finish_reason": choice.get("finish_reason"),
+            "returned_model": envelope.get("model"),
+            "usage": envelope.get("usage") or {}}
+
+
+def probe_providers(providers, transport=None) -> list:
+    """Probe all providers in parallel; results in config order."""
+    from concurrent.futures import ThreadPoolExecutor
+    if not providers:
+        return []
+    with ThreadPoolExecutor(max_workers=len(providers)) as pool:
+        return list(pool.map(
+            lambda pr: probe_provider(pr, pr["_key"], transport=transport),
+            providers))
+
+
 def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
                           sleep=time.sleep) -> dict:
     """Attach thread["ai"] where possible; fall back per-thread otherwise.
@@ -880,6 +975,39 @@ def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
         default_delay = 3.2
     exhausted = set()   # provider names that hit a daily limit this run
     called = set()      # provider names already called (for spacing)
+    needs_ai = any(thread_cache_key(t) not in cache
+                   for t in digest.get("threads", []))
+    if needs_ai and env.get("EPICS_DIGEST_AI_PROBE", "1") != "0":
+        print(f"AI probe: miniature-summary probe of "
+              f"{len(usable)} provider(s) in parallel ...",
+              file=sys.stderr)
+        results = probe_providers(usable, transport=transport)
+        for pr, res in zip(usable, results):
+            print(f"AI probe {res['name']}: "
+                  f"{'OK' if res['ok'] else 'FAIL'} "
+                  f"kind={res['kind']} {res['elapsed']:.1f}s "
+                  f"{res['detail']}"
+                  + (f" usage={res['usage']}" if res.get("usage") else ""),
+                  file=sys.stderr)
+        healthy = [pr for pr, r in zip(usable, results) if r["ok"]]
+        if healthy:
+            # Priority order is kept within healthy providers; the
+            # rest stay as last-resort fallback, except config errors
+            # which cannot succeed until the secret is fixed.
+            rest = [pr for pr, r in zip(usable, results)
+                    if not r["ok"] and r["kind"] != "config"]
+            for pr, r in zip(usable, results):
+                if not r["ok"] and r["kind"] == "config":
+                    print(f"AI probe {pr['name']}: config error, "
+                          f"skipping this run -- fix the secret",
+                          file=sys.stderr)
+            usable = healthy + rest
+            print(f"AI probe: provider order for this run: "
+                  f"{[pr['name'] for pr in usable]}", file=sys.stderr)
+        else:
+            print("AI probe: no provider passed; trying in configured "
+                  "order anyway (probe failure != generation failure)",
+                  file=sys.stderr)
     for thread in digest.get("threads", []):
         key = thread_cache_key(thread)
         if key in cache:
@@ -1202,11 +1330,12 @@ def run_pipeline(items: list, out_dir, date_str: str, env=None,
 
 
 def test_ai_providers(env=None, transport=None) -> int:
-    """Ping every configured AI provider once with a tiny prompt and
-    report OK/FAIL per provider, in the order the digest would try
-    them. For validating the EPICS_DIGEST_AI_PROVIDERS secret by hand
-    (see .github/workflows/ai-test.yml). Never prints keys. Exit 0
-    when at least one provider answers, 1 otherwise."""
+    """Probe every configured AI provider in parallel with a miniature
+    of the real task (en/zh/ja JSON summary) and report OK/FAIL per
+    provider, in the order the digest would try them. For validating
+    the EPICS_DIGEST_AI_PROVIDERS secret by hand (see
+    .github/workflows/ai-test.yml). Never prints keys. Exit 0 when at
+    least one provider passes, 1 otherwise."""
     env = os.environ if env is None else env
     transport = transport or _default_transport
     try:
@@ -1216,83 +1345,44 @@ def test_ai_providers(env=None, transport=None) -> int:
         return 1
     print(f"{len(providers)} provider(s) configured, in try order: "
           f"{[pr.get('name', '?') for pr in providers]}")
-    print("Ping is a single attempt per provider; the digest itself "
-          "retries transient failures up to each provider's "
-          "max_attempts.")
-    ok = 0
+    print("Probe = miniature real task: summarise a fixed snippet "
+          "into en/zh/ja JSON, validated structurally. One attempt "
+          "per provider, in parallel; the digest itself retries "
+          "transient/bad-content failures up to max_attempts.")
     for provider in providers:
-        name = provider.get("name", "?")
-        label = f"{name} ({provider.get('model', '?')})"
-        api_key = provider.get("api_key") or env.get(
-            provider.get("key_env", ""), "")
+        provider["_key"] = provider.get("api_key") or str(
+            env.get(provider.get("key_env", "")) or "").strip()
+    usable = [pr for pr in providers if pr["_key"]]
+    for provider in providers:
+        label = f"{provider.get('name', '?')} ({provider.get('model', '?')})"
         key_source = ("inline api_key" if provider.get("api_key")
                       else f"key_env={provider.get('key_env', '-')}")
         print(f"--- {label}: base_url={provider.get('base_url', '?')} "
               f"priority={provider.get('priority', 0):g} "
               f"timeout={provider.get('timeout', 60)}s "
+              f"total_timeout={provider.get('total_timeout', 180)}s "
               f"max_attempts={provider.get('max_attempts', 3)} "
               f"delay_seconds={provider.get('delay_seconds', 'default')} "
               f"key={key_source}")
-        if not api_key:
+        if not provider["_key"]:
             print(f"SKIP {label}: no API key configured")
-            continue
-        print(f"    attempt 1/1 (ping) ...")
-        payload = json.dumps({
-            "model": provider["model"],
-            "messages": [{"role": "user",
-                          "content": "Reply with the single word: ok"}],
-            "temperature": 0,
-            # Reasoning models spend tokens thinking before any content
-            # appears; a 16-token cap starves them into empty content
-            # (seen live 2026-12-17: nemotron-3-nano-omni replied None).
-            # Non-reasoning models stop after "ok" either way.
-            "max_tokens": 512,
-        }).encode("utf-8")
-        headers = {
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            **provider.get("headers", {}),
-        }
-        url = f"{provider['base_url']}/chat/completions"
-        started = time.monotonic()
-        try:
-            status, body = transport(
-                url, headers, payload, provider.get("timeout", 60))
-        except Exception as exc:  # network error / timeout
-            print(f"FAIL {label}: attempt 1/1, {exc} "
-                  f"({time.monotonic() - started:.1f}s)")
-            continue
-        elapsed = time.monotonic() - started
-        if status == 200:
-            try:
-                choice = json.loads(body)["choices"][0]
-                content = choice["message"]["content"]
-            except Exception:
-                print(f"FAIL {label}: HTTP 200 but unexpected "
-                      f"response shape ({elapsed:.1f}s)")
-                continue
-            if not isinstance(content, str) or not content.strip():
-                # HTTP 200 with no content cannot produce a summary
-                # (parse_ai_response rejects it), so it must not count
-                # as OK -- that was a false green for reasoning models.
-                print(f"FAIL {label}: HTTP 200 but empty content "
-                      f"(finish_reason={choice.get('finish_reason')!r}, "
-                      f"{elapsed:.1f}s)")
-                continue
+    results = {r["name"]: r for r in probe_providers(usable, transport)}
+    ok = 0
+    for provider in usable:
+        label = f"{provider.get('name', '?')} ({provider.get('model', '?')})"
+        res = results[provider["name"]]
+        if res["ok"]:
             ok += 1
-            envelope = json.loads(body)
-            usage = envelope.get("usage") or {}
-            print(f"OK   {label}: attempt 1/1, {elapsed:.1f}s, "
-                  f"finish_reason={choice.get('finish_reason')!r}, "
-                  f"returned_model={envelope.get('model', '?')!r}"
-                  + (f", usage={usage}" if usage else "")
-                  + f", reply: {str(content).strip()[:40]!r}")
+            print(f"OK   {label}: probe 1/1, {res['elapsed']:.1f}s, "
+                  f"finish_reason={res.get('finish_reason')!r}, "
+                  f"returned_model={res.get('returned_model')!r}"
+                  + (f", usage={res['usage']}" if res.get("usage") else "")
+                  + f", {res['detail']}")
         else:
-            print(f"FAIL {label}: HTTP {status} ({elapsed:.1f}s) "
-                  f"-- {body[:300].strip()}")
+            print(f"FAIL {label}: probe 1/1, kind={res['kind']}, "
+                  f"{res['elapsed']:.1f}s, {res['detail']}")
     print(f"{ok}/{len(providers)} provider(s) OK")
     return 0 if ok else 1
-
 
 def main(argv) -> int:
     if "--test" in argv:
@@ -1412,7 +1502,16 @@ def run_tests() -> int:
     import tempfile
     calls = {"n": 0}
 
+    def probe_reply(data):
+        if b"AI_PROBE" in data or PROBE_TEXT.encode() in data:
+            return 200, json.dumps({"choices": [{"message": {"content":
+                json.dumps({"en": "ok", "zh": "好", "ja": "よい"})}}],
+                "model": "probe-model", "usage": {"total_tokens": 10}})
+        return None
+
     def fake_ok(url, headers, data, timeout):
+        pr = probe_reply(data)
+        if pr: return pr
         calls["n"] += 1
         assert url == f"{SANDBASE_BASE_URL}/chat/completions"
         assert headers["Authorization"] == "Bearer test-key-not-real"
@@ -1461,6 +1560,8 @@ def run_tests() -> int:
         assert d3["threads"][0]["messages"][0]["summary_no_ai"]
         # Daily limit: one attempt, no retry storm, remaining threads fall back.
         def fake_daily(url, headers, data, timeout):
+            pr = probe_reply(data)
+            if pr: return pr
             calls["n"] += 1
             return 429, "Free model daily limit reached: 200/day"
         before = calls["n"]
@@ -1480,6 +1581,11 @@ def run_tests() -> int:
         seen = []
 
         def fake_chain(url, headers, data, timeout):
+            pr = probe_reply(data)
+            if pr and not url.startswith("https://a.example/"):
+                return pr
+            if pr:
+                return 402, "API key spending limit exceeded"
             seen.append(url)
             if url.startswith("https://a.example/"):
                 # 500 is retryable: max_attempts 1 must still mean
@@ -1504,12 +1610,13 @@ def run_tests() -> int:
         stats5 = enrich_digest_with_ai(d5, Path(tmp), env=env5,
                                        transport=fake_chain,
                                        sleep=lambda s: None)
-        assert stats5["calls"] == 2 and stats5["fallback"] == 0, stats5
+        # Probe catches a's config error (402) up front, so the real
+        # call goes straight to b: one generation call, no wasted try.
+        assert stats5["calls"] == 1 and stats5["fallback"] == 0, stats5
         assert stats5["by_provider"] == {"b": 1}, stats5
         assert d5["threads"][0]["ai_status"] == "ok"
         assert d5["threads"][0]["ai"]["provider"] == "b"
-        assert seen == ["https://a.example/v1/chat/completions",
-                        "https://b.example/v1/chat/completions"], seen
+        assert seen == ["https://b.example/v1/chat/completions"], seen
 
     # --- state-only commits: store accumulates, no-op run changes nothing ---
     assert display_subject("Re: [Ext]Re: CALC Out question...") == "CALC Out question..."
@@ -1561,14 +1668,14 @@ def run_tests() -> int:
         assert not (out / "threads.json").exists()
     # --- provider ping (--test-ai): one tiny call per provider ---
     def fake_ping(url, headers, data, timeout):
-        assert json.loads(data)["max_tokens"] == 512
+        assert json.loads(data)["max_tokens"] == 1024
         if url.startswith("https://a.example/"):
             return 402, "API key spending limit exceeded"
         if url.startswith("https://d.example/"):
             # Reasoning model out of budget: 200, content None.
             return 200, json.dumps({"choices": [{
                 "message": {"content": None}, "finish_reason": "length"}]})
-        return 200, json.dumps({"choices": [{"message": {"content": "ok"}}]})
+        return probe_reply(data)
     ping_env = {"EPICS_DIGEST_AI_PROVIDERS": json.dumps([
         {"name": "a", "base_url": "https://a.example/v1", "model": "m-a",
          "api_key": "key-a-not-real", "priority": 10},

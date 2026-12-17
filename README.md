@@ -98,7 +98,9 @@ never requires editing the workflow:
     "model": "deepseek/deepseek-v4.1-flash:free",
     "api_key": "sk-...",
     "priority": 10,
-    "timeout": 60
+    "timeout": 60,
+    "total_timeout": 180,
+    "max_attempts": 1
   },
   {
     "name": "openrouter/example",
@@ -118,8 +120,11 @@ never requires editing the workflow:
   errors fail over immediately.
 - `api_key` can be replaced by `key_env` naming another environment
   variable / secret. Optional per-provider fields: `timeout`
-  (seconds per attempt, default 120), `delay_seconds` (spacing
-  between calls to the same provider), `headers` (extra HTTP headers).
+  (socket inactivity seconds per attempt, default 120),
+  `total_timeout` (wall-clock cap per attempt, default 180),
+  `max_attempts` (default 3; bad-content and transient failures
+  retry, config errors do not), `delay_seconds` (spacing between
+  calls to the same provider), `headers` (extra HTTP headers).
 - The summary cache is provider-independent: switching providers does
   not regenerate unchanged threads.
 - With no secret set, the script falls back to a single SandBase
@@ -133,8 +138,14 @@ never requires editing the workflow:
 After editing the secret, verify it without waiting for new mail:
 **Actions → ai-provider-test → Run workflow**
 (`.github/workflows/ai-test.yml`, manual only). It pings every
-configured provider once with a tiny prompt and reports
-`OK / FAIL / SKIP`, latency and the provider's error body per line.
+configured provider in parallel with a miniature of the real task
+(summarise a fixed snippet into en/zh/ja JSON, validated
+structurally) and reports `OK / FAIL / SKIP`, failure kind
+(config / rate_limit / transient / deadline / bad_content), latency
+and the provider's error body per line. The daily digest runs the
+same probe before generating when new summaries are needed: healthy
+providers keep priority order, config errors are skipped for the
+run, and the rest remain as fallback.
 Locally the same check is:
 
 ```bash
