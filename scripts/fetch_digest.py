@@ -1049,9 +1049,72 @@ def run_pipeline(items: list, out_dir, date_str: str, env=None,
             "messages_changed": messages_changed, "ai": stats}
 
 
+def test_ai_providers(env=None, transport=None) -> int:
+    """Ping every configured AI provider once with a tiny prompt and
+    report OK/FAIL per provider, in the order the digest would try
+    them. For validating the EPICS_DIGEST_AI_PROVIDERS secret by hand
+    (see .github/workflows/ai-test.yml). Never prints keys. Exit 0
+    when at least one provider answers, 1 otherwise."""
+    env = os.environ if env is None else env
+    transport = transport or _default_transport
+    try:
+        providers = parse_ai_providers(env)
+    except AiError as exc:
+        print(f"config error: {exc}")
+        return 1
+    ok = 0
+    for provider in providers:
+        name = provider.get("name", "?")
+        label = f"{name} ({provider.get('model', '?')})"
+        api_key = provider.get("api_key") or env.get(
+            provider.get("key_env", ""), "")
+        if not api_key:
+            print(f"SKIP {label}: no API key configured")
+            continue
+        payload = json.dumps({
+            "model": provider["model"],
+            "messages": [{"role": "user",
+                          "content": "Reply with the single word: ok"}],
+            "temperature": 0,
+            "max_tokens": 16,
+        }).encode("utf-8")
+        headers = {
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            **provider.get("headers", {}),
+        }
+        url = f"{provider['base_url']}/chat/completions"
+        started = time.monotonic()
+        try:
+            status, body = transport(
+                url, headers, payload, provider.get("timeout", 60))
+        except Exception as exc:  # network error / timeout
+            print(f"FAIL {label}: {exc} "
+                  f"({time.monotonic() - started:.1f}s)")
+            continue
+        elapsed = time.monotonic() - started
+        if status == 200:
+            try:
+                content = json.loads(body)["choices"][0]["message"]["content"]
+            except Exception:
+                print(f"FAIL {label}: HTTP 200 but unexpected "
+                      f"response shape ({elapsed:.1f}s)")
+                continue
+            ok += 1
+            print(f"OK   {label}: {elapsed:.1f}s, "
+                  f"reply: {str(content).strip()[:40]!r}")
+        else:
+            print(f"FAIL {label}: HTTP {status} ({elapsed:.1f}s) "
+                  f"-- {body[:300].strip()}")
+    print(f"{ok}/{len(providers)} provider(s) OK")
+    return 0 if ok else 1
+
+
 def main(argv) -> int:
     if "--test" in argv:
         return run_tests()
+    if "--test-ai" in argv:
+        return test_ai_providers()
     out_dir = Path("data")
     if "--out" in argv:
         out_dir = Path(argv[argv.index("--out") + 1])
@@ -1309,6 +1372,24 @@ def run_tests() -> int:
         assert "example.invalid/new" in item.findtext("description")
         assert not list(out.glob("digest-*.json"))
         assert not (out / "threads.json").exists()
+    # --- provider ping (--test-ai): one tiny call per provider ---
+    def fake_ping(url, headers, data, timeout):
+        assert json.loads(data)["max_tokens"] == 16
+        if url.startswith("https://a.example/"):
+            return 402, "API key spending limit exceeded"
+        return 200, json.dumps({"choices": [{"message": {"content": "ok"}}]})
+    ping_env = {"EPICS_DIGEST_AI_PROVIDERS": json.dumps([
+        {"name": "a", "base_url": "https://a.example/v1", "model": "m-a",
+         "api_key": "key-a-not-real", "priority": 10},
+        {"name": "b", "base_url": "https://b.example/v1", "model": "m-b",
+         "api_key": "key-b-not-real"},
+        {"name": "nokey", "base_url": "https://c.example/v1",
+         "model": "m-c", "key_env": "C_KEY"},
+    ])}
+    assert test_ai_providers(ping_env, transport=fake_ping) == 0
+    assert test_ai_providers(
+        {"EPICS_DIGEST_AI_PROVIDERS": "not json"},
+        transport=fake_ping) == 1
     print("all offline tests passed")
     return 0
 
