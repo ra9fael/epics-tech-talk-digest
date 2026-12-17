@@ -1072,8 +1072,14 @@ def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
             thread["ai"] = cache[key]
             thread["ai_status"] = "cached"
             stats["cached"] += 1
+            # Cache entries from before multi-provider support have
+            # no provider field; they all came from SandBase.
+            cached_provider = cache[key].get("provider") or (
+                "sandbase (pre-multi-provider cache)"
+                if "deepseek" in str(cache[key].get("model", ""))
+                else "?")
             print(f"AI cached: {thread.get('thread', '?')!r} "
-                  f"(provider={cache[key].get('provider', '?')}, "
+                  f"(provider={cached_provider}, "
                   f"model={cache[key].get('model', '?')})",
                   file=sys.stderr)
             continue
