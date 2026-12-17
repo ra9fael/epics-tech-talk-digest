@@ -644,33 +644,82 @@ def call_provider(thread, provider, api_key, transport=None,
         # first provider burns timeout x 3 (+ backoff) before the
         # chain falls through. max_attempts: 1 caps that at one try.
         max_retries = provider.get("max_attempts", 3)
+    print(f"AI call {name}: model={provider['model']} "
+          f"base_url={provider['base_url']} timeout={timeout}s/attempt "
+          f"max_attempts={max_retries} payload={len(payload)}B",
+          file=sys.stderr)
     last_error = None
     for attempt in range(max_retries):
+        started = time.monotonic()
+        print(f"AI call {name}: attempt {attempt + 1}/{max_retries} ...",
+              file=sys.stderr)
         try:
             status, body = transport(url, headers, payload, timeout)
         except Exception as exc:  # network error etc.: retry, then fall back
+            elapsed = time.monotonic() - started
             last_error = AiError(f"network error calling {name}: {exc}")
             if attempt + 1 < max_retries:
-                sleep(min(2 ** attempt, 30))
+                wait = min(2 ** attempt, 30)
+                print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
+                      f"network error after {elapsed:.1f}s: {exc}; "
+                      f"retrying in {wait}s", file=sys.stderr)
+                sleep(wait)
                 continue
+            print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
+                  f"network error after {elapsed:.1f}s: {exc}; "
+                  f"no attempts left, giving up on this provider",
+                  file=sys.stderr)
             raise last_error from exc
+        elapsed = time.monotonic() - started
         if status == 200:
             try:
                 envelope = json.loads(body)
                 content = envelope["choices"][0]["message"]["content"]
             except Exception as exc:
+                print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
+                      f"HTTP 200 in {elapsed:.1f}s but unexpected response "
+                      f"shape; giving up on this provider",
+                      file=sys.stderr)
                 raise AiError(f"unexpected {name} response shape") from exc
-            return parse_ai_response(content)
+            usage = envelope.get("usage") or {}
+            print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
+                  f"HTTP 200 in {elapsed:.1f}s, "
+                  f"content={len(content or '')} chars"
+                  + (f", usage={usage}" if usage else ""),
+                  file=sys.stderr)
+            try:
+                return parse_ai_response(content)
+            except AiError as exc:
+                print(f"AI call {name}: response did not validate: {exc}; "
+                      f"giving up on this provider", file=sys.stderr)
+                raise
         # Non-200: decide retry vs. give up. The body never contains our key.
         error = AiError(f"{name} returned HTTP {status}",
                         status=status, body=body[:500])
         if is_daily_limit_error(status, body):
+            print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
+                  f"HTTP {status} in {elapsed:.1f}s (daily limit); "
+                  f"not retrying, provider skipped for this run "
+                  f"-- {body[:300].strip()}", file=sys.stderr)
             raise error  # lasts until reset; retrying sooner cannot help
         if status in (401, 402, 400, 403, 404):
+            print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
+                  f"HTTP {status} in {elapsed:.1f}s (key/balance/request "
+                  f"error); not retrying -- {body[:300].strip()}",
+                  file=sys.stderr)
             raise error  # key / balance / request problem: try next provider
         last_error = error
         if attempt + 1 < max_retries:
-            sleep(min(2 ** attempt, 30))
+            wait = min(2 ** attempt, 30)
+            print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
+                  f"HTTP {status} in {elapsed:.1f}s; retrying in {wait}s "
+                  f"-- {body[:300].strip()}", file=sys.stderr)
+            sleep(wait)
+        else:
+            print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
+                  f"HTTP {status} in {elapsed:.1f}s; no attempts left, "
+                  f"giving up on this provider -- {body[:300].strip()}",
+                  file=sys.stderr)
     raise last_error or AiError(f"{name} call failed")
 
 
@@ -769,17 +818,31 @@ def enrich_digest_with_ai(digest, out_dir, env=None, transport=None,
             thread["ai"] = cache[key]
             thread["ai_status"] = "cached"
             stats["cached"] += 1
+            print(f"AI cached: {thread.get('thread', '?')!r} "
+                  f"(provider={cache[key].get('provider', '?')}, "
+                  f"model={cache[key].get('model', '?')})",
+                  file=sys.stderr)
             continue
+        print(f"AI needed: {thread.get('thread', '?')!r} "
+              f"({len(thread.get('messages', []))} messages); "
+              f"provider order: "
+              f"{[pr['name'] for pr in usable]}", file=sys.stderr)
         result = None
         used = None
         errors = []
         for provider in usable:
             if provider["name"] in exhausted:
+                print(f"AI skip {provider['name']}: daily limit already "
+                      f"hit this run", file=sys.stderr)
                 continue
             if stats["calls"] >= max_calls:
+                print(f"AI budget exhausted: {stats['calls']}/{max_calls} "
+                      f"provider calls used this run", file=sys.stderr)
                 break
             delay = provider.get("delay_seconds", default_delay)
             if provider["name"] in called and delay > 0:
+                print(f"AI spacing: waiting {delay}s before calling "
+                      f"{provider['name']} again", file=sys.stderr)
                 sleep(delay)
             called.add(provider["name"])
             stats["calls"] += 1
@@ -1083,15 +1146,29 @@ def test_ai_providers(env=None, transport=None) -> int:
     except AiError as exc:
         print(f"config error: {exc}")
         return 1
+    print(f"{len(providers)} provider(s) configured, in try order: "
+          f"{[pr.get('name', '?') for pr in providers]}")
+    print("Ping is a single attempt per provider; the digest itself "
+          "retries transient failures up to each provider's "
+          "max_attempts.")
     ok = 0
     for provider in providers:
         name = provider.get("name", "?")
         label = f"{name} ({provider.get('model', '?')})"
         api_key = provider.get("api_key") or env.get(
             provider.get("key_env", ""), "")
+        key_source = ("inline api_key" if provider.get("api_key")
+                      else f"key_env={provider.get('key_env', '-')}")
+        print(f"--- {label}: base_url={provider.get('base_url', '?')} "
+              f"priority={provider.get('priority', 0):g} "
+              f"timeout={provider.get('timeout', 60)}s "
+              f"max_attempts={provider.get('max_attempts', 3)} "
+              f"delay_seconds={provider.get('delay_seconds', 'default')} "
+              f"key={key_source}")
         if not api_key:
             print(f"SKIP {label}: no API key configured")
             continue
+        print(f"    attempt 1/1 (ping) ...")
         payload = json.dumps({
             "model": provider["model"],
             "messages": [{"role": "user",
@@ -1114,7 +1191,7 @@ def test_ai_providers(env=None, transport=None) -> int:
             status, body = transport(
                 url, headers, payload, provider.get("timeout", 60))
         except Exception as exc:  # network error / timeout
-            print(f"FAIL {label}: {exc} "
+            print(f"FAIL {label}: attempt 1/1, {exc} "
                   f"({time.monotonic() - started:.1f}s)")
             continue
         elapsed = time.monotonic() - started
@@ -1135,8 +1212,13 @@ def test_ai_providers(env=None, transport=None) -> int:
                       f"{elapsed:.1f}s)")
                 continue
             ok += 1
-            print(f"OK   {label}: {elapsed:.1f}s, "
-                  f"reply: {str(content).strip()[:40]!r}")
+            envelope = json.loads(body)
+            usage = envelope.get("usage") or {}
+            print(f"OK   {label}: attempt 1/1, {elapsed:.1f}s, "
+                  f"finish_reason={choice.get('finish_reason')!r}, "
+                  f"returned_model={envelope.get('model', '?')!r}"
+                  + (f", usage={usage}" if usage else "")
+                  + f", reply: {str(content).strip()[:40]!r}")
         else:
             print(f"FAIL {label}: HTTP {status} ({elapsed:.1f}s) "
                   f"-- {body[:300].strip()}")
