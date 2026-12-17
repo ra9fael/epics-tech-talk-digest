@@ -89,6 +89,7 @@ import hashlib
 import html
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -647,9 +648,46 @@ def _default_transport(url, headers, data, timeout, total_timeout=None):
                 if total_timeout and time.monotonic() - started > total_timeout:
                     raise TimeoutError(
                         f"total runtime limit {total_timeout:g}s exceeded")
-            return resp.status, b"".join(chunks).decode("utf-8", "replace")
+            return (resp.status, b"".join(chunks).decode("utf-8", "replace"),
+                    dict(resp.headers))
     except urllib.error.HTTPError as exc:
-        return exc.code, exc.read().decode("utf-8", "replace")
+        return (exc.code, exc.read().decode("utf-8", "replace"),
+                dict(exc.headers or {}))
+
+
+def _unpack_transport(result):
+    """Transports return (status, body) or (status, body, headers)."""
+    if len(result) == 3:
+        return result
+    return result[0], result[1], {}
+
+
+def parse_retry_after(headers) -> float | None:
+    """Retry-After as seconds (delta or HTTP-date), else None."""
+    raw = None
+    for key, value in (headers or {}).items():
+        if key.lower() == "retry-after":
+            raw = str(value).strip()
+            break
+    if not raw:
+        return None
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        pass
+    try:
+        from email.utils import parsedate_to_datetime
+        when = parsedate_to_datetime(raw)
+        return max(0.0, when.timestamp() - time.time())
+    except Exception:
+        return None
+
+
+def jittered_backoff(attempt: int) -> float:
+    """Exponential backoff with +/-50% jitter so clients that were
+    throttled together do not all retry in the same instant."""
+    base = min(2 ** attempt, 30)
+    return round(base * (0.5 + random.random()), 2)
 
 
 def call_provider(thread, provider, api_key, transport=None,
@@ -693,10 +731,12 @@ def call_provider(thread, provider, api_key, transport=None,
               file=sys.stderr)
         try:
             if transport is _default_transport:
-                status, body = transport(url, headers, payload, timeout,
-                                         total_timeout=total_timeout)
+                status, body, resp_headers = _unpack_transport(
+                    transport(url, headers, payload, timeout,
+                              total_timeout=total_timeout))
             else:
-                status, body = transport(url, headers, payload, timeout)
+                status, body, resp_headers = _unpack_transport(
+                    transport(url, headers, payload, timeout))
         except Exception as exc:  # network error etc.: retry, then fall back
             elapsed = time.monotonic() - started
             kind = ("deadline" if "total runtime limit" in str(exc)
@@ -704,7 +744,7 @@ def call_provider(thread, provider, api_key, transport=None,
             last_error = AiError(f"{kind} error calling {name}: {exc}",
                                  kind=kind)
             if attempt + 1 < max_retries:
-                wait = min(2 ** attempt, 30)
+                wait = jittered_backoff(attempt)
                 print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
                       f"{kind} error after {elapsed:.1f}s: {exc}; "
                       f"retrying in {wait}s", file=sys.stderr)
@@ -760,6 +800,7 @@ def call_provider(thread, provider, api_key, transport=None,
         # Non-200: decide retry vs. give up. The body never contains our key.
         kind = ("rate_limit" if status == 429 else
                 "config" if status in (401, 402, 400, 403, 404) else
+                "overloaded" if status in (502, 503, 504) else
                 "transient")
         error = AiError(f"{name} returned HTTP {status}",
                         status=status, body=body[:500], kind=kind)
@@ -777,10 +818,24 @@ def call_provider(thread, provider, api_key, transport=None,
                   file=sys.stderr)
             raise error  # key / balance / request problem: try next provider
         last_error = error
-        if attempt + 1 < max_retries:
-            wait = min(2 ** attempt, 30)
+        retry_after = parse_retry_after(resp_headers)
+        if retry_after is not None and retry_after > 30:
+            # Server asks for a long wait: fail over instead of
+            # sitting idle while another provider could answer.
             print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
-                  f"HTTP {status} in {elapsed:.1f}s; retrying in {wait}s "
+                  f"HTTP {status} in {elapsed:.1f}s ({kind}, "
+                  f"Retry-After {retry_after:g}s > 30s); "
+                  f"failing over -- {body[:300].strip()}",
+                  file=sys.stderr)
+            raise error
+        if attempt + 1 < max_retries:
+            wait = (retry_after if retry_after is not None
+                    else jittered_backoff(attempt))
+            print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
+                  f"HTTP {status} in {elapsed:.1f}s ({kind}"
+                  + (f", Retry-After {retry_after:g}s"
+                     if retry_after is not None else "")
+                  + f"); retrying in {wait:g}s "
                   f"-- {body[:300].strip()}", file=sys.stderr)
             sleep(wait)
         else:
@@ -860,10 +915,12 @@ def probe_provider(provider, api_key, transport=None) -> dict:
     started = time.monotonic()
     try:
         if transport is _default_transport:
-            status, body = transport(url, headers, payload, timeout,
-                                     total_timeout=total_timeout)
+            status, body, _h = _unpack_transport(
+                transport(url, headers, payload, timeout,
+                          total_timeout=total_timeout))
         else:
-            status, body = transport(url, headers, payload, timeout)
+            status, body, _h = _unpack_transport(
+                transport(url, headers, payload, timeout))
     except Exception as exc:
         kind = ("deadline" if "total runtime limit" in str(exc)
                 else "transient")
@@ -874,6 +931,7 @@ def probe_provider(provider, api_key, transport=None) -> dict:
     if status != 200:
         kind = ("rate_limit" if status == 429 else
                 "config" if status in (401, 402, 400, 403, 404) else
+                "overloaded" if status in (502, 503, 504) else
                 "transient")
         return {"name": name, "ok": False, "kind": kind,
                 "elapsed": elapsed, "status": status,
@@ -1721,6 +1779,31 @@ def run_tests() -> int:
     # Paragraph breaks survive cleaning for the original-text view.
     assert new_content("para one line\nstill one\n\npara two") == \
         "para one line still one\n\npara two"
+    # Retry-After: short wait is honoured, long wait fails over.
+    waits = []
+    seq = {"n": 0}
+    def fake_429_then_ok(url, headers, data, timeout):
+        seq["n"] += 1
+        if seq["n"] == 1:
+            return 429, "slow down", {"Retry-After": "7"}
+        return 200, json.dumps({"choices": [{"message": {
+            "content": json.dumps(ai_obj)}}]})
+    got = call_provider(thread, prov, "k", transport=fake_429_then_ok,
+                        sleep=waits.append)
+    assert waits == [7.0] and got["summary"]["zh"] == "summary-zh", waits
+    def fake_429_long(url, headers, data, timeout):
+        seq["n"] += 1
+        return 429, "slow down", {"Retry-After": "600"}
+    seq["n"] = 0
+    try:
+        call_provider(thread, prov, "k", transport=fake_429_long,
+                      sleep=lambda s: None)
+        raise AssertionError("long Retry-After must fail over")
+    except AiError as exc:
+        assert exc.kind == "rate_limit" and seq["n"] == 1
+    assert parse_retry_after({"retry-after": "3"}) == 3.0
+    assert parse_retry_after({}) is None
+    assert 0.5 <= jittered_backoff(0) <= 1.5
     print("all offline tests passed")
     return 0
 
