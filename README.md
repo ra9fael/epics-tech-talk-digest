@@ -14,7 +14,16 @@ Summaries are AI-generated from the public EPICS Tech-talk archive and
 may contain errors; original messages © their authors and are linked
 from every card. This is a community digest, not an official EPICS site.
 
-© 2026 IMP-CAS Beam Feedback and Machine Protection Group · Ren Fei
+© 2026 IMP-CAS Beam Feedback and Machine Protection Group · Ren Fei · Muse
+
+## Authors
+
+- **Ren Fei** (Beam Feedback and Machine Protection Group, IMP-CAS) —
+  project owner: requirements, design decisions, provider configuration,
+  review and testing on the live site.
+- **Muse** (Meta's personal AI agent) — co-author: implementation of the
+  fetch/AI pipeline and the frontend, tests, deployment, and day-to-day
+  iteration with Ren.
 
 ## Features
 

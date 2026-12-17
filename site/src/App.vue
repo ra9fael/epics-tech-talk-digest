@@ -401,7 +401,7 @@ onMounted(async () => {
   </main>
   <LinkNav :strings="s" />
   <footer>
-    <div>© 2026 IMP-CAS Beam Feedback and Machine Protection Group · Ren Fei</div>
+    <div>© 2026 IMP-CAS Beam Feedback and Machine Protection Group · Ren Fei · Muse</div>
     <div>{{ s.disclaimer }}</div>
     <div class="shortcuts">{{ s.shortcuts }}</div>
     <div class="widthsel">
