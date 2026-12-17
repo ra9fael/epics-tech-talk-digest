@@ -198,12 +198,20 @@ function exitReading() {
 // Scroll an element to just below the sticky toolbar. Plain
 // scrollIntoView({block:"start"}) tucks it underneath the toolbar,
 // leaving a cut-off card (Ren, 2026-12-17).
-function scrollBelowToolbar(el: HTMLElement | null) {
+function scrollBelowToolbar(el: HTMLElement | null, withDayDivider = false) {
   if (!el) return;
+  // First card of a day: scroll to its date divider instead, so the
+  // date stays visible above the card (Ren, 2026-12-17).
+  const prev = el.previousElementSibling as HTMLElement | null;
+  if (withDayDivider && prev?.classList.contains("datedivider")) el = prev;
   const bar = document.querySelector(".toolbar");
   const offset = (bar?.getBoundingClientRect().height || 0) + 8;
   const rect = el.getBoundingClientRect();
-  if (rect.top >= offset && rect.bottom <= window.innerHeight) return;
+  const cardTop = withDayDivider
+    ? (el.nextElementSibling?.getBoundingClientRect().top ?? rect.bottom)
+    : rect.top;
+  if (rect.top >= offset && rect.bottom <= window.innerHeight
+      && cardTop <= window.innerHeight - 80) return;
   const top = rect.top + window.scrollY - offset;
   window.scrollTo({ top, behavior: "smooth" });
 }
@@ -218,7 +226,7 @@ async function showThread(slug: string) {
   readingId.value = null;
   selMonth.value = threadMonth(t) || selMonth.value;
   await nextTick();
-  scrollBelowToolbar(document.getElementById(`thread-${threadSlug(t)}`));
+  scrollBelowToolbar(document.getElementById(`thread-${threadSlug(t)}`), true);
   flashSlug.value = slug;
   setTimeout(() => { if (flashSlug.value === slug) flashSlug.value = null; }, 2600);
 }
@@ -241,7 +249,7 @@ async function focusEdge(edge: "first" | "last") {
   const slug = threadSlug((edge === "first" ? list[0] : list[list.length - 1]).thread);
   focusedSlug.value = slug;
   await nextTick();
-  scrollBelowToolbar(document.getElementById(`thread-${slug}`));
+  scrollBelowToolbar(document.getElementById(`thread-${slug}`), true);
 }
 async function moveFocus(delta: number) {
   // j/k moves only among rendered cards: threads inside collapsed day
@@ -256,7 +264,7 @@ async function moveFocus(delta: number) {
     : Math.min(slugs.length - 1, Math.max(0, i + delta));
   focusedSlug.value = slugs[next];
   await nextTick();
-  scrollBelowToolbar(document.getElementById(`thread-${slugs[next]}`));
+  scrollBelowToolbar(document.getElementById(`thread-${slugs[next]}`), true);
 }
 function onKeydown(e: KeyboardEvent) {
   const action = shortcutAction(e);
