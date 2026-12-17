@@ -342,7 +342,8 @@ onMounted(async () => {
     :theme-icon="themeIcon"
     :strings="s"
     @cycle-theme="onCycleTheme"
-  />
+   :days="dayList" @jump-day="jumpToDay"
+    @expand-all="setAllDays(true)" @fold-all="setAllDays(false)" />
   <FilterBar
     v-model:sel-status="selStatus"
     v-model:sel-tag="selTag"
@@ -350,15 +351,6 @@ onMounted(async () => {
     :tags="allTags"
     :strings="s"
   />
-  <div v-if="dayList.length" class="dayjump">
-    <button v-for="d in dayList" :key="d.key" class="daychip"
-      :title="d.key" @click="jumpToDay(d.key)">
-      {{ d.day }}<span class="daycount">({{ d.count }})</span>
-    </button>
-    <span class="dayjump-sep"></span>
-    <button class="daychip" @click="setAllDays(true)">{{ s.expandAll }}</button>
-    <button class="daychip" @click="setAllDays(false)">{{ s.foldAll }}</button>
-  </div>
   <main>
     <p v-if="readingId">
       <button class="backbtn" @click="exitReading">{{ s.back }}</button>
@@ -433,12 +425,4 @@ body.reading footer { display: none; }
 .daypreview { display: block; font-size: .85rem; font-weight: 400;
   color: var(--muted); margin: 2px 0 0 1.1em; white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis; }
-.dayjump { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap;
-  overflow-x: auto; padding: 2px 0 8px; scrollbar-width: thin; }
-.daychip { flex: none; padding: 2px 10px; border: 1px solid var(--border);
-  border-radius: 999px; background: var(--surface); color: var(--muted);
-  cursor: pointer; font-size: .85rem; }
-.daychip:hover { border-color: var(--accent); color: var(--accent); }
-.dayjump-sep { flex: none; width: 1px; height: 16px;
-  background: var(--border); margin: 0 2px; }
 </style>
