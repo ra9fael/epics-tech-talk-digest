@@ -113,12 +113,27 @@ AI_STATUSES = {"open", "answered", "announced", "action_required", "unknown"}
 
 
 class AiError(Exception):
-    """An AI call failed in a way the caller should fall back from."""
+    """An AI call failed in a way the caller should fall back from.
 
-    def __init__(self, message, status=None, body=""):
+    kind separates failure classes that need different handling
+    (Ren, 2026-12-18):
+      config      key/model/balance invalid -- retrying cannot help,
+                  the secret needs fixing
+      rate_limit  429 (daily limit is flagged via status/body)
+      transient   network error, 5xx, inactivity timeout
+      deadline    total runtime limit exceeded (separate from the
+                  per-read inactivity timeout)
+      bad_content HTTP 200 but unusable output (invalid JSON, schema
+                  mismatch, empty content) -- the model is
+                  probabilistic, so retrying the same provider can
+                  succeed
+    """
+
+    def __init__(self, message, status=None, body="", kind="transient"):
         super().__init__(message)
         self.status = status
         self.body = body or ""
+        self.kind = kind
 
 
 # --- classification -------------------------------------------------------
@@ -190,8 +205,14 @@ def new_content(body: str) -> str:
     lines = [ln for ln in body.splitlines() if not ln.lstrip().startswith(">")]
     text = "\n".join(lines)
     text = SIGNATURE_RE.sub("", text)
-    text = WS_RE.sub(" ", text).strip()
-    return text
+    # Preserve paragraph breaks for the site's original-text view;
+    # wrapped lines inside a paragraph join with a space.
+    paragraphs = []
+    for para in re.split(r"\n\s*\n", text):
+        joined = WS_RE.sub(" ", para).strip()
+        if joined:
+            paragraphs.append(joined)
+    return "\n\n".join(paragraphs)
 
 
 def first_sentences(text: str, n: int = 2) -> str:
@@ -314,7 +335,7 @@ def items_to_messages(items: list) -> list:
             "link": it["link"],
             "category": classify(it["title"], clean),
             "tags": tag(it["title"], clean),
-            "new_content": clean[:2000],
+            "new_content": clean[:8000] + ("…" if len(clean) > 8000 else ""),
             "summary_no_ai": first_sentences(clean),
         })
     return messages
@@ -339,7 +360,7 @@ def repair_stored_messages(known: dict, fetcher=None) -> int:
                   file=sys.stderr)
             continue
         if clean and "MHonArc" not in clean:
-            m["new_content"] = clean[:2000]
+            m["new_content"] = clean[:8000] + ("…" if len(clean) > 8000 else "")
             m["summary_no_ai"] = first_sentences(clean)
             repaired += 1
     return repaired
@@ -607,11 +628,26 @@ def is_daily_limit_error(status, body: str) -> bool:
     return status == 429 and "daily" in (body or "").lower()
 
 
-def _default_transport(url, headers, data, timeout):
+def _default_transport(url, headers, data, timeout, total_timeout=None):
+    """POST and read the whole body. `timeout` is the socket
+    inactivity timeout (no data for that long); `total_timeout` is a
+    separate wall-clock cap on the whole call -- a provider that
+    keeps trickling data can otherwise run far past `timeout`
+    (seen live 2026-12-18: 112s under a 60s timeout)."""
     req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+    started = time.monotonic()
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.status, resp.read().decode("utf-8", "replace")
+            chunks = []
+            while True:
+                chunk = resp.read(65536)
+                if not chunk:
+                    break
+                chunks.append(chunk)
+                if total_timeout and time.monotonic() - started > total_timeout:
+                    raise TimeoutError(
+                        f"total runtime limit {total_timeout:g}s exceeded")
+            return resp.status, b"".join(chunks).decode("utf-8", "replace")
     except urllib.error.HTTPError as exc:
         return exc.code, exc.read().decode("utf-8", "replace")
 
@@ -639,6 +675,7 @@ def call_provider(thread, provider, api_key, transport=None,
     }
     url = f"{provider['base_url']}/chat/completions"
     timeout = provider.get("timeout", 120)
+    total_timeout = provider.get("total_timeout", 180)
     if max_retries is None:
         # "timeout" is per attempt: without max_attempts a hanging
         # first provider burns timeout x 3 (+ backoff) before the
@@ -646,7 +683,8 @@ def call_provider(thread, provider, api_key, transport=None,
         max_retries = provider.get("max_attempts", 3)
     print(f"AI call {name}: model={provider['model']} "
           f"base_url={provider['base_url']} timeout={timeout}s/attempt "
-          f"max_attempts={max_retries} payload={len(payload)}B",
+          f"max_attempts={max_retries} total_timeout={total_timeout:g}s "
+          f"payload={len(payload)}B",
           file=sys.stderr)
     last_error = None
     for attempt in range(max_retries):
@@ -654,19 +692,26 @@ def call_provider(thread, provider, api_key, transport=None,
         print(f"AI call {name}: attempt {attempt + 1}/{max_retries} ...",
               file=sys.stderr)
         try:
-            status, body = transport(url, headers, payload, timeout)
+            if transport is _default_transport:
+                status, body = transport(url, headers, payload, timeout,
+                                         total_timeout=total_timeout)
+            else:
+                status, body = transport(url, headers, payload, timeout)
         except Exception as exc:  # network error etc.: retry, then fall back
             elapsed = time.monotonic() - started
-            last_error = AiError(f"network error calling {name}: {exc}")
+            kind = ("deadline" if "total runtime limit" in str(exc)
+                    else "transient")
+            last_error = AiError(f"{kind} error calling {name}: {exc}",
+                                 kind=kind)
             if attempt + 1 < max_retries:
                 wait = min(2 ** attempt, 30)
                 print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
-                      f"network error after {elapsed:.1f}s: {exc}; "
+                      f"{kind} error after {elapsed:.1f}s: {exc}; "
                       f"retrying in {wait}s", file=sys.stderr)
                 sleep(wait)
                 continue
             print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
-                  f"network error after {elapsed:.1f}s: {exc}; "
+                  f"{kind} error after {elapsed:.1f}s: {exc}; "
                   f"no attempts left, giving up on this provider",
                   file=sys.stderr)
             raise last_error from exc
@@ -676,11 +721,19 @@ def call_provider(thread, provider, api_key, transport=None,
                 envelope = json.loads(body)
                 content = envelope["choices"][0]["message"]["content"]
             except Exception as exc:
+                last_error = AiError(
+                    f"unexpected {name} response shape", kind="bad_content")
+                if attempt + 1 < max_retries:
+                    print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
+                          f"HTTP 200 in {elapsed:.1f}s but unexpected "
+                          f"response shape (bad content); retrying",
+                          file=sys.stderr)
+                    continue
                 print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
                       f"HTTP 200 in {elapsed:.1f}s but unexpected response "
-                      f"shape; giving up on this provider",
+                      f"shape (bad content); no attempts left",
                       file=sys.stderr)
-                raise AiError(f"unexpected {name} response shape") from exc
+                raise last_error from exc
             usage = envelope.get("usage") or {}
             print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
                   f"HTTP 200 in {elapsed:.1f}s, "
@@ -690,12 +743,26 @@ def call_provider(thread, provider, api_key, transport=None,
             try:
                 return parse_ai_response(content)
             except AiError as exc:
-                print(f"AI call {name}: response did not validate: {exc}; "
-                      f"giving up on this provider", file=sys.stderr)
+                # Bad content is probabilistic: the same provider may
+                # well produce valid JSON on the next attempt, unlike
+                # a config/auth error where retrying cannot help.
+                exc.kind = "bad_content"
+                last_error = exc
+                if attempt + 1 < max_retries:
+                    print(f"AI call {name}: response did not validate "
+                          f"(bad content): {exc}; retrying same provider",
+                          file=sys.stderr)
+                    continue
+                print(f"AI call {name}: response did not validate "
+                      f"(bad content): {exc}; no attempts left",
+                      file=sys.stderr)
                 raise
         # Non-200: decide retry vs. give up. The body never contains our key.
+        kind = ("rate_limit" if status == 429 else
+                "config" if status in (401, 402, 400, 403, 404) else
+                "transient")
         error = AiError(f"{name} returned HTTP {status}",
-                        status=status, body=body[:500])
+                        status=status, body=body[:500], kind=kind)
         if is_daily_limit_error(status, body):
             print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
                   f"HTTP {status} in {elapsed:.1f}s (daily limit); "
@@ -705,7 +772,8 @@ def call_provider(thread, provider, api_key, transport=None,
         if status in (401, 402, 400, 403, 404):
             print(f"AI call {name}: attempt {attempt + 1}/{max_retries} "
                   f"HTTP {status} in {elapsed:.1f}s (key/balance/request "
-                  f"error); not retrying -- {body[:300].strip()}",
+                  f"error, config); not retrying, fix the secret "
+                  f"-- {body[:300].strip()}",
                   file=sys.stderr)
             raise error  # key / balance / request problem: try next provider
         last_error = error
@@ -1519,6 +1587,33 @@ def run_tests() -> int:
     assert test_ai_providers(
         {"EPICS_DIGEST_AI_PROVIDERS": "not json"},
         transport=fake_ping) == 1
+    # Bad content retries the same provider; config errors do not.
+    attempts = {"n": 0}
+    def fake_bad_then_good(url, headers, data, timeout):
+        attempts["n"] += 1
+        content = "not json at all" if attempts["n"] == 1 else json.dumps(ai_obj)
+        return 200, json.dumps({"choices": [{"message": {"content": content}}]})
+    thread = {"thread": "t", "messages": [{"id": "x", "title": "t",
+              "author": "a", "date": "Wed, 02 Dec 2026 14:48:31 GMT",
+              "link": "https://example.invalid/x", "new_content": "body"}]}
+    prov = {"name": "p", "base_url": "https://p.example/v1", "model": "m",
+            "max_attempts": 2}
+    got = call_provider(thread, prov, "k", transport=fake_bad_then_good,
+                        sleep=lambda s: None)
+    assert attempts["n"] == 2 and got["summary"]["zh"] == "summary-zh"
+    def fake_401(url, headers, data, timeout):
+        attempts["n"] += 1
+        return 401, "invalid api key"
+    attempts["n"] = 0
+    try:
+        call_provider(thread, prov, "k", transport=fake_401,
+                      sleep=lambda s: None)
+        raise AssertionError("401 must raise")
+    except AiError as exc:
+        assert exc.kind == "config" and attempts["n"] == 1, (exc.kind, attempts)
+    # Paragraph breaks survive cleaning for the original-text view.
+    assert new_content("para one line\nstill one\n\npara two") == \
+        "para one line still one\n\npara two"
     print("all offline tests passed")
     return 0
 

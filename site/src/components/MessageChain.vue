@@ -63,6 +63,14 @@ function originalOpen(id: string): boolean {
 function toggleOriginal(id: string) {
   openOriginals.value = { ...openOriginals.value, [id]: !originalOpen(id) };
 }
+// Split original text into paragraphs and linkify bare URLs.
+type Segment = { text: string; href?: string };
+function paragraphs(text: string): Segment[][] {
+  return text.split(/\n\n+/).map((para) =>
+    para.split(/(https?:\/\/[^\s)]+)/g).filter(Boolean)
+      .map((part) => part.startsWith("http")
+        ? { text: part, href: part } : { text: part }));
+}
 function interval(index: number): string {
   if (index === 0) return "";
   const gap = intervalText(messages.value[index - 1].date, messages.value[index].date);
@@ -101,11 +109,28 @@ function interval(index: number): string {
           <br />
           <button class="origbtn" :aria-expanded="originalOpen(row.m.id)"
             @click="toggleOriginal(row.m.id)">
+            <svg class="orig-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M14 2v6h6M9 13h6M9 17h6" fill="none"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
             {{ originalOpen(row.m.id) ? strings.hideOriginal : strings.showOriginal }}
+            <span aria-hidden="true">{{ originalOpen(row.m.id) ? "▾" : "▸" }}</span>
           </button>
           <div v-if="originalOpen(row.m.id)" class="original">
             <p class="meta orig-note">{{ strings.originalNote }}</p>
-            <p class="orig-text">{{ row.m.new_content }}</p>
+            <p v-for="(para, pi) in paragraphs(row.m.new_content)"
+              :key="pi" class="orig-text">
+              <template v-for="(seg, si) in para" :key="si">
+                <a v-if="seg.href" :href="seg.href" target="_blank"
+                  rel="noopener">{{ seg.text }}</a>
+                <template v-else>{{ seg.text }}</template>
+              </template>
+            </p>
+            <p v-if="row.m.new_content.endsWith('…') || row.m.new_content.length >= 2000"
+              class="meta orig-note">{{ strings.originalTruncated }}</p>
           </div>
         </template>
       </li>
@@ -137,13 +162,15 @@ ol.chain li::before { content: ""; position: absolute; left: -17px; top: 9px;
   font-size: .85rem; }
 .foldbtn:hover { color: var(--accent); border-color: var(--accent); }
 .origbtn { border: none; background: transparent; color: var(--muted);
-  cursor: pointer; font-size: .82rem; padding: 2px 0; text-decoration: underline;
-  text-underline-offset: 3px; }
+  cursor: pointer; font-size: .82rem; padding: 2px 0; display: inline-flex;
+  align-items: center; gap: 4px; }
+.orig-icon { width: 14px; height: 14px; flex: none; }
 .origbtn:hover { color: var(--accent); }
 .original { margin: 6px 0 2px; padding: 10px 14px; border-left: 3px solid var(--border);
   background: var(--surface); border-radius: 0 8px 8px 0; }
 .orig-note { margin: 0 0 6px; font-size: .8rem; }
-.orig-text { margin: 0; white-space: pre-wrap; word-break: break-word;
+.orig-text { margin: 0 0 8px; word-break: break-word;
   font-size: .92rem; line-height: 1.65; }
+.orig-text:last-child { margin-bottom: 0; }
 @media print { .foldbtn, .origbtn { display: none; } }
 </style>
