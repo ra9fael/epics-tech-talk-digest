@@ -34,7 +34,7 @@ const NAV: Array<[keyof UiStrings, Array<[string, string]>]> = [
         <h3>{{ strings[key] }}</h3>
         <ul>
           <li v-for="[label, url] in links" :key="url">
-            <a :href="url">{{ label }}</a>
+            <a :href="url" target="_blank" rel="noopener">{{ label }}</a>
           </li>
         </ul>
       </div>

@@ -52,6 +52,17 @@ const rows = computed<Row[]>(() => {
 function textOf(id: string, fallback?: string): string {
   return props.thread.ai?.message_summaries?.[id]?.[props.lang] || fallback || "";
 }
+// Per-message original text (English, quotes stripped, already in the
+// shipped data): collapsed in list view, open in reading mode. Full
+// translated originals were rejected 2026-12-18: pre-translating every
+// message x 7 languages blows the AI budget and republishes full mail.
+const openOriginals = ref<Record<string, boolean>>({});
+function originalOpen(id: string): boolean {
+  return openOriginals.value[id] ?? !!props.reading;
+}
+function toggleOriginal(id: string) {
+  openOriginals.value = { ...openOriginals.value, [id]: !originalOpen(id) };
+}
 function interval(index: number): string {
   if (index === 0) return "";
   const gap = intervalText(messages.value[index - 1].date, messages.value[index].date);
@@ -78,13 +89,24 @@ function interval(index: number): string {
           </time>
           <span v-if="interval(row.index)" class="gap">{{ interval(row.index) }}</span>
         </div>
-        <a :href="row.m.link">{{ row.m.title }}</a>
+        <a :href="row.m.link" target="_blank" rel="noopener">{{ row.m.title }}</a>
         <template v-if="textOf(row.m.id, row.m.summary_no_ai)">
           <br />
           <HighlightText
             :text="textOf(row.m.id, row.m.summary_no_ai)"
             :indices="highlights?.[`chain:${row.m.id}`]"
           />
+        </template>
+        <template v-if="row.m.new_content">
+          <br />
+          <button class="origbtn" :aria-expanded="originalOpen(row.m.id)"
+            @click="toggleOriginal(row.m.id)">
+            {{ originalOpen(row.m.id) ? strings.hideOriginal : strings.showOriginal }}
+          </button>
+          <div v-if="originalOpen(row.m.id)" class="original">
+            <p class="meta orig-note">{{ strings.originalNote }}</p>
+            <p class="orig-text">{{ row.m.new_content }}</p>
+          </div>
         </template>
       </li>
     </template>
@@ -114,5 +136,14 @@ ol.chain li::before { content: ""; position: absolute; left: -17px; top: 9px;
   color: var(--muted); border-radius: 999px; padding: 2px 14px; cursor: pointer;
   font-size: .85rem; }
 .foldbtn:hover { color: var(--accent); border-color: var(--accent); }
-@media print { .foldbtn { display: none; } }
+.origbtn { border: none; background: transparent; color: var(--muted);
+  cursor: pointer; font-size: .82rem; padding: 2px 0; text-decoration: underline;
+  text-underline-offset: 3px; }
+.origbtn:hover { color: var(--accent); }
+.original { margin: 6px 0 2px; padding: 10px 14px; border-left: 3px solid var(--border);
+  background: var(--surface); border-radius: 0 8px 8px 0; }
+.orig-note { margin: 0 0 6px; font-size: .8rem; }
+.orig-text { margin: 0; white-space: pre-wrap; word-break: break-word;
+  font-size: .92rem; line-height: 1.65; }
+@media print { .foldbtn, .origbtn { display: none; } }
 </style>
