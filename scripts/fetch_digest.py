@@ -58,7 +58,11 @@ AI option (multi-provider, OpenAI-compatible; SandBase default):
   * Calls are sequential with a per-provider delay (delay_seconds in
     config, else EPICS_DIGEST_AI_DELAY_SECONDS, default 3.2) and a
     per-run attempt budget (EPICS_DIGEST_AI_MAX_CALLS_PER_RUN,
-    default 20) shared across providers.
+    default 20) shared across providers. "timeout" is per attempt
+    and transient failures retry up to 3 attempts by default, so a
+    hanging provider costs timeout x 3 before fallback; set
+    "max_attempts": 1 on such a provider to fall through after a
+    single try (config-only, in the same secret).
 
 Caveats, kept honest in the output:
   * The RSS feed only holds the most recent ~20 messages, so this script must
@@ -397,7 +401,8 @@ def resolve_ai_model(env=None) -> str:
 def parse_ai_providers(env=None) -> list:
     """Ordered provider chain from EPICS_DIGEST_AI_PROVIDERS (JSON list
     of {name, base_url, model, api_key|key_env[, priority,
-    delay_seconds, timeout, headers]}), or the legacy single SandBase
+    delay_seconds, timeout, max_attempts, headers]}), or the legacy
+    single SandBase
     provider when
     unset. api_key carries the key inline -- intended for when the
     whole JSON lives in one GitHub Actions secret, so adding a
@@ -451,6 +456,17 @@ def parse_ai_providers(env=None) -> list:
                 except (TypeError, ValueError) as exc:
                     raise AiError(
                         f"AI provider {provider['name']!r}: bad {field}") from exc
+        if item.get("max_attempts") is not None:
+            try:
+                attempts = int(item["max_attempts"])
+            except (TypeError, ValueError) as exc:
+                raise AiError(
+                    f"AI provider {provider['name']!r}: bad max_attempts"
+                ) from exc
+            if attempts < 1 or attempts != item["max_attempts"]:
+                raise AiError(
+                    f"AI provider {provider['name']!r}: bad max_attempts")
+            provider["max_attempts"] = attempts
         headers = item.get("headers")
         if isinstance(headers, dict):
             provider["headers"] = {str(k): str(v) for k, v in headers.items()}
@@ -601,7 +617,7 @@ def _default_transport(url, headers, data, timeout):
 
 
 def call_provider(thread, provider, api_key, transport=None,
-                  sleep=time.sleep, max_retries=3) -> dict:
+                  sleep=time.sleep, max_retries=None) -> dict:
     """One thread -> one OpenAI-compatible chat call -> validated AI
     dict. Raises AiError. Retries transient failures (network, 429
     rate limit, 5xx) with backoff; key/balance/request errors and
@@ -623,6 +639,11 @@ def call_provider(thread, provider, api_key, transport=None,
     }
     url = f"{provider['base_url']}/chat/completions"
     timeout = provider.get("timeout", 120)
+    if max_retries is None:
+        # "timeout" is per attempt: without max_attempts a hanging
+        # first provider burns timeout x 3 (+ backoff) before the
+        # chain falls through. max_attempts: 1 caps that at one try.
+        max_retries = provider.get("max_attempts", 3)
     last_error = None
     for attempt in range(max_retries):
         try:
@@ -1076,7 +1097,11 @@ def test_ai_providers(env=None, transport=None) -> int:
             "messages": [{"role": "user",
                           "content": "Reply with the single word: ok"}],
             "temperature": 0,
-            "max_tokens": 16,
+            # Reasoning models spend tokens thinking before any content
+            # appears; a 16-token cap starves them into empty content
+            # (seen live 2026-12-17: nemotron-3-nano-omni replied None).
+            # Non-reasoning models stop after "ok" either way.
+            "max_tokens": 512,
         }).encode("utf-8")
         headers = {
             "Authorization": f"Bearer {api_key}",
@@ -1095,10 +1120,19 @@ def test_ai_providers(env=None, transport=None) -> int:
         elapsed = time.monotonic() - started
         if status == 200:
             try:
-                content = json.loads(body)["choices"][0]["message"]["content"]
+                choice = json.loads(body)["choices"][0]
+                content = choice["message"]["content"]
             except Exception:
                 print(f"FAIL {label}: HTTP 200 but unexpected "
                       f"response shape ({elapsed:.1f}s)")
+                continue
+            if not isinstance(content, str) or not content.strip():
+                # HTTP 200 with no content cannot produce a summary
+                # (parse_ai_response rejects it), so it must not count
+                # as OK -- that was a false green for reasoning models.
+                print(f"FAIL {label}: HTTP 200 but empty content "
+                      f"(finish_reason={choice.get('finish_reason')!r}, "
+                      f"{elapsed:.1f}s)")
                 continue
             ok += 1
             print(f"OK   {label}: {elapsed:.1f}s, "
@@ -1285,7 +1319,7 @@ def run_tests() -> int:
         assert stats4["calls"] == 1 and stats4["fallback"] == 1, stats4
         assert calls["n"] == before + 1
 
-        # Provider chain: first provider 402s, second succeeds; the
+        # Provider chain: first provider 500s, second succeeds; the
         # thread is summarised by the second and cached provider-free.
         d5 = build_digest(items_to_messages([{
             "id": "e", "title": "SNC/Sequencer 2.2.10 released",
@@ -1298,7 +1332,9 @@ def run_tests() -> int:
         def fake_chain(url, headers, data, timeout):
             seen.append(url)
             if url.startswith("https://a.example/"):
-                return 402, "API key spending limit exceeded"
+                # 500 is retryable: max_attempts 1 must still mean
+                # exactly one call before falling through to b.
+                return 500, "upstream unavailable"
             assert headers["Authorization"] == "Bearer key-b-not-real"
             return 200, json.dumps({"choices": [{"message": {
                 "content": json.dumps(ai_obj)}}]})
@@ -1306,7 +1342,8 @@ def run_tests() -> int:
         env5 = {"EPICS_DIGEST_AI": "providers",
                 "EPICS_DIGEST_AI_PROVIDERS": json.dumps([
                     {"name": "a", "base_url": "https://a.example/v1",
-                     "model": "m-a", "key_env": "A_KEY", "delay_seconds": 0},
+                     "model": "m-a", "key_env": "A_KEY", "delay_seconds": 0,
+                     "max_attempts": 1},
                     {"name": "b", "base_url": "https://b.example/v1",
                      "model": "m-b", "api_key": "key-b-not-real",
                      "delay_seconds": 0},
@@ -1374,9 +1411,13 @@ def run_tests() -> int:
         assert not (out / "threads.json").exists()
     # --- provider ping (--test-ai): one tiny call per provider ---
     def fake_ping(url, headers, data, timeout):
-        assert json.loads(data)["max_tokens"] == 16
+        assert json.loads(data)["max_tokens"] == 512
         if url.startswith("https://a.example/"):
             return 402, "API key spending limit exceeded"
+        if url.startswith("https://d.example/"):
+            # Reasoning model out of budget: 200, content None.
+            return 200, json.dumps({"choices": [{
+                "message": {"content": None}, "finish_reason": "length"}]})
         return 200, json.dumps({"choices": [{"message": {"content": "ok"}}]})
     ping_env = {"EPICS_DIGEST_AI_PROVIDERS": json.dumps([
         {"name": "a", "base_url": "https://a.example/v1", "model": "m-a",
@@ -1387,6 +1428,12 @@ def run_tests() -> int:
          "model": "m-c", "key_env": "C_KEY"},
     ])}
     assert test_ai_providers(ping_env, transport=fake_ping) == 0
+    # Empty content alone is not OK: no summary could come from it.
+    assert test_ai_providers(
+        {"EPICS_DIGEST_AI_PROVIDERS": json.dumps([
+            {"name": "d", "base_url": "https://d.example/v1",
+             "model": "m-d", "api_key": "key-d-not-real"}])},
+        transport=fake_ping) == 1
     assert test_ai_providers(
         {"EPICS_DIGEST_AI_PROVIDERS": "not json"},
         transport=fake_ping) == 1
