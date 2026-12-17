@@ -106,14 +106,7 @@ const dayList = computed(() => {
 async function jumpToDay(key: string) {
   dayToggles.value = { ...dayToggles.value, [key]: true };
   await nextTick();
-  const el = document.getElementById(`day-${key}`);
-  if (!el) return;
-  // The sticky toolbar would cover the divider if we align it to the
-  // viewport top; offset by the toolbar's current height.
-  const bar = document.querySelector(".toolbar");
-  const offset = (bar?.getBoundingClientRect().height || 0) + 8;
-  const top = el.getBoundingClientRect().top + window.scrollY - offset;
-  window.scrollTo({ top, behavior: "smooth" });
+  scrollBelowToolbar(document.getElementById(`day-${key}`));
 }
 const rows = computed<Row[]>(() => {
   if (!browsingDays.value) return visible.value.map((hit) => ({ hit }));
@@ -202,6 +195,18 @@ function exitReading() {
 }
 // Deep link: #thread/msg01124 opens that thread's month, scrolls to the
 // card and flashes it. Months load on demand until the thread is found.
+// Scroll an element to just below the sticky toolbar. Plain
+// scrollIntoView({block:"start"}) tucks it underneath the toolbar,
+// leaving a cut-off card (Ren, 2026-12-17).
+function scrollBelowToolbar(el: HTMLElement | null) {
+  if (!el) return;
+  const bar = document.querySelector(".toolbar");
+  const offset = (bar?.getBoundingClientRect().height || 0) + 8;
+  const rect = el.getBoundingClientRect();
+  if (rect.top >= offset && rect.bottom <= window.innerHeight) return;
+  const top = rect.top + window.scrollY - offset;
+  window.scrollTo({ top, behavior: "smooth" });
+}
 async function showThread(slug: string) {
   for (const m of months.value) {
     if (!monthCache.value[m]) monthCache.value[m] = await loadMonth(m);
@@ -213,8 +218,7 @@ async function showThread(slug: string) {
   readingId.value = null;
   selMonth.value = threadMonth(t) || selMonth.value;
   await nextTick();
-  document.getElementById(`thread-${threadSlug(t)}`)
-    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  scrollBelowToolbar(document.getElementById(`thread-${threadSlug(t)}`));
   flashSlug.value = slug;
   setTimeout(() => { if (flashSlug.value === slug) flashSlug.value = null; }, 2600);
 }
@@ -237,8 +241,7 @@ async function focusEdge(edge: "first" | "last") {
   const slug = threadSlug((edge === "first" ? list[0] : list[list.length - 1]).thread);
   focusedSlug.value = slug;
   await nextTick();
-  document.getElementById(`thread-${slug}`)
-    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  scrollBelowToolbar(document.getElementById(`thread-${slug}`));
 }
 async function moveFocus(delta: number) {
   // j/k moves only among rendered cards: threads inside collapsed day
@@ -253,8 +256,7 @@ async function moveFocus(delta: number) {
     : Math.min(slugs.length - 1, Math.max(0, i + delta));
   focusedSlug.value = slugs[next];
   await nextTick();
-  document.getElementById(`thread-${slugs[next]}`)
-    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  scrollBelowToolbar(document.getElementById(`thread-${slugs[next]}`));
 }
 function onKeydown(e: KeyboardEvent) {
   const action = shortcutAction(e);
