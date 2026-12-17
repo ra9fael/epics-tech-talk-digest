@@ -84,21 +84,46 @@ function toggleDay(key: string) {
 }
 type Row = {
   divider?: string; dayKey?: string; count?: number; collapsed?: boolean;
+  titles?: string[];
   hit?: (typeof visible.value)[number];
 };
+const browsingDays = computed(() =>
+  !readingId.value && !query.value.trim()
+  && !filterActive(threadFilter.value) && usesDayGroups(selSort.value));
+// Days present in the current list, newest first, for quick jumping.
+const dayList = computed(() => {
+  if (!browsingDays.value) return [];
+  const seen = new Map<string, number>();
+  for (const hit of visible.value) {
+    const msgs = hit.thread.messages;
+    const key = dayKey(msgs[msgs.length - 1]?.date || "");
+    if (key) seen.set(key, (seen.get(key) || 0) + 1);
+  }
+  return [...seen.entries()].map(([key, count]) => ({
+    key, count, day: Number(key.slice(8, 10)),
+  }));
+});
+async function jumpToDay(key: string) {
+  dayToggles.value = { ...dayToggles.value, [key]: true };
+  await nextTick();
+  document.getElementById(`day-${key}`)
+    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 const rows = computed<Row[]>(() => {
-  const browsing = !readingId.value && !query.value.trim()
-    && !filterActive(threadFilter.value) && usesDayGroups(selSort.value);
-  if (!browsing) return visible.value.map((hit) => ({ hit }));
+  if (!browsingDays.value) return visible.value.map((hit) => ({ hit }));
   const dayOf = (hit: (typeof visible.value)[number]) => {
     const msgs = hit.thread.messages;
     return dayKey(msgs[msgs.length - 1]?.date || "");
   };
   const counts = new Map<string, number>();
+  const titles = new Map<string, string[]>();
   const forcedOpen = new Set<string>();
   for (const hit of visible.value) {
     const key = dayOf(hit);
     counts.set(key, (counts.get(key) || 0) + 1);
+    const list = titles.get(key) || [];
+    list.push(hit.thread.ai?.title?.[lang.value] || hit.thread.thread);
+    titles.set(key, list);
     // Only a deep link forces its day open; keyboard focus opens the
     // group persistently in moveFocus, so manual collapsing still works
     // while a thread inside is focused.
@@ -113,10 +138,14 @@ const rows = computed<Row[]>(() => {
     const date = msgs[msgs.length - 1]?.date || "";
     const key = dayOf(hit);
     if (key && key !== prevDay) {
-      collapsed = !forcedOpen.has(key) && !dayOpen(key);
+      // The newest day starts open even after a long gap, unless the
+      // user folded it explicitly.
+      const latestDefault = prevDay === "" && !(key in dayToggles.value);
+      collapsed = !forcedOpen.has(key) && !latestDefault && !dayOpen(key);
       out.push({
         divider: dayLabel(date, lang.value, s.value.today, s.value.yesterday),
         dayKey: key, count: counts.get(key), collapsed,
+        titles: titles.get(key),
       });
       prevDay = key;
     }
@@ -321,17 +350,30 @@ onMounted(async () => {
     :tags="allTags"
     :strings="s"
   />
+  <div v-if="dayList.length" class="dayjump">
+    <button v-for="d in dayList" :key="d.key" class="daychip"
+      :title="d.key" @click="jumpToDay(d.key)">
+      {{ d.day }}<span class="daycount">({{ d.count }})</span>
+    </button>
+    <span class="dayjump-sep"></span>
+    <button class="daychip" @click="setAllDays(true)">{{ s.expandAll }}</button>
+    <button class="daychip" @click="setAllDays(false)">{{ s.foldAll }}</button>
+  </div>
   <main>
     <p v-if="readingId">
       <button class="backbtn" @click="exitReading">{{ s.back }}</button>
     </p>
     <template v-for="(row, i) in rows" :key="i">
-      <h3 v-if="row.divider" class="datedivider">
+      <h3 v-if="row.divider" class="datedivider" :id="`day-${row.dayKey}`">
         <button class="daytoggle" :aria-expanded="!row.collapsed"
           @click="row.dayKey && toggleDay(row.dayKey)">
           {{ row.collapsed ? "▸" : "▾" }} {{ row.divider }}
           <span class="daycount">({{ row.count }})</span>
         </button>
+        <span v-if="row.collapsed && row.titles?.length" class="daypreview">
+          {{ row.titles.slice(0, 3).join(" · ")
+             }}{{ row.titles.length > 3 ? ` · +${row.titles.length - 3}` : "" }}
+        </span>
       </h3>
       <ThreadCard
         v-else-if="row.hit"
@@ -388,4 +430,15 @@ body.reading footer { display: none; }
   cursor: pointer; padding: 0; }
 .daytoggle:hover { color: var(--accent); }
 .daycount { font-size: .85em; }
+.daypreview { display: block; font-size: .85rem; font-weight: 400;
+  color: var(--muted); margin: 2px 0 0 1.1em; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+.dayjump { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap;
+  overflow-x: auto; padding: 2px 0 8px; scrollbar-width: thin; }
+.daychip { flex: none; padding: 2px 10px; border: 1px solid var(--border);
+  border-radius: 999px; background: var(--surface); color: var(--muted);
+  cursor: pointer; font-size: .85rem; }
+.daychip:hover { border-color: var(--accent); color: var(--accent); }
+.dayjump-sep { flex: none; width: 1px; height: 16px;
+  background: var(--border); margin: 0 2px; }
 </style>
