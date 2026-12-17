@@ -106,8 +106,14 @@ const dayList = computed(() => {
 async function jumpToDay(key: string) {
   dayToggles.value = { ...dayToggles.value, [key]: true };
   await nextTick();
-  document.getElementById(`day-${key}`)
-    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const el = document.getElementById(`day-${key}`);
+  if (!el) return;
+  // The sticky toolbar would cover the divider if we align it to the
+  // viewport top; offset by the toolbar's current height.
+  const bar = document.querySelector(".toolbar");
+  const offset = (bar?.getBoundingClientRect().height || 0) + 8;
+  const top = el.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top, behavior: "smooth" });
 }
 const rows = computed<Row[]>(() => {
   if (!browsingDays.value) return visible.value.map((hit) => ({ hit }));
