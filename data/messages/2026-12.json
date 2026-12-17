@@ -27,6 +27,17 @@
     ],
     "title": "Secure PVA end-to-end security with embedded PVA/CA IOCs"
   },
+  "0f025d25-2f90-42ef-866a-e77cf6e3fc57@frib.msu.edu": {
+    "author": "dldudley--- via Tech-talk",
+    "category": "Question",
+    "date": "Wed, 16 Dec 2026 20:15:49 GMT",
+    "id": "0f025d25-2f90-42ef-866a-e77cf6e3fc57@frib.msu.edu",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01127.php",
+    "new_content": "Filling out the details on my SPI Device driver, I've run into a mystery... I see in the recordtype definitions (ai,ao,bi,bo,mbbi,mbbo,...) that each type has a 'report' routine in the dset definitions. I also see that the top level driver definition has a 'report' definition. Dbior seems to call the report definition in the driver declaration. How/can I access the report routine that I define for the record type, or is there any reason to bother? David",
+    "summary_no_ai": "Filling out the details on my SPI Device driver, I've run into a mystery... I see in the recordtype definitions (ai,ao,bi,bo,mbbi,mbbo,...) that each type has a 'report' routine in the dset definitions.",
+    "tags": [],
+    "title": "Device Driver Reporting routines"
+  },
   "14C2E5D4-FA49-4175-985B-7D39F16D53C1@cars.uchicago.edu": {
     "author": "Mark Rivers via Tech-talk",
     "category": "Release",
@@ -78,6 +89,19 @@
       "Motor"
     ],
     "title": "GALIL motor homing?"
+  },
+  "BY5PR09MB5123822090D2DD6645DCF973AC5E2@BY5PR09MB5123.namprd09.prod.outlook.com": {
+    "author": "Johnson, Andrew N. via Tech-talk",
+    "category": "Discussion",
+    "date": "Wed, 16 Dec 2026 20:54:23 GMT",
+    "id": "BY5PR09MB5123822090D2DD6645DCF973AC5E2@BY5PR09MB5123.namprd09.prod.outlook.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01128.php",
+    "new_content": "Hi David, Yeah, the Record Support Entry Table defines a report()​ method, but nothing ever calls it and I don’t know if it has ever been used to be honest. As you said, the dbior​ IOC command calls both the driver and device support report()​ methods, although there aren’t many driver entry tables which provide one. There is also a get_value()​ method in the RSET which is similarly unused; both should be set to NULL, it’s unlikely that we’ll ever make use of either. - Andrew",
+    "summary_no_ai": "Hi David, Yeah, the Record Support Entry Table defines a report()​ method, but nothing ever calls it and I don’t know if it has ever been used to be honest. As you said, the dbior​ IOC command calls both the driver and device support report()​ methods, although there aren’t many driver entry tables which provide one.",
+    "tags": [
+      "IOC"
+    ],
+    "title": "Re: Device Driver Reporting routines"
   },
   "C9E266F5-B3EA-4126-B6C9-14037FEF1286@cars.uchicago.edu": {
     "author": "Mark Rivers via Tech-talk",
