@@ -208,5 +208,18 @@
       "AreaDetector"
     ],
     "title": "Re: mrfioc2 2.8.0 released"
+  },
+  "tencent_FBDB9C6B44A172FE0007B6D639323EB7DB09@qq.com": {
+    "author": "Rafael.Ren via Tech-talk",
+    "category": "Question",
+    "date": "Thu, 17 Dec 2026 17:10:27 GMT",
+    "id": "tencent_FBDB9C6B44A172FE0007B6D639323EB7DB09@qq.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01129.php",
+    "new_content": "Hi all, I often find tech-talk threads hard to follow in the archive — long quoted replies, and no easy way to see who answered whom, or whether a question was ever resolved. The Mailman digest option batches the day's messages into one mail, which helps with volume, but the threads are still hard to reconstruct. So I built a small site that turns the list into a daily digest: https://ra9fael.github.io/epics-tech-talk-digest/ How it works: a few times a day it reads the public archive feed, groups messages into threads, and generates a short AI summary for each thread. Every thread card shows: - who started it, when, and who replied last, with the participants in order - the message chain in sequence, each message reduced to a one-line summary with its author, time, and a link to the original in the archive; the original text (quotes stripped) can be expanded in place to check the summary against it - a thread summary and, where the discussion reached one, the outcome - a status label (open / answered / action required / announced) and topic tags Summaries, thread titles, and the whole interface are available in English, Chinese, Japanese, Korean, French, German, and Russian (the non-English versions are machine-translated). There is also a month archive with per-day navigation, fuzzy search with highlighting, filtering by status or tag, sorting by latest activity / newest topic / most replies, a reading mode, light/dark themes, and keyboard shortcuts (/ to search, j/k to move between threads). Each thread has a permanent link, so a specific discussion can be shared directly. If you prefer a feed reader, the digest itself is available as RSS — a thread reappears in the feed when it gets a new reply: https://ra9fael.github.io/epics-tech-talk-digest/feed.xml A few caveats: this is a personal, unofficial project, not affiliated with EPICS or Argonne. It only started accumulating in December 2026, so older history is not included yet. Thread grouping is heuristic, and t",
+    "summary_no_ai": "Hi all, I often find tech-talk threads hard to follow in the archive — long quoted replies, and no easy way to see who answered whom, or whether a question was ever resolved. The Mailman digest option batches the day's messages into one mail, which helps with volume, but the threads are still hard to reconstruct.",
+    "tags": [
+      "AreaDetector"
+    ],
+    "title": "An AI-powered daily digest site for tech-talk threads (thread view, multilingual summaries, RSS)"
   }
 }

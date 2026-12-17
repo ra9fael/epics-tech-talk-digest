@@ -242,6 +242,61 @@
       "zh": "SNC/Sequencer 2.2.10 发布"
     }
   },
+  "5fc6e29b7cd9622304da45ba8c3cbcc16b2a398c32502a7c926720fb6d61229e": {
+    "category": "Discussion",
+    "generated_at": "2026-12-17T17:16:16.239747+00:00",
+    "message_summaries": {
+      "tencent_FBDB9C6B44A172FE0007B6D639323EB7DB09@qq.com": {
+        "de": "Rafael.Ren hat eine persönliche Seite erstellt, die täglich einen KI‑zusammengefassten Digest von EPICS‑Tech‑Talk‑Fäden generiert, um Lesbarkeit und Thread‑Rekonstruktion zu verbessern.",
+        "en": "Rafael.Ren built a personal site that creates a daily AI‑summarized digest of EPICS tech‑talk threads to improve readability and thread reconstruction.",
+        "fr": "Rafael.Ren a créé un site personnel qui génère chaque jour un résumé AI des threads de discussion EPICS afin d'améliorer la lisibilité et la reconstruction des threads.",
+        "ja": "Rafael.Ren は、EPICS 技術トークスレッドの日次 AI 摘要ダイジェストを作成する個人的なサイトを構築し、可読性と線形再構築を向上させます。",
+        "ko": "Rafael.Ren은 EPICS 기술 토론 스레드의 일일 AI 요약 디지스트를 만들어 가독성과 스레드 재구성을 향상시킵니다.",
+        "ru": "Rafael.Ren создал личный сайт, который ежедневно генерирует AI‑сводку обсуждений EPICS‑технологических потоков, улучшая читаемость и реконструкцию потоков.",
+        "zh": "Rafael.Ren 创建了一个个人站点，每日生成 EPICS 技术讨论线程的 AI 摘要，以提高可读性和线程重建。"
+      }
+    },
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "outcome": {
+      "de": "not stated",
+      "en": "not stated",
+      "fr": "not stated",
+      "ja": "not stated",
+      "ko": "not stated",
+      "ru": "not stated",
+      "zh": "not stated"
+    },
+    "provider": "openrouter/nemotron-3-nano-omni",
+    "status": "unknown",
+    "summary": {
+      "de": "Rafael.Ren hat eine persönliche, nicht offizielle Seite erstellt, die täglich einen KI‑zusammengefassten Digest von EPICS‑Technik‑Talk‑Fäden generiert und den Thread‑Starter, die Teilnehmer sowie eine einzeilige Zusammenfassung jeder Nachricht mit einem Link zum Originalarchiv anzeigt. Die Seite unterstützt mehrere Sprachen, Suchen, Filtern und RSS, enthält jedoch derzeit nur Inhalte ab Dezember 2026 und nutzt eine heuristische Thread‑Gruppierung.",
+      "en": "Rafael.Ren built a personal, unofficial site that creates a daily AI‑summarized digest of EPICS tech‑talk threads, showing thread starters, participants, and a one‑line summary of each message with links to the original archive. The site supports multiple languages, search, filtering, and RSS, but currently only includes content from December 2026 onward and uses heuristic thread grouping.",
+      "fr": "Rafael.Ren a créé un site personnel et non officiel qui génère chaque jour un résumé AI des threads de discussion EPICS, affichant le créateur du fil, les participants et une phrase résumée de chaque message avec un lien vers l'archive d'origine. Le site prend en charge plusieurs langues, la recherche, le filtrage et le flux RSS, mais ne comprend actuellement que les contenus à partir de décembre 2026 et utilise une regroupement heuriste des threads.",
+      "ja": "Rafael.Ren は、EPICS 技術トークスレッドの日次 AI 摘要ダイジェストを作成する個人的で非公式なサイトを構築し、線形開始者、参加者、および各メッセージの一行要約と元のアーカイブへのリンクを表示します。サイトは多言語、検索、フィルタリング、RSS をサポートしますが、現在は 2026 年 12 月以降の内容のみに対応し、ヒューリスティックな線形分割を使用しています。",
+      "ko": "Rafael.Ren은 EPICS 기술 토론 스레드의 일일 AI 요약 디지스트를 만드는 개인적인 비공식 사이트를 구축하여, 스레드 시작자, 참여자, 그리고 각 메시지의 한 줄 요약과 원본 아카이브 링크를 표시합니다. 사이트는 다국어 지원, 검색, 필터링, RSS를 제공하지만 현재는 2026년 12월 이후 콘텐츠만 포함되며, 히우리스틱 분할을 사용합니다.",
+      "ru": "Rafael.Ren создал личный, неофициальный сайт, который ежедневно генерирует AI‑сводку обсуждений EPICS‑технологических потоков, показывая инициатора потока, участников и однострочное резюме каждой сообщения с ссылкой на оригивный архив. Сайт поддерживает несколько языков, поиск, фильтрацию и RSS, но в настоящее время включает только контент с декабря 2026 года и использует эвристическое группирование потоков.",
+      "zh": "Rafael.Ren 创建了一个个人、非官方的站点，每日生成 EPICS 技术讨论线程的 AI 摘要摘要，显示线程创建者、参与者以及每条消息的一行摘要，并提供链接到原始存档。该站点支持多语言、搜索、过滤和 RSS，但目前仅包含 2026 年 12 月以后的内容，并使用启发式线程分组。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "tags"
+    ],
+    "title": {
+      "de": "Rafael.Ren hat eine persönliche, nicht offizielle Seite erstellt, die täglich einen KI‑zusammengefassten Digest von EPICS‑Technik‑Talk‑Fäden generiert und den Thread‑Starter, die Teilnehmer sowie eine einzeilige Zusammenfassung jeder Nachricht mit einem Link zum Originalarchiv anzeigt. Die Seite unt",
+      "en": "An AI-powered daily digest site for tech-talk threads (thread view, multilingual summaries, RSS)",
+      "fr": "Rafael.Ren a créé un site personnel et non officiel qui génère chaque jour un résumé AI des threads de discussion EPICS, affichant le créateur du fil, les participants et une phrase résumée de chaque message avec un lien vers l'archive d'origine. Le site prend en charge plusieurs langues, la recherc",
+      "ja": "Rafael.Ren は、EPICS 技術トークスレッドの日次 AI 摘要ダイジェストを作成する個人的で非公式なサイトを構築し、線形開始者、参加者、および各メッセージの一行要約と元のアーカイブへのリンクを表示します。サイトは多言語、検索、フィルタリング、RSS をサポートしますが、現在は 2026 年 12 月以降の内容のみに対応し、ヒューリスティックな線形分割を使用しています。",
+      "ko": "Rafael.Ren은 EPICS 기술 토론 스레드의 일일 AI 요약 디지스트를 만드는 개인적인 비공식 사이트를 구축하여, 스레드 시작자, 참여자, 그리고 각 메시지의 한 줄 요약과 원본 아카이브 링크를 표시합니다. 사이트는 다국어 지원, 검색, 필터링, RSS를 제공하지만 현재는 2026년 12월 이후 콘텐츠만 포함되며, 히우리스틱 분할을 사용합니다.",
+      "ru": "Rafael.Ren создал личный, неофициальный сайт, который ежедневно генерирует AI‑сводку обсуждений EPICS‑технологических потоков, показывая инициатора потока, участников и однострочное резюме каждой сообщения с ссылкой на оригивный архив. Сайт поддерживает несколько языков, поиск, фильтрацию и RSS, но ",
+      "zh": "Rafael.Ren 创建了一个个人、非官方的站点，每日生成 EPICS 技术讨论线程的 AI 摘要摘要，显示线程创建者、参与者以及每条消息的一行摘要，并提供链接到原始存档。该站点支持多语言、搜索、过滤和 RSS，但目前仅包含 2026 年 12 月以后的内容，并使用启发式线程分组。"
+    }
+  },
   "6ae9a253917e640066793cfa759896c440fde3a754a46e75f200dba368d72bf7": {
     "category": "Question",
     "generated_at": "2026-12-14T18:42:19.860359+00:00",
