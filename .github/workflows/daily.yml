@@ -1,37 +1,35 @@
 # EPICS Tech-talk daily digest -- $0 pipeline.
-# Runs once a day on GitHub Actions (free tier), fetches the official RSS,
-# merges new messages into data/messages/YYYY-MM.json, refreshes AI
-# summaries in data/ai/YYYY-MM.json, and publishes the static site to GitHub Pages.
+# Runs on GitHub Actions, fetches the official RSS, merges new messages
+# into data/messages/YYYY-MM.json, refreshes AI summaries in
+# data/ai/YYYY-MM.json, and publishes the static site to GitHub Pages.
 # No server, no paid domain. GITHUB_TOKEN is issued automatically by
 # Actions -- nothing to buy or paste.
 #
-# Commit policy (2026-12-14): only state is committed, never a daily
-# snapshot. data/latest.json is generated at deploy time and gitignored.
+# Commit policy: only state is committed, never a daily snapshot.
+# Deploy JSON and feed.xml are generated at build time and gitignored.
 # A scheduled run with no new messages and no new AI summaries changes
 # nothing, so it skips both the commit and the Pages deploy -- the repo
 # only gets a bot commit on days when something actually arrived.
 # Manual runs and pushes that change the site/script always deploy.
 #
-# Optional SandBase free AI summaries:
-#   1. Create a SandBase API key and set a small NONZERO spending limit
-#      on it (e.g. $1; a $0 limit blocks even the free model, HTTP 402).
-#   2. In the GitHub repo: Settings -> Secrets and variables -> Actions ->
-#      New repository secret, name SANDBASE_API_KEY, value = that key.
-#      Never commit the key to the repo and never paste it into chat/issues.
-#   3. That is all. The script calls deepseek/deepseek-v4.1-flash:free
-#      (hard-coded, $0 model; non-:free models are refused by default),
-#      one call per new/changed thread, cached in data/ai-cache.json.
-#   If the secret is missing or the free daily limit (200/day, Bronze,
-#   checked 2026-12-13) is hit, the run still succeeds with no-AI
-#   summaries -- AI is an enhancement, never a single point of failure.
-#   To turn AI off entirely, delete the EPICS_DIGEST_AI env line below.
+# AI summaries: providers are configured in ONE repository secret,
+# EPICS_DIGEST_AI_PROVIDERS, a JSON array of
+# {name, base_url, model, api_key, priority?, timeout?, max_attempts?}.
+# Higher priority is tried first; failures fall through to the next
+# provider. Verify the config any time via the ai-provider-test
+# workflow (Actions -> ai-provider-test -> Run workflow).
+# Keys live only in Secrets -- never commit them or paste them in chat.
 name: daily-digest
 
 on:
   schedule:
-    # 00:30 UTC daily (~08:30 Beijing). RSS is updated overnight by EPICS,
-    # so running in the morning catches the previous day's messages.
-    - cron: "30 0 * * *"
+    # GitHub cron is always UTC, and scheduled runs are often delayed
+    # by hours (worst at :00/:30). Use odd minutes and several slots:
+    # runs with no new mail skip commit + deploy, so extra slots are
+    # nearly free, and whichever slot fires first updates the site.
+    - cron: "17 0 * * *"    # 08:17 Beijing
+    - cron: "23 4 * * *"    # 12:23 Beijing
+    - cron: "41 10 * * *"   # 18:41 Beijing
   workflow_dispatch: {}  # "Run workflow" button for a manual test run
   push:
     # Site/script changes deploy immediately. Bot commits only touch
