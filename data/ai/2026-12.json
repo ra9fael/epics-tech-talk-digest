@@ -479,6 +479,61 @@
       "zh": "设备驱动报告例程"
     }
   },
+  "95e466f8f9b0cbe5c8cc04ced65f34907a17073d27ca1eabd9cb1fea935bdbcc": {
+    "category": "Question",
+    "generated_at": "2026-12-21T12:04:21.180874+00:00",
+    "message_summaries": {
+      "CANxvdShCFK5pEJeVpyqh105PE_sQmr_w2EgqpdpgMxRVD224Ew@mail.gmail.com": {
+        "de": "Kuldeep fragt, ob der Wert am Cursor in Phoebus Databrowser über ein Python‑ oder Jython‑Skript abgerufen werden kann.",
+        "en": "Kuldeep asks if cursor value can be accessed via Python/Jython script in Phoebus Databrowser.",
+        "fr": "Kuldeep demande s'il peut accéder à la valeur du curseur dans Phoebus Databrowser via un script Python ou Jython.",
+        "ja": "Kuldeep は Phoebus Databrowser のカーソル位置の値を Python/Jython スクリプトで取得できるかどうか尋ねました。",
+        "ko": "Kuldeep는 Phoebus Databrowser의 커서 위치 값을 Python/Jython 스크립트로 접근할 수 있는지 질문했습니다.",
+        "ru": "Kuldeep спрашивает, можно ли получить значение курсора в Phoebus Databrowser с помощью Python или Jython‑скрипта.",
+        "zh": "库尔迪普询问是否可以通过 Python/Jython 脚本访问 Phoebus Databrowser 中的光标值。"
+      }
+    },
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "outcome": {
+      "de": "keine Antwort",
+      "en": "not stated",
+      "fr": "aucune réponse",
+      "ja": "未回答",
+      "ko": "답변 없음",
+      "ru": "нет ответа",
+      "zh": "未说明"
+    },
+    "provider": "openrouter/nemotron-3-nano-omni",
+    "status": "open",
+    "summary": {
+      "de": "Kuldeep Joshi fragte, ob der Wert am Cursor in Phoebus Databrowser mit einem Python‑ oder Jython‑Skript abgerufen werden kann. Es wurde keine Antwort im Thread gegeben.",
+      "en": "Kuldeep Joshi asked whether the value at the cursor in Phoebus Databrowser can be retrieved using a Python or Jython script. No response was provided in the thread.",
+      "fr": "Kuldeep Joshi a demandé s'il était possible d'accéder à la valeur du curseur dans Phoebus Databrowser via un script Python ou Jython. Aucun réponse n'a été donnée dans le fil.",
+      "ja": "Kuldeep Joshi は、Phoebus Databrowser のカーソル位置の値を Python または Jython スクリプトで取得できるかどうか尋ねました。返答はありません。",
+      "ko": "Kuldeep Joshi 는 Phoebus Databrowser의 커서 위치 값을 Python 또는 Jython 스크립트로 접근할 수 있는 방법이 있는지 질문했습니다. 답변이 제공되지 않았습니다.",
+      "ru": "Kuldeep Joshi спросил, можно ли получить значение курсора в Phoebus Databrowser с помощью Python или Jython‑скрипта. В потоке ответа не было.",
+      "zh": "库尔迪普·乔西询问是否可以通过 Python 或 Jython 脚本获取 Phoebus Databrowser 中光标位置的值。该帖子中未收到任何回复。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "question"
+    ],
+    "title": {
+      "de": "Zugriff auf Phoebus Databrowser über Skript",
+      "en": "Phoebus Databrowser access via script",
+      "fr": "Accès à Phoebus Databrowser via script",
+      "ja": "Phoebus Databrowserのスクリプト経由アクセス",
+      "ko": "Phoebus Databrowser 스크립트 접근",
+      "ru": "Доступ к Phoebus Databrowser через скрипт",
+      "zh": "通过脚本访问Phoebus Databrowser"
+    }
+  },
   "d66dda23fd83035cbb460c3853c8223e5bb2d25f6018cd72a4060d53c921be69": {
     "category": "Question",
     "generated_at": "2026-12-14T20:15:17.151677+00:00",

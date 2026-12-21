@@ -144,6 +144,20 @@
     ],
     "title": "SNC/Sequencer 2.2.10 released"
   },
+  "CANxvdShCFK5pEJeVpyqh105PE_sQmr_w2EgqpdpgMxRVD224Ew@mail.gmail.com": {
+    "author": "Kuldeep Joshi via Tech-talk",
+    "category": "Discussion",
+    "date": "Mon, 21 Dec 2026 11:21:56 GMT",
+    "id": "CANxvdShCFK5pEJeVpyqh105PE_sQmr_w2EgqpdpgMxRVD224Ew@mail.gmail.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01131.php",
+    "new_content": "Hello, Is there any way in which I can access the value at cursor in Phoebus Databrowser via Python/Jython script.\n\nThank you in advance,\n\nRegards, Kuldeep",
+    "summary_no_ai": "Hello, Is there any way in which I can access the value at cursor in Phoebus Databrowser via Python/Jython script. Thank you in advance,\n\nRegards, Kuldeep",
+    "tags": [
+      "AreaDetector",
+      "Phoebus"
+    ],
+    "title": "Phoebus Databrowser access via script"
+  },
   "CWXP265MB192572E2C911194CB51D31A6B0572@CWXP265MB1925.GBRP265.PROD.OUTLOOK.COM": {
     "author": "Ivan Finch - STFC UKRI via Tech-talk",
     "category": "Survey",
