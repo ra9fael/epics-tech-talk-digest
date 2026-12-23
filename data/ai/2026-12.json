@@ -479,6 +479,101 @@
       "zh": "设备驱动报告例程"
     }
   },
+  "8f3d18e22536313b2fa15273e0e0da55f40b1fe4d93760422e368285de620596": {
+    "category": "Question",
+    "generated_at": "2026-12-23T17:38:48.037291+00:00",
+    "message_summaries": {
+      "69521581-DEA4-49A7-8BBE-D3FAB5AE5064@cars.uchicago.edu": {
+        "de": "Mark Rivers bestätigt, dass C9_HOMEALLOWED_CMD korrekt auf Reverse gesetzt ist.",
+        "en": "Mark Rivers confirms that setting C9_HOMEALLOWED_CMD to Reverse is correct.",
+        "fr": "Mark Rivers confirme que le réglage de C9_HOMEALLOWED_CMD sur Reverse est correct.",
+        "ja": "Mark Rivers さんは、C9_HOMEALLOWED_CMD を Reverse に設定するのが正しいと確認しています。",
+        "ko": "Mark Rivers는 C9_HOMEALLOWED_CMD를 Reverse로 설정하는 것이 맞다고 확인합니다.",
+        "ru": "Mark Rivers подтверждает, что установка C9_HOMEALLOWED_CMD в Reverse верна.",
+        "zh": "Mark Rivers 确认将 C9_HOMEALLOWED_CMD 设为 Reverse 是正确的。"
+      },
+      "BN0PR10MB52220B2450BF4153837157C692532@BN0PR10MB5222.namprd10.prod.outlook.com": {
+        "de": "Jesse Hopkins fragt, wie man eine GALIL-Homing-Suche startet, ob ein HMX/HMA-Befehl über SEND_STR_CMD gesendet werden muss und ob C9_HOMEALLOWED_CMD für seine Sequenz mit negativem Endschalter/Index auf Reverse gesetzt werden sollte.",
+        "en": "Jesse Hopkins asks how to initiate a GALIL home search, whether an HMX/HMA command must be sent via SEND_STR_CMD, and whether C9_HOMEALLOWED_CMD should be Reverse for his negative-limit/index sequence.",
+        "fr": "Jesse Hopkins demande comment lancer une recherche de homing GALIL, s’il faut envoyer une commande HMX/HMA via SEND_STR_CMD et si C9_HOMEALLOWED_CMD doit être Reverse pour sa séquence limite négative/index.",
+        "ja": "Jesse Hopkins さんは、GALIL のホーミング検索を開始する方法、SEND_STR_CMD 経由で HMX/HMA コマンドを送る必要があるか、負限界/index シーケンスで C9_HOMEALLOWED_CMD を Reverse にすべきかを尋ねています。",
+        "ko": "Jesse Hopkins는 GALIL 홈 검색을 시작하는 방법, SEND_STR_CMD를 통해 HMX/HMA 명령을 보내야 하는지, 그리고 음의 한계/index 시퀀스에서 C9_HOMEALLOWED_CMD를 Reverse로 설정해야 하는지 질문합니다.",
+        "ru": "Jesse Hopkins спрашивает, как запустить поиск нуля GALIL, нужно ли отправлять команду HMX/HMA через SEND_STR_CMD и следует ли задать C9_HOMEALLOWED_CMD как Reverse для его последовательности с отрицательным пределом и index.",
+        "zh": "Jesse Hopkins 询问如何启动 GALIL 回零搜索、是否必须通过 SEND_STR_CMD 发送 HMX/HMA 命令，以及对于他的负限位/index 序列 C9_HOMEALLOWED_CMD 是否应设为 Reverse。"
+      },
+      "BN0PR10MB5222DBF34963D03399E35C039227A@BN0PR10MB5222.namprd10.prod.outlook.com": {
+        "de": "Jesse Hopkins meldet, dass die Homing-Sequenz wie erwartet funktioniert.",
+        "en": "Jesse Hopkins reports that the homing sequence works as expected.",
+        "fr": "Jesse Hopkins signale que la séquence de homing fonctionne comme prévu.",
+        "ja": "Jesse Hopkins さんは、ホーミングシーケンスが期待どおり動作したと報告しています。",
+        "ko": "Jesse Hopkins는 홈잉 시퀀스가 예상대로 작동했다고 보고합니다.",
+        "ru": "Jesse Hopkins сообщает, что последовательность хоминга работает как ожидалось.",
+        "zh": "Jesse Hopkins 报告该回零序列按预期工作。"
+      },
+      "C9E266F5-B3EA-4126-B6C9-14037FEF1286@cars.uchicago.edu": {
+        "de": "Mark Rivers sagt, man solle den Motor mit den HOMF/HOMR-Feldern des motor record homingen und den galil_extras-Bildschirm für die Homing-Einstellungen verwenden.",
+        "en": "Mark Rivers says to home the motor with the motor record HOMF/HOMR fields and to use the galil_extras screen for the home settings.",
+        "fr": "Mark Rivers indique qu’il faut faire le homing avec les champs HOMF/HOMR du motor record et utiliser l’écran galil_extras pour les réglages de homing.",
+        "ja": "Mark Rivers さんは、motor record の HOMF/HOMR フィールドでモータをホーミングし、ホーミング設定には galil_extras 画面を使うと述べています。",
+        "ko": "Mark Rivers는 motor record의 HOMF/HOMR 필드로 모터를 홈잉하고 홈 설정에는 galil_extras 화면을 사용하라고 말합니다.",
+        "ru": "Mark Rivers говорит, что для хоминга двигателя нужно использовать поля HOMF/HOMR в motor record, а настройки хоминга задавать на экране galil_extras.",
+        "zh": "Mark Rivers 表示应使用 motor record 的 HOMF/HOMR 字段回零，并使用 galil_extras 屏幕设置回零参数。"
+      },
+      "DM4PR11MB655294FFFA161B160A4B6B149927A@DM4PR11MB6552.namprd11.prod.outlook.com": {
+        "de": "Mark Rivers fragt, ob Jesse einen Home-Switch getestet hat, meldet, dass sein eigenes Homing mit Home-Switch nicht funktioniert, und teilt ein Homing-Dokument in Arbeit, dessen Text im Thread abgeschnitten ist.",
+        "en": "Mark Rivers asks whether Jesse tested a home switch, reports that his own home-switch homing is not working, and shares an in-progress homing document whose text is truncated in the thread.",
+        "fr": "Mark Rivers demande si Jesse a testé un home switch, signale que son propre homing par home switch ne fonctionne pas et partage un document de homing en cours dont le texte est tronqué dans le fil.",
+        "ja": "Mark Rivers さんは Jesse さんが home switch をテストしたか尋ね、自身の home switch ホーミングが成功していないと報告し、作成中のホーミング文書を共有していますが、その本文はスレッド内で途中までしかありません。",
+        "ko": "Mark Rivers는 Jesse가 home switch를 테스트했는지 묻고, 자신의 home switch 홈잉이 성공하지 않았다고 보고하며, 작성 중인 홈잉 문서를 공유하지만 그 본문은 스레드에서 잘려 있습니다.",
+        "ru": "Mark Rivers спрашивает, тестировал ли Jesse home switch, сообщает, что его собственный хоминг по home switch не работает, и делится незавершённым документом о хоминге, текст которого в ветке обрезан.",
+        "zh": "Mark Rivers 询问 Jesse 是否测试过 home switch，报告他自己的 home switch 回零未成功，并分享了一份仍在编写中的回零文档，其文本在邮件线程中被截断。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "Jesse bestätigte, dass die Homing-Sequenz mit negativem Endschalter/Index funktioniert; Marks später angesprochenes Problem beim Homing mit Home-Switch bleibt im Thread ungelöst.",
+      "en": "Jesse confirmed the negative-limit/index homing sequence worked; Mark's later home-switch homing issue is unresolved in the thread.",
+      "fr": "Jesse a confirmé que la séquence de homing limite négative/index fonctionnait ; le problème de homing par home switch soulevé ensuite par Mark reste non résolu dans le fil.",
+      "ja": "Jesse さんは負限界/index のホーミングシーケンスが動作したと確認しましたが、Mark さんが後で提起した home switch ホーミングの問題はスレッド内で未解決です。",
+      "ko": "Jesse는 음의 한계/index 홈잉 시퀀스가 작동했다고 확인했지만, Mark가 나중에 제기한 home switch 홈잉 문제는 스레드에서 해결되지 않았습니다.",
+      "ru": "Jesse подтвердил, что последовательность хоминга по отрицательному пределу и index работает; поднятый позже Mark вопрос о хоминге по home switch в ветке не решён.",
+      "zh": "Jesse 确认负限位/index 回零序列有效；Mark 后来提出的 home switch 回零问题在邮件线程中尚未解决。"
+    },
+    "provider": "sandbase",
+    "status": "open",
+    "summary": {
+      "de": "Jesse Hopkins fragte, wie man in EPICS eine Homing-Suche für einen GALIL-Motor startet und ob C9_HOMEALLOWED_CMD für eine Sequenz zum negativen Endschalter und dann zum Index auf Reverse gesetzt werden sollte. Mark Rivers sagte, man solle die HOMF/HOMR-Felder des motor record und den galil_extras-Bildschirm verwenden, und bestätigte Reverse. Jesse meldete später, dass die Sequenz wie erwartet funktionierte; Mark fragte daraufhin, ob Jesse einen Home-Switch getestet habe, und merkte an, dass sein eigenes Homing mit Home-Switch nicht funktioniere und sein Dokument noch in Arbeit sei.",
+      "en": "Jesse Hopkins asked how to start a GALIL motor home search in EPICS and whether C9_HOMEALLOWED_CMD should be Reverse for a negative-limit/index sequence. Mark Rivers said to use the motor record HOMF/HOMR fields and the galil_extras screen, and confirmed Reverse. Jesse later reported the sequence worked; Mark then asked whether Jesse had tested a home switch, noting his own home-switch homing was not working and his homing document was still in progress.",
+      "fr": "Jesse Hopkins a demandé comment lancer une recherche de homing d’un moteur GALIL dans EPICS et si C9_HOMEALLOWED_CMD devait être réglé sur Reverse pour une séquence vers la limite négative puis l’index. Mark Rivers a répondu d’utiliser les champs HOMF/HOMR du motor record et l’écran galil_extras, et a confirmé Reverse. Jesse a ensuite signalé que la séquence fonctionnait comme prévu ; Mark a alors demandé si Jesse avait testé un home switch, indiquant que son propre homing par home switch ne fonctionnait pas et que son document était en cours de rédaction.",
+      "ja": "Jesse Hopkins さんは、EPICS で GALIL モータのホーミング検索を開始する方法と、負限界へ移動してから index を探すシーケンスで C9_HOMEALLOWED_CMD を Reverse にすべきかを尋ねました。Mark Rivers さんは motor record の HOMF/HOMR フィールドと galil_extras 画面を使うと答え、Reverse で正しいと確認しました。Jesse さんは後で期待どおり動作したと報告しましたが、Mark さんは home switch をテストしたか尋ね、自身の home switch ホーミングが成功していないことと文書が作成中であることを述べています。",
+      "ko": "Jesse Hopkins는 EPICS에서 GALIL 모터 홈 검색을 시작하는 방법과 음의 한계까지 이동한 뒤 index를 찾는 시퀀스에서 C9_HOMEALLOWED_CMD를 Reverse로 설정해야 하는지 질문했습니다. Mark Rivers는 motor record의 HOMF/HOMR 필드와 galil_extras 화면을 사용하라고 답했고 Reverse가 맞다고 확인했습니다. Jesse는 나중에 예상대로 작동했다고 보고했지만, Mark는 home switch를 테스트했는지 물으며 자신의 home switch 홈잉이 성공하지 않았고 문서가 작성 중이라고 밝혔습니다.",
+      "ru": "Jesse Hopkins спросил, как запустить поиск нуля двигателя GALIL в EPICS и следует ли задать C9_HOMEALLOWED_CMD как Reverse для последовательности к отрицательному пределу и затем к index. Mark Rivers ответил, что нужно использовать поля HOMF/HOMR в motor record и экран galil_extras, и подтвердил Reverse. Позже Jesse сообщил, что последовательность работает как ожидалось; затем Mark спросил, тестировал ли Jesse home switch, отметив, что его собственный хоминг по home switch не работает, а документ ещё пишется.",
+      "zh": "Jesse Hopkins 询问如何在 EPICS 中启动 GALIL 电机回零搜索，以及对于先到负限位再找 index 的序列，C9_HOMEALLOWED_CMD 是否应设为 Reverse。Mark Rivers 回答应使用 motor record 的 HOMF/HOMR 字段和 galil_extras 屏幕，并确认 Reverse 正确。Jesse 后来报告该序列按预期工作；Mark 随后询问 Jesse 是否测试过 home switch，并指出他自己的 home switch 回零未成功，相关文档仍在编写中。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "GALIL",
+      "motor",
+      "homing",
+      "motor record",
+      "EPICS"
+    ],
+    "title": {
+      "de": "GALIL-Motor-Homing?",
+      "en": "GALIL motor homing?",
+      "fr": "Homing des moteurs GALIL ?",
+      "ja": "GALIL モータのホーミング？",
+      "ko": "GALIL 모터 홈잉?",
+      "ru": "Хоминг двигателей GALIL?",
+      "zh": "GALIL 电机回零？"
+    }
+  },
   "95e466f8f9b0cbe5c8cc04ced65f34907a17073d27ca1eabd9cb1fea935bdbcc": {
     "category": "Question",
     "generated_at": "2026-12-21T12:04:21.180874+00:00",
@@ -657,82 +752,6 @@
       "ko": "CA Gateway 2.2.0 출시",
       "ru": "Выпущен CA Gateway 2.2.0",
       "zh": "CA Gateway 2.2.0 已发布"
-    }
-  },
-  "e1cb5e928b7d7ae25e5baa22e5589b4be9382539a32bd709cfe241e694265609": {
-    "category": "Question",
-    "generated_at": "2026-12-14T18:41:17.148656+00:00",
-    "message_summaries": {
-      "69521581-DEA4-49A7-8BBE-D3FAB5AE5064@cars.uchicago.edu": {
-        "de": "Mark Rivers bestätigt, dass C9_HOMEALLOWED_CMD auf Reverse zu setzen korrekt ist.",
-        "en": "Mark Rivers confirms that setting C9_HOMEALLOWED_CMD to Reverse is correct.",
-        "fr": "Mark Rivers confirme que régler C9_HOMEALLOWED_CMD sur Reverse est correct.",
-        "ja": "Mark Rivers さんは、C9_HOMEALLOWED_CMD を Reverse に設定するのが正しいと確認しています。",
-        "ko": "Mark Rivers는 C9_HOMEALLOWED_CMD를 Reverse로 설정하는 것이 맞다고 확인했습니다.",
-        "ru": "Mark Rivers подтверждает, что установка C9_HOMEALLOWED_CMD в Reverse верна.",
-        "zh": "Mark Rivers 确认将 C9_HOMEALLOWED_CMD 设为 Reverse 是正确的。"
-      },
-      "BN0PR10MB52220B2450BF4153837157C692532@BN0PR10MB5222.namprd10.prod.outlook.com": {
-        "de": "Jesse Hopkins fragt, wie eine GALIL-Homing-Suche initialisiert wird, ob ein HMX-Befehl über SEND_STR_CMD gesendet werden muss und ob C9_HOMEALLOWED_CMD für seine Negative-Limit/Index-Sequenz Reverse sein sollte.",
-        "en": "Jesse Hopkins asks how to initialize a GALIL home search, whether an HMX command must be sent via SEND_STR_CMD, and whether C9_HOMEALLOWED_CMD should be Reverse for his negative-limit/index sequence.",
-        "fr": "Jesse Hopkins demande comment initialiser une recherche de homing GALIL, si une commande HMX doit être envoyée via SEND_STR_CMD, et si C9_HOMEALLOWED_CMD doit être Reverse pour sa séquence negative limit/index.",
-        "ja": "Jesse Hopkins さんは、GALIL のホーミング探索を開始する方法、SEND_STR_CMD 経由で HMX コマンドを送る必要があるか、また自身の負限界/インデックス手順で C9_HOMEALLOWED_CMD を Reverse にすべきかを尋ねています。",
-        "ko": "Jesse Hopkins는 GALIL 홈 검색을 시작하는 방법과 SEND_STR_CMD를 통해 HMX 명령을 보내야 하는지, 그리고 자신의 negative limit/index 순서에서 C9_HOMEALLOWED_CMD를 Reverse로 해야 하는지 질문했습니다.",
-        "ru": "Jesse Hopkins спрашивает, как инициализировать поиск домашнего положения GALIL, нужно ли отправлять команду HMX через SEND_STR_CMD и следует ли задать C9_HOMEALLOWED_CMD как Reverse для его последовательности negative limit/index.",
-        "zh": "Jesse Hopkins 询问如何启动 GALIL 回零搜索、是否必须通过 SEND_STR_CMD 发送 HMX 命令，以及针对其负限位/索引序列 C9_HOMEALLOWED_CMD 是否应设为 Reverse。"
-      },
-      "C9E266F5-B3EA-4126-B6C9-14037FEF1286@cars.uchicago.edu": {
-        "de": "Mark Rivers sagt, dass das Homing mit den Feldern HOMF oder HOMR im motor record gestartet wird und die Homing-Einstellungen auf dem galil_extras-Bildschirm erlaubte Richtungen, Limits/Home-Switch und die Index-Nutzung steuern.",
-        "en": "Mark Rivers says homing is started with the HOMF or HOMR fields in the motor record, with home settings on the galil_extras screen controlling allowed directions, limits/home switch, and index use.",
-        "fr": "Mark Rivers indique que le homing se lance avec les champs HOMF ou HOMR du motor record, les réglages de homing sur l’écran galil_extras contrôlant les directions autorisées, les limits/home switch et l’utilisation de l’index.",
-        "ja": "Mark Rivers さんは、ホーミングは motor record の HOMF または HOMR フィールドで開始し、galil_extras 画面のホーミング設定で許可方向、リミット/ホームスイッチ、インデックス使用を制御すると述べています。",
-        "ko": "Mark Rivers는 홈잉이 motor record의 HOMF 또는 HOMR 필드로 시작되며, galil_extras 화면의 홈 설정이 허용 방향, limit/home switch, index 사용을 제어한다고 말했습니다.",
-        "ru": "Mark Rivers говорит, что хомирование запускается полями HOMF или HOMR в motor record, а настройки хомирования на экране galil_extras управляют разрешёнными направлениями, limits/home switch и использованием index.",
-        "zh": "Mark Rivers 表示，回零由 motor record 中的 HOMF 或 HOMR 字段启动，galil_extras 屏幕上的回零设置控制允许方向、限位/回零开关以及是否使用索引。"
-      }
-    },
-    "model": "deepseek/deepseek-v4.1-flash:free",
-    "outcome": {
-      "de": "Mark Rivers beantwortete, wie das Homing gestartet wird, und bestätigte Reverse für C9_HOMEALLOWED_CMD; ein abgeschlossener Homing-Test wurde nicht berichtet.",
-      "en": "Mark Rivers answered how to start homing and confirmed Reverse for C9_HOMEALLOWED_CMD; no completed homing test was reported.",
-      "fr": "Mark Rivers a répondu sur la façon de lancer le homing et confirmé Reverse pour C9_HOMEALLOWED_CMD ; aucun test de homing terminé n’a été rapporté.",
-      "ja": "Mark Rivers さんがホーミングの開始方法に答え、C9_HOMEALLOWED_CMD は Reverse でよいと確認しましたが、完了したホーミング試験の報告はありません。",
-      "ko": "Mark Rivers가 홈잉 시작 방법을 답하고 C9_HOMEALLOWED_CMD에 Reverse가 맞다고 확인했지만, 완료된 홈잉 테스트 보고는 없습니다.",
-      "ru": "Mark Rivers ответил, как запускать хомирование, и подтвердил Reverse для C9_HOMEALLOWED_CMD; о завершённом тесте хомирования не сообщалось.",
-      "zh": "Mark Rivers 回答了如何启动回零，并确认 C9_HOMEALLOWED_CMD 应设为 Reverse；邮件中没有报告已完成的回零测试。"
-    },
-    "status": "answered",
-    "summary": {
-      "de": "Jesse Hopkins fragte, wie sich eine GALIL-Motor-Homing-Suche in EPICS initialisieren lässt, einschließlich ob ein HMX-Befehl über SEND_STR_CMD gesendet werden muss und welcher Wert für C9_HOMEALLOWED_CMD bei einer Negative-Limit/Index-Sequenz geeignet ist. Mark Rivers antwortete, dass das Homing mit den Feldern HOMF oder HOMR im motor record gestartet wird, die Homing-Einstellungen auf dem galil_extras-Bildschirm liegen, und bestätigte, dass Reverse für C9_HOMEALLOWED_CMD korrekt ist. Ein Bericht über einen abgeschlossenen Homing-Test ist nicht enthalten.",
-      "en": "Jesse Hopkins asked how to initialize a GALIL motor home search in EPICS, including whether an HMX command must be sent via SEND_STR_CMD and what C9_HOMEALLOWED_CMD should be for a negative-limit/index sequence. Mark Rivers replied that homing is started with the HOMF or HOMR fields in the motor record, with home settings on the galil_extras screen, and confirmed that Reverse is correct for C9_HOMEALLOWED_CMD. No report of a completed homing test is included.",
-      "fr": "Jesse Hopkins a demandé comment initialiser une recherche de homing d’un moteur GALIL dans EPICS, notamment s’il faut envoyer une commande HMX via SEND_STR_CMD et quelle valeur utiliser pour C9_HOMEALLOWED_CMD dans une séquence negative limit/index. Mark Rivers a répondu que le homing se lance avec les champs HOMF ou HOMR du motor record, que les réglages de homing se trouvent sur l’écran galil_extras, et il a confirmé que Reverse est correct pour C9_HOMEALLOWED_CMD. Aucun compte rendu de test de homing réussi n’est inclus.",
-      "ja": "Jesse Hopkins さんは、EPICS で GALIL モータのホーミング探索を開始する方法について、SEND_STR_CMD 経由で HMX コマンドを送る必要があるか、また負限界/インデックスを使う手順で C9_HOMEALLOWED_CMD を何にすべきかを尋ねました。Mark Rivers さんは、ホーミングは motor record の HOMF または HOMR フィールドで開始し、ホーミング設定は galil_extras 画面にあると答え、C9_HOMEALLOWED_CMD は Reverse で正しいと確認しました。ホーミング試験の完了報告は含まれていません。",
-      "ko": "Jesse Hopkins는 EPICS에서 GALIL 모터 홈 검색을 시작하는 방법과 SEND_STR_CMD를 통해 HMX 명령을 보내야 하는지, 그리고 negative limit/index 순서에서 C9_HOMEALLOWED_CMD를 무엇으로 설정해야 하는지 질문했습니다. Mark Rivers는 홈잉은 motor record의 HOMF 또는 HOMR 필드로 시작하며 홈 설정은 galil_extras 화면에 있다고 답했고, C9_HOMEALLOWED_CMD는 Reverse가 맞다고 확인했습니다. 홈잉 테스트 완료 보고는 포함되지 않았습니다.",
-      "ru": "Jesse Hopkins спросил, как инициализировать поиск домашнего положения двигателя GALIL в EPICS, включая необходимость отправки команды HMX через SEND_STR_CMD и какое значение C9_HOMEALLOWED_CMD выбрать для последовательности negative limit/index. Mark Rivers ответил, что хомирование запускается полями HOMF или HOMR в motor record, настройки хомирования находятся на экране galil_extras, и подтвердил, что для C9_HOMEALLOWED_CMD правильно указать Reverse. Отчёта о завершённом тесте хомирования в ветке нет.",
-      "zh": "Jesse Hopkins 询问如何在 EPICS 中启动 GALIL 电机回零搜索，包括是否必须通过 SEND_STR_CMD 发送 HMX 命令，以及针对负限位/索引序列应把 C9_HOMEALLOWED_CMD 设为什么。Mark Rivers 回复说，回零由 motor record 中的 HOMF 或 HOMR 字段启动，回零设置位于 galil_extras 屏幕，并确认 C9_HOMEALLOWED_CMD 设为 Reverse 是正确的。邮件中没有包含回零测试完成的结果报告。"
-    },
-    "summary_mt_languages": [
-      "ja",
-      "ko",
-      "fr",
-      "de",
-      "ru"
-    ],
-    "tags": [
-      "GALIL",
-      "motor record",
-      "homing",
-      "C9_HOMEALLOWED_CMD",
-      "EPICS"
-    ],
-    "title": {
-      "de": "GALIL-Motor-Homing?",
-      "en": "GALIL motor homing?",
-      "fr": "Homing des moteurs GALIL ?",
-      "ja": "GALIL モータのホーミング？",
-      "ko": "GALIL 모터 홈잉?",
-      "ru": "Хомирование двигателя GALIL?",
-      "zh": "GALIL 电机回零？"
     }
   }
 }

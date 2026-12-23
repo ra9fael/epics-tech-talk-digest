@@ -90,6 +90,19 @@
     ],
     "title": "GALIL motor homing?"
   },
+  "BN0PR10MB5222DBF34963D03399E35C039227A@BN0PR10MB5222.namprd10.prod.outlook.com": {
+    "author": "Jesse Hopkins via Tech-talk",
+    "category": "Question",
+    "date": "Wed, 23 Dec 2026 16:21:45 GMT",
+    "id": "BN0PR10MB5222DBF34963D03399E35C039227A@BN0PR10MB5222.namprd10.prod.outlook.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01132.php",
+    "new_content": "Hi Mark,\n\nI haven’t had a chance to test this until today. I’m pleased to report that it works as expected. I appreciate your clarifications on the values and how to start the homing sequence.\n\nAll the best.\n\n- Jesse",
+    "summary_no_ai": "Hi Mark,\n\nI haven’t had a chance to test this until today. I’m pleased to report that it works as expected.",
+    "tags": [
+      "Motor"
+    ],
+    "title": "Re: [Ext]Re: GALIL motor homing?"
+  },
   "BY5PR09MB5123822090D2DD6645DCF973AC5E2@BY5PR09MB5123.namprd09.prod.outlook.com": {
     "author": "Johnson, Andrew N. via Tech-talk",
     "category": "Discussion",
@@ -170,6 +183,19 @@
       "AI/ML"
     ],
     "title": "Survey - Challenges in AI/ML at Accelerators"
+  },
+  "DM4PR11MB655294FFFA161B160A4B6B149927A@DM4PR11MB6552.namprd11.prod.outlook.com": {
+    "author": "Mark Rivers via Tech-talk",
+    "category": "Question",
+    "date": "Wed, 23 Dec 2026 17:20:40 GMT",
+    "id": "DM4PR11MB655294FFFA161B160A4B6B149927A@DM4PR11MB6552.namprd11.prod.outlook.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01133.php",
+    "new_content": "Hi Jesse,\n\nThanks for letting me know. Your message is timely, since yesterday I started to write a document about homing with the Galil. I wanted to test all 8 combinations of\n\n- Home with limits or home switch\n\n- Home forward or home reverse\n\n- Enable/disable using the Index signal.\n\nI was able to test using the limit switches with no problem. But it is not successfully homing with the home switch, which is in the middle of travel for my stage. I am certain this was working previously. Did you test using a home switch, rather than limit switches?\n\nThis is the current state of my document:\n\nHoming Motors with the Galil Controllers\n\nMark Rivers\n\nDecember 22, 2026\n\nOverview\n\nThe default program that is installed into the Galil controllers by the EPICS driver supports a variety of homing methods. These are the EPICS PVs that control homing:\n\nDescription\n\nPV Name\n\nOPI screen\n\nHome speed\n\n$(P)$(M).HVEL\n\nmotorx_setup\n\nHome forward\n\n$(P)$(M).HOMF\n\nmotorx_all\n\nHome reverse\n\n$(P)$(M).HOMR\n\nmotorx_all\n\nHome allowed\n\n$(P)$(C)$(M)_HOME_ALLOWED_CMD\n\ngalil_motor_extras\n\nUse limits as home\n\n$(P)$(C)$(M)_ULAH_CMD\n\ngalil_motor_extras\n\nUse switch during home\n\n$(P)$(C)$(M)_USWITCH_CMD\n\ngalil_motor_extras\n\nUse index during home\n\n$(P)$(C)$(M)_UINDEX_CMD\n\ngalil_motor_extras\n\nJog after home\n\n$(P)$(C)$(M)_JAH_CMD\n\ngalil_motor_extras\n\nJog after home to user\n\n$(P)$(C)$(M)_JAHV_CMD\n\ngalil_motor_extras\n\nHome speed, home forward, and home reverse\n\n- These are in the motor record and work the same as many other controllers. For some controllers Home forward and Home reverse are equivalent, but for the Galil they do the homing in the opposite directions as their names suggest.\n\nHome allowed\n\n- The choices for this PV are None, Forward, Reverse, and Both. None means that homing is not allowed at all. Forward or Reverse mean that homing is only allowed in that direction. Both means that both Home forward and Home reverse are allowed.\n\nUse switch during home\n\n- If this is enabled, then the homing will use either the limit switch or a home switch, depending on the value of Use limits as home. If this is disabled, then homing is done immediately without moving the motor and simply sets the current position as home.\n\nUse limits as home\n\n- If this is enabled, then homing will use the limit switches. If this is disabled, then homing will use the home switch.\n\nUse index during home\n\n- If this is enabled, then homing will move to the next motor encoder index signal after homing on the limit switch or home switch. This increases the accuracy of the homing.\n\nJog after home\n\n- If this is enabled, then after homing on the switches it will move to the position specified by Jog after home to user.\n\nJog after home to user\n\n- If Jog after home is enabled, then this PV specifies the position to move to after homing. This value is in the user coordinate system.\n\nTest Example\n\nI tested the different homing methods using a Newport ILS50PP stage. This is a linear stepper motor stage with 50 mm travel. It has a shaft encoder and a home switch near the middle of travel. The tests were all done with Home allowed = Both. The home velocity was 10 mm/s. Before homing the stage was moved to the middle of travel (25 mm). After each homing operation I measured the distance to a limit switch by tweaking toward the switch in 10 micron steps. When using the limit switches to home I measured the distance to the limit switch that it homed with. When using the home switch, I measured the distance to the positive limit switch. I repeated this 3 times to estimate the precision.\n\nUse limits as home\n\nUse index during home\n\nHome direction\n\nDistance to limit\n\nYes\n\nNo\n\nReverse\n\n-0.093, -0.080, -0.096\n\nYes\n\nYes\n\nReverse\n\n-1.725, -1.731, -1.734\n\nYes\n\nNo\n\nForward\n\n0.092, 0.071, 0.090\n\nYes\n\nYes\n\nForward\n\n1.984, 1.980, 1.971\n\nNo\n\nNo\n\nReverse\n\nNo\n\nYes\n\nReverse\n\nNo\n\nNo\n\nForward\n\nNo\n\nYes\n\nForward\n\nMark\n\nFrom: Tech-talk <tech-talk-bounces at aps.anl.gov> on behalf of Jesse Hopkins via Tech-talk <tech-talk at aps.anl.gov>\n\nSent: Wednesday, December 23, 2026 10:21 AM\n\nCc: Tech-Talk EPICS <tech-talk at aps.anl.gov>\n\nSubject: Re: [Ext]Re: GALIL motor homing?\n\nHi Mark,\n\nI haven’t had a chance to test this until today. I’m pleased to report that it works as expected. I appreciate your clarifications on the values and how to start the homing sequence.\n\nAll the best.\n\n- Jesse",
+    "summary_no_ai": "Hi Jesse,\n\nThanks for letting me know. Your message is timely, since yesterday I started to write a document about homing with the Galil.",
+    "tags": [
+      "Motor"
+    ],
+    "title": "Re: [Ext]Re: GALIL motor homing?"
   },
   "DU0PR10MB932513C0A751B8364247F1EF974E2@DU0PR10MB9325.EURPRD10.PROD.OUTLOOK.COM": {
     "author": "Gabriel Fedel via Tech-talk",
