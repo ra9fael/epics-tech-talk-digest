@@ -76,6 +76,19 @@
     ],
     "title": "Re: GALIL motor homing?"
   },
+  "BN0PR10MB52220AB85389E9E47F6625509227A@BN0PR10MB5222.namprd10.prod.outlook.com": {
+    "author": "Jesse Hopkins via Tech-talk",
+    "category": "Question",
+    "date": "Wed, 23 Dec 2026 18:15:01 GMT",
+    "id": "BN0PR10MB52220AB85389E9E47F6625509227A@BN0PR10MB5222.namprd10.prod.outlook.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01134.php",
+    "new_content": "Hi Mark,\n\nI was using the limit as the home. In case it’s useful, the motors I’m setting this up for are stepper motors with Renishaw TONiC linear incremental encoders. These provide a reference mark that we use for homing. The homing procedure is a home to (negative) limit, then move to index (or what the TONiCs call reference). That worked well for me, and seems to be a mode you have working for your test stage as well.\n\nThe documentation looks good, I definitely found the existing homing documentation a little terse.\n\nAll the best.\n\n- Jesse",
+    "summary_no_ai": "Hi Mark,\n\nI was using the limit as the home. In case it’s useful, the motors I’m setting this up for are stepper motors with Renishaw TONiC linear incremental encoders.",
+    "tags": [
+      "Motor"
+    ],
+    "title": "Re: [Ext]Re: GALIL motor homing?"
+  },
   "BN0PR10MB52220B2450BF4153837157C692532@BN0PR10MB5222.namprd10.prod.outlook.com": {
     "author": "Jesse Hopkins via Tech-talk",
     "category": "Question",
@@ -171,6 +184,20 @@
     ],
     "title": "Phoebus Databrowser access via script"
   },
+  "CAOGo-dfPH1jeYiGen-ZBFuP3v_kYkL340vX-Ky119n10fb3bow@mail.gmail.com": {
+    "author": "Xiaoqiang Wang via Tech-talk",
+    "category": "Discussion",
+    "date": "Wed, 23 Dec 2026 20:20:01 GMT",
+    "id": "CAOGo-dfPH1jeYiGen-ZBFuP3v_kYkL340vX-Ky119n10fb3bow@mail.gmail.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01136.php",
+    "new_content": "Hi,\n\nYou guessed it: There is no way to make such a port without AI in 5 days.\n\nMEDM and its ADL file format are the common denominator across the various EPICS display managers, so preserving that compatibility is central. The port was developed incrementally against the original Motif source, which served as the behavioral and visual specification. Each widget was compared with legacy MEDM for geometry, defaults, interaction behavior, and edge cases, with parity mismatches fixed as they were found. GTK4 was a natural choice because both MEDM and GTK are written in C, allowing a direct, incremental port of the Motif/Xt code while preserving MEDM’s C architecture and build system.\n\nThe goal is 100% fidelity: no intentional behavioral or visual regressions. Where exact parity is not possible because of platform or toolkit differences, the original behavior is matched as closely as possible and the difference is documented.\n\nBut there are a few additions without breaking parity: * PVAccess support via pvxs, selectable at runtime with -pvBackend pva * In design mode * It shows smart guides while resizing and moving. * Unlimited Undo/Redo operations. * Polyline/Polygon vertex can be repositioned after creation.\n\nPortable builds are available for macOS arm64, Linux x86_64 (AppImage built on AlmaLinux 9), and Windows x64. https://urldefense.us/v3/__https://github.com/xiaoqiangwang/medm/releases/tag/v4.0.0__;!!G_uCfscf7eWS!fXzV6ZFVU5qMaqM3LlrHd6Xr_AlXNIJJxM_vCAfAQ6IPJe0PmF62zkd37Inc8yLVXSmnpuneIhqS-suJvJW7Qrb-h3bN$\n\nBest Xiaoqiang",
+    "summary_no_ai": "Hi,\n\nYou guessed it: There is no way to make such a port without AI in 5 days. MEDM and its ADL file format are the common denominator across the various EPICS display managers, so preserving that compatibility is central.",
+    "tags": [
+      "AreaDetector",
+      "PVA/CA"
+    ],
+    "title": "MEDM ported to GTK4"
+  },
   "CWXP265MB192572E2C911194CB51D31A6B0572@CWXP265MB1925.GBRP265.PROD.OUTLOOK.COM": {
     "author": "Ivan Finch - STFC UKRI via Tech-talk",
     "category": "Survey",
@@ -183,6 +210,19 @@
       "AI/ML"
     ],
     "title": "Survey - Challenges in AI/ML at Accelerators"
+  },
+  "DM4PR11MB6552266AD6F9EF52470D0AE09927A@DM4PR11MB6552.namprd11.prod.outlook.com": {
+    "author": "Mark Rivers via Tech-talk",
+    "category": "Question",
+    "date": "Wed, 23 Dec 2026 18:17:53 GMT",
+    "id": "DM4PR11MB6552266AD6F9EF52470D0AE09927A@DM4PR11MB6552.namprd11.prod.outlook.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01135.php",
+    "new_content": "Hi Jesse,\n\nI figured out the problem with homing on the home switch. I needed to change the Home switch type (HOMETYPE_CMD) from normally closed (NC) to normally open (NO). Once I did that then homing on the home switch also works fine. I'll complete the table in my document.\n\nMark\n\nFrom: Mark Rivers <rivers at cars.uchicago.edu>\n\nSent: Wednesday, December 23, 2026 11:20 AM\n\nTo: Jesse Hopkins <jhopkins1 at illinoistech.edu>\n\nCc: Tech-Talk EPICS <tech-talk at aps.anl.gov>\n\nSubject: Re: [Ext]Re: GALIL motor homing?\n\nHi Jesse,\n\nThanks for letting me know. Your message is timely, since yesterday I started to write a document about homing with the Galil. I wanted to test all 8 combinations of\n\n- Home with limits or home switch\n\n- Home forward or home reverse\n\n- Enable/disable using the Index signal.\n\nI was able to test using the limit switches with no problem. But it is not successfully homing with the home switch, which is in the middle of travel for my stage. I am certain this was working previously. Did you test using a home switch, rather than limit switches?\n\nThis is the current state of my document:\n\nHoming Motors with the Galil Controllers\n\nMark Rivers\n\nDecember 22, 2026\n\nOverview\n\nThe default program that is installed into the Galil controllers by the EPICS driver supports a variety of homing methods. These are the EPICS PVs that control homing:\n\nDescription\n\nPV Name\n\nOPI screen\n\nHome speed\n\n$(P)$(M).HVEL\n\nmotorx_setup\n\nHome forward\n\n$(P)$(M).HOMF\n\nmotorx_all\n\nHome reverse\n\n$(P)$(M).HOMR\n\nmotorx_all\n\nHome allowed\n\n$(P)$(C)$(M)_HOME_ALLOWED_CMD\n\ngalil_motor_extras\n\nUse limits as home\n\n$(P)$(C)$(M)_ULAH_CMD\n\ngalil_motor_extras\n\nUse switch during home\n\n$(P)$(C)$(M)_USWITCH_CMD\n\ngalil_motor_extras\n\nUse index during home\n\n$(P)$(C)$(M)_UINDEX_CMD\n\ngalil_motor_extras\n\nJog after home\n\n$(P)$(C)$(M)_JAH_CMD\n\ngalil_motor_extras\n\nJog after home to user\n\n$(P)$(C)$(M)_JAHV_CMD\n\ngalil_motor_extras\n\nHome speed, home forward, and home reverse\n\n- These are in the motor record and work the same as many other controllers. For some controllers Home forward and Home reverse are equivalent, but for the Galil they do the homing in the opposite directions as their names suggest.\n\nHome allowed\n\n- The choices for this PV are None, Forward, Reverse, and Both. None means that homing is not allowed at all. Forward or Reverse mean that homing is only allowed in that direction. Both means that both Home forward and Home reverse are allowed.\n\nUse switch during home\n\n- If this is enabled, then the homing will use either the limit switch or a home switch, depending on the value of Use limits as home. If this is disabled, then homing is done immediately without moving the motor and simply sets the current position as home.\n\nUse limits as home\n\n- If this is enabled, then homing will use the limit switches. If this is disabled, then homing will use the home switch.\n\nUse index during home\n\n- If this is enabled, then homing will move to the next motor encoder index signal after homing on the limit switch or home switch. This increases the accuracy of the homing.\n\nJog after home\n\n- If this is enabled, then after homing on the switches it will move to the position specified by Jog after home to user.\n\nJog after home to user\n\n- If Jog after home is enabled, then this PV specifies the position to move to after homing. This value is in the user coordinate system.\n\nTest Example\n\nI tested the different homing methods using a Newport ILS50PP stage. This is a linear stepper motor stage with 50 mm travel. It has a shaft encoder and a home switch near the middle of travel. The tests were all done with Home allowed = Both. The home velocity was 10 mm/s. Before homing the stage was moved to the middle of travel (25 mm). After each homing operation I measured the distance to a limit switch by tweaking toward the switch in 10 micron steps. When using the limit switches to home I measured the distance to the limit switch that it homed with. When using the home switch, I measured the distance to the positive limit switch. I repeated this 3 times to estimate the precision.\n\nUse limits as home\n\nUse index during home\n\nHome direction\n\nDistance to limit\n\nYes\n\nNo\n\nReverse\n\n-0.093, -0.080, -0.096\n\nYes\n\nYes\n\nReverse\n\n-1.725, -1.731, -1.734\n\nYes\n\nNo\n\nForward\n\n0.092, 0.071, 0.090\n\nYes\n\nYes\n\nForward\n\n1.984, 1.980, 1.971\n\nNo\n\nNo\n\nReverse\n\nNo\n\nYes\n\nReverse\n\nNo\n\nNo\n\nForward\n\nNo\n\nYes\n\nForward\n\nMark\n\nFrom: Tech-talk <tech-talk-bounces at aps.anl.gov> on behalf of Jesse Hopkins via Tech-talk <tech-talk at aps.anl.gov>\n\nSent: Wednesday, December 23, 2026 10:21 AM\n\nCc: Tech-Talk EPICS <tech-talk at aps.anl.gov>\n\nSubject: Re: [Ext]Re: GALIL motor homing?\n\nHi Mark,\n\nI haven’t had a chance to test this until today. I’m pleased to report that it works as expected. I appreciate your clarifications on the values and how to start the homing sequence.\n\nAll the best.\n\n- Jesse",
+    "summary_no_ai": "Hi Jesse,\n\nI figured out the problem with homing on the home switch. I needed to change the Home switch type (HOMETYPE_CMD) from normally closed (NC) to normally open (NO).",
+    "tags": [
+      "Motor"
+    ],
+    "title": "Re: [Ext]Re: GALIL motor homing?"
   },
   "DM4PR11MB655294FFFA161B160A4B6B149927A@DM4PR11MB6552.namprd11.prod.outlook.com": {
     "author": "Mark Rivers via Tech-talk",
