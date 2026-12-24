@@ -237,65 +237,6 @@
       "zh": "测试"
     }
   },
-  "44d105781585bcb2f9f4294f8a28c43e5281e7da2925e7194b33b7f4992bb6ab": {
-    "category": "Announcement",
-    "generated_at": "2026-12-23T21:11:00.809516+00:00",
-    "message_summaries": {
-      "CAOGo-dfPH1jeYiGen-ZBFuP3v_kYkL340vX-Ky119n10fb3bow@mail.gmail.com": {
-        "de": "Kündigt die GTK4-Portierung von MEDM, die auf Parität ausgerichtete Entwicklung, PVAccess- und Designmodus-Ergänzungen sowie portable v4.0.0-Builds an.",
-        "en": "Announces the GTK4 port of MEDM, its parity-focused development, PVAccess and design-mode additions, and portable v4.0.0 builds.",
-        "fr": "Annonce le portage de MEDM sur GTK4, son développement axé sur la parité, les ajouts PVAccess et mode conception, ainsi que les builds portables v4.0.0.",
-        "ja": "MEDM の GTK4 移植、忠実度重視の開発、PVAccess とデザインモードの追加機能、および v4.0.0 のポータブルビルドを発表しています。",
-        "ko": "MEDM의 GTK4 포팅, 충실도 중심 개발, PVAccess 및 디자인 모드 추가 기능, v4.0.0 포터블 빌드를 발표합니다.",
-        "ru": "Объявляет о портировании MEDM на GTK4, разработке с упором на соответствие, добавлениях PVAccess и режима проектирования, а также портативных сборках v4.0.0.",
-        "zh": "宣布 MEDM 的 GTK4 移植、以保真度为目标的开发、PVAccess 和设计模式新增功能，以及 v4.0.0 可移植构建版本。"
-      }
-    },
-    "model": "deepseek/deepseek-v4.1-flash:free",
-    "outcome": {
-      "de": "Die GTK4-Portierung und portable v4.0.0-Builds wurden angekündigt; ein weiteres Ergebnis oder eine Diskussionsschlussfolgerung wird nicht genannt.",
-      "en": "The GTK4 port and portable v4.0.0 builds were announced; no further outcome or discussion conclusion is stated.",
-      "fr": "Le portage GTK4 et les builds portables v4.0.0 ont été annoncés ; aucun autre résultat ni conclusion de discussion n’est indiqué.",
-      "ja": "GTK4 移植と v4.0.0 のポータブルビルドが発表されましたが、それ以上の結果や議論の結論は示されていません。",
-      "ko": "GTK4 포팅과 v4.0.0 포터블 빌드가 발표되었으며, 추가 결과나 논의 결론은 언급되지 않았습니다.",
-      "ru": "Объявлены портирование на GTK4 и портативные сборки v4.0.0; дальнейшие результаты или выводы обсуждения не указаны.",
-      "zh": "已宣布 GTK4 移植和 v4.0.0 可移植构建版本；未说明进一步结果或讨论结论。"
-    },
-    "provider": "sandbase",
-    "status": "announced",
-    "summary": {
-      "de": "Xiaoqiang Wang kündigte eine GTK4-Portierung von MEDM an, die schrittweise anhand des ursprünglichen Motif-Quellcodes entwickelt wurde, mit dem Ziel einer 100-prozentigen verhaltens- und darstellungsbezogenen Übereinstimmung und dokumentierten Unterschieden, wo exakte Parität nicht möglich ist. Die Portierung ergänzt PVAccess-Unterstützung über pvxs, zur Laufzeit mit -pvBackend pva auswählbar, sowie Designmodus-Funktionen wie intelligente Hilfslinien, unbegrenztes Undo/Redo und verschiebbare Polyline-/Polygon-Eckpunkte. Portable Builds für macOS arm64, Linux x86_64 (AppImage, gebaut auf AlmaLinux 9) und Windows x64 sind im GitHub-Release v4.0.0 verfügbar.",
-      "en": "Xiaoqiang Wang announced a GTK4 port of MEDM, developed incrementally against the original Motif source with the goal of 100% behavioral and visual fidelity and documented differences where exact parity is not possible. The port adds runtime-selectable PVAccess via pvxs (-pvBackend pva) and design-mode features such as smart guides, unlimited undo/redo, and editable polyline/polygon vertices. Portable builds are available for macOS arm64, Linux x86_64 (AppImage built on AlmaLinux 9), and Windows x64 at the v4.0.0 GitHub release.",
-      "fr": "Xiaoqiang Wang a annoncé le portage de MEDM sur GTK4, développé progressivement à partir du code source Motif d’origine avec pour objectif une fidélité comportementale et visuelle de 100 %, les différences étant documentées lorsqu’une parité exacte n’est pas possible. Le portage ajoute la prise en charge de PVAccess via pvxs, sélectionnable à l’exécution avec -pvBackend pva, ainsi que des fonctions en mode conception comme les guides intelligents, l’annulation/rétablissement illimités et le repositionnement des sommets de polylignes/polygones. Des builds portables sont disponibles pour macOS arm64, Linux x86_64 (AppImage construit sur AlmaLinux 9) et Windows x64 dans la version GitHub v4.0.0.",
-      "ja": "Xiaoqiang Wang 氏は、MEDM の GTK4 への移植を発表しました。移植は元の Motif ソースを参照して段階的に進められ、100% の動作・視覚的忠実度を目標とし、完全な一致が不可能な場合は差異を文書化しています。この移植では、-pvBackend pva で実行時に選択できる pvxs による PVAccess サポートや、デザインモードでのスマートガイド、無制限の Undo/Redo、多角形/ポリラインの頂点再配置などが追加されています。macOS arm64、Linux x86_64（AlmaLinux 9 でビルドされた AppImage）、Windows x64 向けのポータブルビルドが GitHub の v4.0.0 リリースで提供されています。",
-      "ko": "Xiaoqiang Wang은 MEDM의 GTK4 포팅을 발표했습니다. 이 포팅은 원본 Motif 소스를 기준으로 점진적으로 개발되었으며, 100% 동작 및 시각적 충실도를 목표로 하고 정확한 동일성이 불가능한 경우 차이를 문서화합니다. 또한 -pvBackend pva로 런타임 선택 가능한 pvxs 기반 PVAccess 지원과 디자인 모드의 스마트 가이드, 무제한 실행 취소/다시 실행, 재배치 가능한 폴리라인/폴리곤 꼭짓점 등의 기능이 추가되었습니다. macOS arm64, Linux x86_64(AlmaLinux 9에서 빌드된 AppImage), Windows x64용 포터블 빌드가 GitHub v4.0.0 릴리스에서 제공됩니다.",
-      "ru": "Xiaoqiang Wang объявил о портировании MEDM на GTK4; порт разрабатывался поэтапно на основе исходного кода Motif с целью 100% поведенческого и визуального соответствия, а различия документируются там, где точное совпадение невозможно. Порт добавляет поддержку PVAccess через pvxs с выбором во время выполнения параметром -pvBackend pva, а также функции режима проектирования: умные направляющие, неограниченные Undo/Redo и перемещение вершин полилиний/полигонов. Портативные сборки для macOS arm64, Linux x86_64 (AppImage, собранный на AlmaLinux 9) и Windows x64 доступны в релизе GitHub v4.0.0.",
-      "zh": "Xiaoqiang Wang 宣布 MEDM 已移植到 GTK4；该移植以原始 Motif 源码为参照逐步开发，目标是实现 100% 的行为和视觉保真度，并在无法完全一致时记录差异。该移植新增了可通过 -pvBackend pva 在运行时选择的 pvxs PVAccess 支持，以及设计模式下的智能参考线、无限撤销/重做和可重新定位的多段线/多边形顶点等功能。macOS arm64、Linux x86_64（基于 AlmaLinux 9 构建的 AppImage）和 Windows x64 的可移植构建版本已在 GitHub v4.0.0 发布中提供。"
-    },
-    "summary_mt_languages": [
-      "ja",
-      "ko",
-      "fr",
-      "de",
-      "ru"
-    ],
-    "tags": [
-      "MEDM",
-      "GTK4",
-      "PVAccess",
-      "pvxs",
-      "release"
-    ],
-    "title": {
-      "de": "MEDM auf GTK4 portiert",
-      "en": "MEDM ported to GTK4",
-      "fr": "MEDM porté sur GTK4",
-      "ja": "MEDM が GTK4 に移植されました",
-      "ko": "MEDM이 GTK4로 포팅됨",
-      "ru": "MEDM портирован на GTK4",
-      "zh": "MEDM 已移植到 GTK4"
-    }
-  },
   "46b6da44884a1e5a802ef2183a3b5cc81358c7c7ab5c2b847daa31c4b9b3c78e": {
     "category": "Release",
     "generated_at": "2026-12-16T09:21:22.307536+00:00",
@@ -357,94 +298,103 @@
       "zh": "SNC/Sequencer 2.2.10 发布"
     }
   },
-  "4f39cb076c63f31161272081851d47a1b07e2b2f695e58a87f248ccb02da0c6b": {
+  "4ef811bb30027b312bb4f35dfc148cc2eb2a90bad0f9b0c238181d53a266a9fc": {
     "category": "Discussion",
-    "generated_at": "2026-12-23T21:19:11.700911+00:00",
+    "generated_at": "2026-12-24T02:33:21.264469+00:00",
     "message_summaries": {
+      "3b5da1ae-5104-4080-8e75-11b501dd0bfe@tpg.com.au": {
+        "de": "Mark Clift erklärte, dass der Modus 'Use switch during home = No' für drehbare Stufen ohne Schalter gedacht ist und schlug vor, die Anleitung in die motorapp/Galil Dokumentation zu integrieren.",
+        "en": "Mark Clift clarified that the 'Use switch during home = No' mode is for rotary stages without switches and suggested merging the guide into the motorapp/Galil documentation.",
+        "fr": "Mark Clift a précisé que le mode 'Use switch during home = No' est destiné aux étapes rotatives sans interrupteur et a suggéré d'intégrer le guide dans la documentation motorapp/Galil.",
+        "ja": "Mark Clift は 'Use switch during home = No' モードがスイッチのない回転ステージ向けであること、そして指南を motorapp/Galil 文書に統合することを提案した。",
+        "ko": "Mark Clift 은 'Use switch during home = No' 모드가 스위치 없는 회전 단계용이라고 설명하고, 지침을 motorapp/Galil 문서에 통합하라고 제안했다.",
+        "ru": "Mark Clift пояснил, что режим 'Use switch during home = No' предназначен для вращающих стадий без переключателя и предложил интегрировать руководство в документацию motorapp/Galil.",
+        "zh": "Mark Clift 解释了 'Use switch during home = No' 模式是用于没有开关的旋转阶段，并建议将指南合并到 motorapp/Galil 文档中。"
+      },
       "69521581-DEA4-49A7-8BBE-D3FAB5AE5064@cars.uchicago.edu": {
-        "de": "Mark bestätigt, dass C9_HOMEALLOWED_CMD auf Reverse gesetzt werden muss.",
-        "en": "Mark confirms that C9_HOMEALLOWED_CMD should be set to Reverse for the described procedure.",
-        "fr": "Mark confirme que C9_HOMEALLOWED_CMD doit être réglé sur Reverse pour la procédure décrite.",
-        "ja": "Mark は C9_HOMEALLOWED_CMD を Reverse にすべきだと確認した。",
-        "ko": "Mark 은 C9_HOMEALLOWED_CMD 를 Reverse 로 설정해야 한다고 확인했다.",
-        "ru": "Mark подтверждает, что C9_HOMEALLOWED_CMD должно быть установлено в Reverse.",
-        "zh": "Mark 确认 C9_HOMEALLOWED_CMD 应设置为 Reverse 以配合所述的操作。"
+        "de": "Mark bestätigte, dass die Einstellung von C9_HOMEALLOWED_CMD auf Reverse korrekt ist, um die Homing-Sequenz zum negativen Limit zu starten.",
+        "en": "Mark confirmed that setting C9_HOMEALLOWED_CMD to Reverse is correct for starting the homing sequence toward the negative limit.",
+        "fr": "Mark a confirmé que la mise en place de C9_HOMEALLOWED_CMD sur Reverse est correcte pour démarrer la séquence d'homé vers la limite négative.",
+        "ja": "Mark は C9_HOMEALLOWED_CMD を Reverse に設定することで、負極限へ向かってホームシーケンスを開始できることが正しいと確認した。",
+        "ko": "Mark 은 C9_HOMEALLOWED_CMD 를 Reverse 로 설정하면 음의 제한 방향으로 홈 시퀀스를 시작할 수 있다는 점을 확인했다.",
+        "ru": "Mark подтвердил, что установка C9_HOMEALLOWED_CMD в Reverse корректна для запуска последовательности home к отрицательному лимиту.",
+        "zh": "Mark 确认将 C9_HOMEALLOWED_CMD 设置为 Reverse 是正确的，用于向负极限启动归零序列。"
       },
       "BN0PR10MB52220AB85389E9E47F6625509227A@BN0PR10MB5222.namprd10.prod.outlook.com": {
-        "de": "Jesse erklärt, dass er Limit­schalter mit Schrittmotoren und Renishaw TONiC‑Encodern verwendet hat und die Methode funktioniert.",
-        "en": "Jesse explains he used limit switches with stepper motors and Renishaw TONiC encoders, confirming the method works.",
-        "fr": "Jesse explique qu'il a utilisé des interrupteurs de limite avec des moteurs pas à pas et des encodeurs Renishaw TONiC, confirmant que la méthode fonctionne.",
-        "ja": "Jesse はステップモータと Renishaw TONiC エンコーダーと限位スイッチを使用して方法が機能することを確認した。",
-        "ko": "Jesse 는 제한 스위치와 스텝 모터와 Renishaw TONiC 인코더를 사용해 방법이 동작한다는 점을 확인했다.",
-        "ru": "Jesse объясняет, что использовал ограничительные выключатели с шаговыми двигателями и кодировками Renishaw TONiC, подтверждая, что метод работает.",
-        "zh": "Jesse 说明使用限位开关与步进电机和 Renishaw TONiC 编码器，确认该方法可行。"
+        "de": "Jesse sagte, dass er Limit-Schalter als Home für Schrittmotoren mit Renishaw TONiC linearen inkrementalen Encodern nutzte und die Prozedur einwandfrei funktionierte.",
+        "en": "Jesse said he used limit switches as home for stepper motors equipped with Renishaw TONiC linear encoders, and the procedure worked well.",
+        "fr": "Jesse a indiqué qu'il utilisait des interrupteurs de limite comme home pour des moteurs pas à pas équipés d'encoders linéaires incrémentaux Renishaw TONiC, et que la procédure fonctionnait bien.",
+        "ja": "Jesse はステップロータモータに Renishaw TONiC 線形増分エンコーダを装備し、限界スイッチをホームとして使用して手順がうまくいったと述べた。",
+        "ko": "Jesse 는 스텝 모터에 Renishaw TONiC 선형 증분 인코더를 장착하고 제한 스위치를 홈으로 사용해 절차가 원활히 진행되었다고 말했다.",
+        "ru": "Jesse сказал, что использовал ограничители как home для шаговых двигателей с Renishaw TONiC линейными инкрементальными энкодерами, и процедура прошла успешно.",
+        "zh": "Jesse 表示他使用限位开关作为步进电机的归零，配合 Renishaw TONiC 线性增量编码器，过程运行顺利。"
       },
       "BN0PR10MB52220B2450BF4153837157C692532@BN0PR10MB5222.namprd10.prod.outlook.com": {
-        "de": "Jesse fragt, wie man eine GALIL‑Motor‑Homing‑Suche startet und welchen Wert für C9_HOMEALLOWED_CMD setzen sollte.",
-        "en": "Jesse asks how to initialize a GALIL motor home search and which PV to set for C9_HOMEALLOWED_CMD.",
-        "fr": "Jesse demande comment initialiser la recherche homing du moteur GALIL et quel paramètre C9_HOMEALLOWED_CMD doit être défini.",
-        "ja": "Jesse が GALIL モータのホーム開始方法と C9_HOMEALLOWED_CMD の設定値について質問した。",
-        "ko": "Jesse 가 GALIL 모터 홈 시작 방법을 초기화하고 C9_HOMEALLOWED_CMD 값을 어떻게 설정해야 하는지 물었다。",
-        "ru": "Jesse спрашивает, как инициировать поиск домашнего положения двигателя GALIL и какой параметр C9_HOMEALLOWED_CMD задать.",
-        "zh": "Jesse 询问如何初始化 GALIL 电机归零并询问 C9_HOMEALLOWED_CMD 的设置值。"
+        "de": "Jesse fragte, wie man das GALIL-Motor-Homing initialisiert und welche Befehlszeile für die Homing-Suche zu verwenden ist.",
+        "en": "Jesse asked how to initialize GALIL motor homing and which command to use for the home search.",
+        "fr": "Jesse a demandé comment initialiser le home du moteur GALIL et quelle commande utiliser pour lancer la recherche de home.",
+        "ja": "Jesse が GALIL モータのホームをどのように初期化し、どのコマンドでホーム検索を開始すべきか質問した。",
+        "ko": "Jesse 가 GALIL 모터 홈링을 초기화하고 홈 검색을 시작하기 위해 어떤 명령을 사용해야 하는지 물었다.",
+        "ru": "Jesse спросил, как инициализировать home двигателя GALIL и какую команду использовать для запуска поиска home.",
+        "zh": "Jesse 询问如何初始化 GALIL 电机归零并需要哪条指令来启动归零搜索。"
       },
       "BN0PR10MB5222DBF34963D03399E35C039227A@BN0PR10MB5222.namprd10.prod.outlook.com": {
-        "de": "Jesse berichtet, dass die vorgeschlagene Konfiguration nach dem Test wie erwartet funktioniert.",
-        "en": "Jesse reports that the suggested configuration works as expected after testing.",
-        "fr": "Jesse signale que la configuration proposée fonctionne comme prévu après les tests.",
-        "ja": "Jesse はテスト後にその設定が期待通りに動作することを報告した。",
-        "ko": "Jesse 는 테스트 후에 해당 설정이 예상대로 동작한다고 보고했다.",
-        "ru": "Jesse сообщает, что предложенная конфигурация после тестирования работает как ожидаемое.",
-        "zh": "Jesse 报告在测试后该配置按预期工作。"
+        "de": "Jesse berichtete, dass nach den Tests das Homing wie erwartet funktioniert.",
+        "en": "Jesse reported that after testing the configuration, the homing procedure works as expected.",
+        "fr": "Jesse a indiqué que, après les tests, la procédure de home fonctionne comme prévu.",
+        "ja": "Jesse は設定をテストした結果、期待通りにホーム手順が機能することを報告した。",
+        "ko": "Jesse 는 설정을 테스트한 결과, 기대대로 홈 절차가 정상적으로 작동한다는 점을 보고했다.",
+        "ru": "Jesse сообщил, что после тестов процедура home работает как ожидалось.",
+        "zh": "Jesse 报告在测试配置后，归零过程如预期般工作。"
       },
       "C9E266F5-B3EA-4126-B6C9-14037FEF1286@cars.uchicago.edu": {
-        "de": "Mark erklärt, dass das Homing über die Felder HOMF und HOMR erfolgt und das galil_extras‑Screen die zulässigen Richtungen sowie die Home‑Einstellungen steuert.",
-        "en": "Mark explains that homing is performed via the HOMF and HOMR fields and that the galil_extras screen controls allowed directions and home settings.",
-        "fr": "Mark explique que le home est effectué via les champs HOMF et HOMR, et que l'écran galil_extras permet de contrôler les directions autorisées et les paramètres de home.",
-        "ja": "Mark は HOMF と HOMR フィールドでホームを実行し、galil_extras 画面で許可方向とホーム設定を制御できることを説明した。",
-        "ko": "Mark 은 HOMF 와 HOMR 필드를 통해 홈 작업을 수행하고 galil_extras 화면으로 허용 방향과 홈 설정을 제어할 수 있음을 설명했다.",
-        "ru": "Mark объясняет, что homing выполняется через поля HOMF и HOMR, а экран galil_extras управляет разрешенными направлениями и настройками home.",
-        "zh": "Mark 解释了通过 HOMF 和 HOMR 字段进行归零，并且 galil_extras 界面用于控制允许方向和归零设置。"
+        "de": "Mark erklärte, dass das Homing des Motors über die Felder HOMF/HOMR erfolgt und das galil_extras‑Screen die zulässigen Richtungen sowie den Schalterbedarf steuert.",
+        "en": "Mark explained that motor homing is performed via the HOMF/HOMR fields and that the galil_extras screen controls the allowed directions and switch usage.",
+        "fr": "Mark a indiqué que le home du moteur s'effectue via les champs HOMF/HOMR et que l'écran galil_extras permet de contrôler les directions autorisées et l'utilisation du commutateur.",
+        "ja": "Mark はモータのホームが HOMF/HOMR フィールドで行われ、galil_extras 画面で許可方向とスイッチの使用を制御できることを説明した。",
+        "ko": "Mark 은 모터 홈이 HOMF/HOMR 필드에서 수행되며, galil_extras 화면으로 허용 방향과 스위치 사용을 제어할 수 있음을 설명했다.",
+        "ru": "Mark объяснил, что home двигателя выполняется через поля HOMF/HOMR, а экран galil_extras управляет разрешенными направлениями и использованием переключателя.",
+        "zh": "Mark 说明电机归零通过 HOMF/HOMR 字段进行，galil_extras 界面用于控制允许方向和开关使用。"
       },
       "DM4PR11MB6552266AD6F9EF52470D0AE09927A@DM4PR11MB6552.namprd11.prod.outlook.com": {
-        "de": "Mark offenbart, dass das Ändern des Home‑Switch‑Typs von normalerweise geschlossen auf normalerweise offen das Homing‑Problem mit dem Home‑Switch gelöst hat.",
-        "en": "Mark reveals that changing the home switch type from normally closed to normally open resolved the home switch homing issue.",
-        "fr": "Mark révèle que le changement du type de home switch de normalement fermé à normalement ouvert a résolu le problème d'homing du home switch.",
-        "ja": "Mark は home スイッチのタイプを normally closed から normally open に変更したことで home スイッチのホーム問題が解決したと明らかにした。",
-        "ko": "Mark 은 home 스위치를 normally closed에서 normally open 로 변경하면 home 스위치 홈 문제점이 해결된다고 밝혔다.",
-        "ru": "Mark раскрывает, что изменение типа home switch с normally closed на normally open решило проблему homing с home switch.",
-        "zh": "Mark 表示将 home switch 类型从 normally closed 改为 normally open 后，home switch 归零问题得以解决。"
+        "de": "Mark stellte fest, dass das Ändern des Home-Schalters vom normal geschlossenen auf normal geöffneten Schaltwerk einen erfolgreichen Home mit dem Home-Schalter ermöglichte.",
+        "en": "Mark discovered that changing the home switch type from normally closed to normally open enabled successful homing with the home switch.",
+        "fr": "Mark a découvert que le changement du type de commutateur home de normalement fermé à normalement ouvert permettait un home réussi avec le commutateur home.",
+        "ja": "Mark は home スイッチのタイプを常閉から常開に変更したことで、home スイッチでの成功したホームが可能になったと確認した。",
+        "ko": "Mark 은 home 스위치를 상시 개방(NO)으로 변경하면 home 스위치로 성공적인 홈링이 가능해졌다고 확인했다.",
+        "ru": "Mark обнаружил, что изменение типа датчика home с обычно закрытого на обычно открытый позволило успешно выполнить home с этим датчиком.",
+        "zh": "Mark 发现将 home 开关类型从常闭改为常开后，home 开关即可实现成功归零。"
       },
       "DM4PR11MB655294FFFA161B160A4B6B149927A@DM4PR11MB6552.namprd11.prod.outlook.com": {
-        "de": "Mark beschreibt das Testen aller 8 Homing‑Kombinationen, stellt fest, dass die Limit‑Schalter funktionieren, das Home‑Switch jedoch nicht, und fragt, ob Jesse das Home‑Switch getestet hat.",
-        "en": "Mark describes testing all 8 homing combinations, notes that limit switches work but home switch does not, and asks if Jesse tested home switch.",
-        "fr": "Mark décrit avoir testé les 8 combinaisons de homing, indique que les interrupteurs de limite fonctionnent mais le home switch ne fonctionne pas, et demande si Jesse a testé le home switch.",
-        "ja": "Mark は 8 通りのホーム組み合わせをテストし、限位スイッチは問題ないが home スイッチはうまく動作しないことを指摘し、Jesse が home スイッチを使用したか質問した。",
-        "ko": "Mark 는 8가지 홈 조합을 테스트했으며, 제한 스위치는 정상 작동하지만 home 스위치는 작동하지 않는다고 지적하고 Jesse 가 home 스위치를 사용했는지 물었다.",
-        "ru": "Mark описывает тестирование всех 8 комбинаций homing, указывает, что ограничительные выключатели работают, но home‑выключатель не работает, и спрашивает, тестировал ли Jesse home‑switch.",
-        "zh": "Mark 描述测试了 8 种归零组合，指出限位开关可用但 home switch 不可用，并询问 Jesse 是否使用了 home switch。"
+        "de": "Mark erwähnte, dass er ein Dokument über das Homing mit Galil erstellt und verschiedene Kombinationen von Grenzen, Schaltern, Vorwärts/Rückwärts sowie Indexnutzung getestet hatte.",
+        "en": "Mark mentioned he was drafting a document on Galil homing and had tested various combinations of limit/home switch, forward/reverse, and index usage.",
+        "fr": "Mark a indiqué qu'il rédigeait un document sur le home avec le Galil et avait testé diverses combinaisons de limites, interrupteurs, sens avant/arrière et utilisation de l'index.",
+        "ja": "Mark は GALIL のホームに関する文書を作成中で、限界/スイッチ、前進/後退、インデックス有効/無効などの様々な組み合わせを試験したと述べた。",
+        "ko": "Mark 은 GALIL 홈에 대한 문서를 작성 중이며, 한계/스위치, 전진/후진, 인덱스 사용/미사용 등 여러 조합을 테스트했다고 언급했다.",
+        "ru": "Mark указал, что он пишет документ о home с Galil и тестировал различные комбинации границ, переключателей, направлений и использования индекса.",
+        "zh": "Mark 表示他正在编写关于 GALIL 归零的文档，并测试了限位/开关、正向/反向以及启用/禁用索引等多种组合。"
       }
     },
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
     "outcome": {
-      "de": "Die Homing‑Prozedur funktioniert, wenn C9_HOMEALLOWED_CMD auf Reverse gesetzt ist und der Home‑Switch‑Typ auf normalerweise offen geändert wird.",
-      "en": "The homing procedure works when C9_HOMEALLOWED_CMD is set to Reverse and the home switch type is changed to normally open.",
-      "fr": "La procédure d'homing fonctionne lorsque C9_HOMEALLOWED_CMD est réglé sur Reverse et que le type de home switch est changé en normalement ouvert.",
-      "ja": "C9_HOMEALLOWED_CMD を Reverse に設定し、home スイッチのタイプを normally open に変更すると、ホーム操作が成功する。",
-      "ko": "C9_HOMEALLOWED_CMD 를 Reverse 로 설정하고 home 스위치를 normally open 로 변경하면 홈 동작이 성공합니다.",
-      "ru": "Процедура homing работает, если C9_HOMEALLOWED_CMD установлен в Reverse и тип home switch изменён на normally open.",
-      "zh": "当 C9_HOMEALLOWED_CMD 设置为 Reverse 且 home switch 类型改为 normally open 时，归零过程可行。"
+      "de": "Das Problem wurde gelöst, nachdem der Home-Schalter auf normal geöffnet umgestellt wurde.",
+      "en": "The homing issue was resolved after changing the home switch type to normally open.",
+      "fr": "Le problème a été résolu après avoir changé le commutateur home en normalement ouvert.",
+      "ja": "ホームスイッチのタイプを常開に変更したことで問題が解決した。",
+      "ko": "home 스위치를 상시 개방으로 변경해 문제가 해결되었다.",
+      "ru": "Проблема была решена после изменения типа датчика home на обычно открытый.",
+      "zh": "问题在将 home 开关类型改为常开后得到解决。"
     },
     "provider": "openrouter/nemotron-3-nano-omni",
     "status": "answered",
     "summary": {
-      "de": "Jesse fragt, wie man eine GALIL‑Motor‑Homing‑Suche startet und welchen Wert für C9_HOMEALLOWED_CMD setzen sollte; Mark bestätigt, dass es Reverse sein muss, und später berichtet, dass die Methode nach Änderung des Home‑Switch‑Typs funktioniert.",
-      "en": "Jesse asks how to initialize a GALIL motor home search and which PV to set for C9_HOMEALLOWED_CMD. Mark confirms the command should be Reverse, and later reports that the method works after adjusting the home switch type.",
-      "fr": "Jesse demande comment initialiser la recherche homing du moteur GALIL et quel paramètre C9_HOMEALLOWED_CMD doit être défini ; Mark confirme que la valeur doit être Reverse, et plus tard signale que la méthode fonctionne après avoir changé le type de home switch.",
-      "ja": "Jesse が GALIL モータのホーム開始方法と C9_HOMEALLOWED_CMD の設定値について質問した。Mark は Reverse にすべきだと確認した。後にホームスイッチのタイプを変更した後に方法が動作することを報告した。",
-      "ko": "Jesse 가 GALIL 모터 홈 시작 방법을 초기화하고 C9_HOMEALLOWED_CMD 값을 어떻게 설정해야 하는지 물었다. Mark 은 Reverse 로 설정해야 한다고 확인했으며, 이후 홈 스위치 유형을 바꾸어 방법이 동작한다는 점을 보고했다.",
-      "ru": "Jesse спрашивает, как инициировать поиск домашнего положения двигателя GALIL и какой параметр C9_HOMEALLOWED_CMD задать; Mark подтверждает, что значение должно быть Reverse, и позже сообщает, что метод работает после изменения типа home switch.",
-      "zh": "Jesse 询问如何初始化 GALIL 电机归零并询问 C9_HOMEALLOWED_CMD 的设置值；Mark 确认应设为 Reverse，随后报告在调整 home switch 类型后该方法可行。"
+      "de": "Jesse fragte, wie man das GALIL-Motor-Homing initialisiert und welche Befehlszeile für die Homing-Suche zu verwenden ist. Mark erklärte die relevanten PVs und bestätigte, dass die Einstellung von C9_HOMEALLOWED_CMD auf Reverse korrekt ist, um die Homing-Sequenz zum negativen Limit zu starten. Nach den Tests bestätigte Jesse, dass das Verfahren wie erwartet funktioniert, und Mark wies darauf hin, dass der Home-Schalter auf normally open umgestellt werden muss.",
+      "en": "Jesse asked how to initialize GALIL motor homing and which command to use for the home search. Mark explained the relevant PVs and confirmed that setting C9_HOMEALLOWED_CMD to Reverse is correct. After testing, Jesse confirmed the procedure works, and Mark later identified that the home switch needed to be configured as normally open.",
+      "fr": "Jesse a demandé comment initialiser le home du moteur GALIL et quelle commande utiliser pour lancer la recherche de home. Mark a expliqué les PVs pertinents et confirmé que la mise en place de C9_HOMEALLOWED_CMD sur Reverse est correcte. Après les tests, Jesse a confirmé que la procédure fonctionne, et Mark a indiqué que le home switch doit être configuré en normally open.",
+      "ja": "Jesse は GALIL のモータホームをどのように初期化し、どのコマンドでホーム検索を開始すべきか質問した。Mark は関連する PVs を説明し、C9_HOMEALLOWED_CMD を Reverse に設定することが正しいと確認した。テスト後、Jesse は手順が機能することを確認し、Mark は home スイッチを常開にする必要があると指摘した。",
+      "ko": "Jesse 가 GALIL 모터 홈링을 초기화하고 홈 검색을 시작하기 위해 어떤 명령을 사용해야 하는지 물었다. Mark 은 관련 PVs 를 설명하고 C9_HOMEALLOWED_CMD 를 Reverse 로 설정하는 것이 올바르다고 확인했다. 테스트 후 Jesse 는 절차가 정상 작동한다는 것을 확인했으며, Mark 는 home 스위치를 상시 개방 상태로 설정해야 한다고 지적했다.",
+      "ru": "Jesse спросил, как инициализировать home двигателя GALIL и какую команду использовать для запуска поиска home. Mark объяснил соответствующие PVs и подтвердил, что установка C9_HOMEALLOWED_CMD в Reverse корректна для запуска последовательности home к отрицательному лимиту. После тестов Jesse подтвердил, что процедура home работает как ожидалось, а Mark указал, что датчик home нужно настроить как normally open.",
+      "zh": "Jesse 询问如何在 GALIL 中初始化电机归零并需要哪条指令来启动归零搜索。Mark 解释了相关 PVs 并确认将 C9_HOMEALLOWED_CMD 设置为 Reverse 即可。经过测试，Jesse 确认该过程可行，Mark 随后指出需将 home switch 调整为常开类型。"
     },
     "summary_mt_languages": [
       "ja",
@@ -458,11 +408,11 @@
       "tags"
     ],
     "title": {
-      "de": "GALIL Motor Homing?",
+      "de": "GALIL Motor-Homing?",
       "en": "GALIL motor homing?",
       "fr": "GALIL moteur homing ?",
       "ja": "GALIL モータ ホーミング？",
-      "ko": "GALIL 모터 홈잉?",
+      "ko": "GALIL 모터 홈링?",
       "ru": "GALIL двигатель хоуминг?",
       "zh": "GALIL 电机归零？"
     }
@@ -646,6 +596,74 @@
       "ko": "장치 드라이버 보고 루틴",
       "ru": "Подпрограммы отчетов драйвера устройства",
       "zh": "设备驱动报告例程"
+    }
+  },
+  "7d6ed5d4f9b9a3053a7fe037da1429d64a6ec3dceb75ef08defa2253a48ec2be": {
+    "category": "Announcement",
+    "generated_at": "2026-12-24T02:34:01.558860+00:00",
+    "message_summaries": {
+      "CAOGo-dfPH1jeYiGen-ZBFuP3v_kYkL340vX-Ky119n10fb3bow@mail.gmail.com": {
+        "de": "Xiaoqiang Wang kündigte die GTK4-Portierung von MEDM an und beschrieb den Ansatz für Motif-Parität, die PVAccess-Unterstützung über pvxs, Ergänzungen im Designmodus und portable Builds.",
+        "en": "Xiaoqiang Wang announced the GTK4 MEDM port, describing its Motif-parity approach, PVAccess support via pvxs, design-mode additions, and portable builds.",
+        "fr": "Xiaoqiang Wang a annoncé le portage de MEDM sur GTK4 en décrivant son approche de parité avec Motif, la prise en charge de PVAccess via pvxs, les ajouts en mode conception et les builds portables.",
+        "ja": "Xiaoqiang Wang 氏は MEDM の GTK4 移植版を発表し、Motif との同等性を目指す手法、pvxs による PVAccess サポート、デザインモードの追加機能、ポータブルビルドについて説明しました。",
+        "ko": "Xiaoqiang Wang은 MEDM의 GTK4 포팅을 발표하며 Motif 동등성을 위한 접근 방식, pvxs를 통한 PVAccess 지원, 디자인 모드 추가 기능, 포터블 빌드를 설명했습니다.",
+        "ru": "Xiaoqiang Wang объявил о портировании MEDM на GTK4, описав подход к паритету с Motif, поддержку PVAccess через pvxs, дополнения в режиме проектирования и переносимые сборки.",
+        "zh": "王晓强宣布了 MEDM 的 GTK4 移植版，介绍了其与 Motif 保持一致的方法、通过 pvxs 支持 PVAccess、设计模式新增功能以及可移植构建。"
+      },
+      "DM6PR09MB5190A0A75CBBD7BA900790E9AC27A@DM6PR09MB5190.namprd09.prod.outlook.com": {
+        "de": "Robert Soliday stellte QtEDM vor, eine Qt5/Qt6-Neuimplementierung von MEDM mit Unterstützung für das Lesen, Bearbeiten und Schreiben von ADL sowie zusätzlichen Funktionen für Anzeigen, PVs, Protokollierung, Sitzungen, Plots und Objekte.",
+        "en": "Robert Soliday highlighted QtEDM, a Qt5/Qt6 MEDM reimplementation with ADL read/edit/write support and additional display, PV, logging, session, plotting, and object features.",
+        "fr": "Robert Soliday a présenté QtEDM, une réimplémentation de MEDM en Qt5/Qt6 prenant en charge la lecture, l’édition et l’écriture des ADL et ajoutant des fonctions d’affichage, de PV, de journalisation, de sessions, de tracés et d’objets.",
+        "ja": "Robert Soliday 氏は、ADL の読み取り・編集・書き込みをサポートし、表示、PV、ログ、セッション、プロット、オブジェクトなどの機能を追加した MEDM の Qt5/Qt6 再実装である QtEDM を紹介しました。",
+        "ko": "Robert Soliday는 ADL 읽기·편집·쓰기를 지원하고 디스플레이, PV, 로그, 세션, 플롯, 객체 등의 기능을 추가한 MEDM의 Qt5/Qt6 재구현인 QtEDM을 소개했습니다.",
+        "ru": "Robert Soliday представил QtEDM — реализацию MEDM на Qt5/Qt6 с поддержкой чтения, редактирования и записи ADL и дополнительными функциями для отображений, PV, журналирования, сеансов, графиков и объектов.",
+        "zh": "Robert Soliday 介绍了 QtEDM，这是 MEDM 的 Qt5/Qt6 重新实现，支持 ADL 读取、编辑和写入，并增加了显示、PV、日志、会话、绘图和对象等功能。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "Es wird kein Ergebnis und keine Schlussfolgerung genannt; der Thread besteht aus zwei Projektankündigungen.",
+      "en": "No outcome or conclusion is stated; the thread consists of two project announcements.",
+      "fr": "Aucun résultat ni conclusion n’est indiqué ; le fil consiste en deux annonces de projets.",
+      "ja": "結果や結論は示されておらず、スレッドは 2 つのプロジェクト発表で構成されています。",
+      "ko": "결과나 결론은 언급되지 않았으며, 스레드는 두 프로젝트 발표로 구성되어 있습니다.",
+      "ru": "Результат или вывод не указаны; ветка состоит из двух анонсов проектов.",
+      "zh": "未说明结果或结论；该线程包含两个项目公告。"
+    },
+    "provider": "sandbase",
+    "status": "announced",
+    "summary": {
+      "de": "Xiaoqiang Wang kündigte eine GTK4-Portierung von MEDM an, die die ADL-Kompatibilität und das Verhalten des alten Motif bewahrt, PVAccess über pvxs unterstützt und portable Builds für macOS arm64, Linux x86_64 und Windows x64 bietet. Robert Soliday antwortete mit einem Hinweis auf QtEDM, eine Qt5/Qt6-Neuimplementierung von MEDM, die ADL-Dateien liest, bearbeitet und schreibt und unter anderem CA- und PVAccess-PVs in derselben Anzeige, einen Nur-Beobachtungsmodus, Schreibprotokollierung, Snapshots, Sitzungen, Archivplots und neue Objekte hinzufügt. Eine Entscheidung oder Schlussfolgerung zwischen den beiden Projekten wurde nicht genannt.",
+      "en": "Xiaoqiang Wang announced a GTK4 port of MEDM preserving ADL compatibility and legacy Motif behavior, with PVAccess support via pvxs and portable builds for macOS arm64, Linux x86_64, and Windows x64. Robert Soliday replied highlighting QtEDM, a Qt5/Qt6 reimplementation of MEDM that reads, edits, and writes ADL files and adds features such as CA and PVAccess PVs in one display, observe-only mode, write logging, snapshots, sessions, archive plots, and new objects. No decision or conclusion between the two projects was stated.",
+      "fr": "Xiaoqiang Wang a annoncé un portage de MEDM sur GTK4 préservant la compatibilité ADL et le comportement de l’ancien Motif, avec la prise en charge de PVAccess via pvxs et des builds portables pour macOS arm64, Linux x86_64 et Windows x64. Robert Soliday a répondu en présentant QtEDM, une réimplémentation de MEDM en Qt5/Qt6 qui lit, modifie et écrit les fichiers ADL et ajoute notamment des PV CA et PVAccess dans un même affichage, un mode observation seule, la journalisation des écritures, des instantanés, des sessions, des tracés d’archive et de nouveaux objets. Aucune décision ni conclusion entre les deux projets n’a été indiquée.",
+      "ja": "Xiaoqiang Wang 氏は、ADL 互換性と従来の Motif の動作を維持し、pvxs による PVAccess サポートを備え、macOS arm64、Linux x86_64、Windows x64 向けのポータブルビルドを提供する MEDM の GTK4 移植版を発表しました。Robert Soliday 氏は返信で、ADL ファイルの読み取り・編集・書き込みができ、同一ディスプレイ内での CA と PVAccess PV、観察専用モード、書き込みログ、スナップショット、セッション、アーカイブプロット、新しいオブジェクトなどを追加した MEDM の Qt5/Qt6 再実装である QtEDM を紹介しました。2 つのプロジェクト間の決定や結論は示されていません。",
+      "ko": "Xiaoqiang Wang은 ADL 호환성과 기존 Motif 동작을 유지하고 pvxs를 통한 PVAccess 지원과 macOS arm64, Linux x86_64, Windows x64용 포터블 빌드를 제공하는 MEDM의 GTK4 포팅을 발표했습니다. Robert Soliday는 답장에서 ADL 파일을 읽고 편집하고 쓰며, 한 디스플레이에서 CA와 PVAccess PV, 관찰 전용 모드, 쓰기 로그, 스냅샷, 세션, 아카이브 플롯, 새 객체 등을 추가한 MEDM의 Qt5/Qt6 재구현인 QtEDM을 소개했습니다. 두 프로젝트 사이의 결정이나 결론은 언급되지 않았습니다.",
+      "ru": "Xiaoqiang Wang объявил о портировании MEDM на GTK4 с сохранением совместимости с ADL и поведения старого Motif, поддержкой PVAccess через pvxs и переносимыми сборками для macOS arm64, Linux x86_64 и Windows x64. Robert Soliday в ответ представил QtEDM — реализацию MEDM на Qt5/Qt6, которая читает, редактирует и записывает файлы ADL и добавляет, в частности, PV CA и PVAccess в одном окне, режим только наблюдения, журналирование записей, снимки, сеансы, архивные графики и новые объекты. Решение или вывод относительно двух проектов не указаны.",
+      "zh": "王晓强（Xiaoqiang Wang）宣布了 MEDM 的 GTK4 移植版，保留 ADL 兼容性和旧版 Motif 行为，并通过 pvxs 支持 PVAccess，提供 macOS arm64、Linux x86_64 和 Windows x64 的可移植构建。Robert Soliday 回复介绍了 QtEDM，这是 MEDM 的 Qt5/Qt6 重新实现，可读取、编辑和写入 ADL 文件，并增加了在同一显示中使用 CA 和 PVAccess PV、仅观察模式、写入日志、快照、会话、归档绘图和新对象等功能。未说明两个项目之间的决定或结论。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "MEDM",
+      "GTK4",
+      "QtEDM",
+      "ADL",
+      "PVAccess"
+    ],
+    "title": {
+      "de": "MEDM auf GTK4 portiert",
+      "en": "MEDM ported to GTK4",
+      "fr": "MEDM porté sur GTK4",
+      "ja": "MEDM が GTK4 に移植されました",
+      "ko": "MEDM이 GTK4로 포팅됨",
+      "ru": "MEDM портирован на GTK4",
+      "zh": "MEDM 已移植到 GTK4"
     }
   },
   "95e466f8f9b0cbe5c8cc04ced65f34907a17073d27ca1eabd9cb1fea935bdbcc": {

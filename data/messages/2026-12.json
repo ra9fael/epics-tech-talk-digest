@@ -62,6 +62,20 @@
     "tags": [],
     "title": "Device driver reporting"
   },
+  "3b5da1ae-5104-4080-8e75-11b501dd0bfe@tpg.com.au": {
+    "author": "Mark Clift via Tech-talk",
+    "category": "Discussion",
+    "date": "Thu, 24 Dec 2026 02:05:12 GMT",
+    "id": "3b5da1ae-5104-4080-8e75-11b501dd0bfe@tpg.com.au",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01138.php",
+    "new_content": "Hi Mark and Jesse, Thanks for helping Jesse get this sorted, Mark, and for putting together the homing write-up and repeatability measurements—having real-world test numbers on a stage like the ILS50PP is a great addition for users. One quick clarification on the draft documentation regarding Use switch during home = No: this mode is intended for rotary stages without limit or home switches. Rather than immediately setting the current position as home, it skips the switch-finding steps and still jogs in the requested direction (HOMF/HOMR) to find the encoder index pulse if Use index during home is set to Yes. If both Use switch and Use index are No, it completes without moving and sets the current position. It would be good to link or merge this guide into the motorapp/Galil documentation once you've finished your table, if you're ok with that. Kind regards, Mark Clift.",
+    "summary_no_ai": "Hi Mark and Jesse, Thanks for helping Jesse get this sorted, Mark, and for putting together the homing write-up and repeatability measurements—having real-world test numbers on a stage like the ILS50PP is a great addition for users. One quick clarification on the draft documentation regarding Use switch during home = No: this mode is intended for rotary stages without limit or home switches.",
+    "tags": [
+      "AreaDetector",
+      "Motor"
+    ],
+    "title": "Re: [Ext]Re: GALIL motor homing?"
+  },
   "69521581-DEA4-49A7-8BBE-D3FAB5AE5064@cars.uchicago.edu": {
     "author": "Mark Rivers via Tech-talk",
     "category": "Question",
@@ -236,6 +250,20 @@
       "Motor"
     ],
     "title": "Re: [Ext]Re: GALIL motor homing?"
+  },
+  "DM6PR09MB5190A0A75CBBD7BA900790E9AC27A@DM6PR09MB5190.namprd09.prod.outlook.com": {
+    "author": "Soliday, Robert T. via Tech-talk",
+    "category": "Release",
+    "date": "Wed, 23 Dec 2026 21:14:04 GMT",
+    "id": "DM6PR09MB5190A0A75CBBD7BA900790E9AC27A@DM6PR09MB5190.namprd09.prod.outlook.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01137.php",
+    "new_content": "Hi Xiaoqiang,\n\nNice work. It's good to see more interest in moving MEDM ADL displays beyond Motif.\n\nFor anyone weighing options, I have been developing QtEDM, a Qt5/Qt6 reimplementation of MEDM, since September 2025. It reads, edits and writes ADL files and runs natively on Linux, macOS and Windows. Version 1.2.0 was released this week. Beyond what MEDM offers, it adds:\n\n- Channel Access and PVAccess PVs together in the same display - An observe-only mode that blocks PV writes from displays - A log of operator writes, with time, user, PV and value - PV snapshots that are compared with live values before restoring - Named sessions that restore a set of open displays - Archive plots using the EPICS Archiver Appliance - New objects, including heatmaps, waterfall plots, NTNDArray images, PV and waveform tables, and tabbed displays - Zoom and pan on plots, with data export to CSV or SDDS - Import of caQtDM .ui files - PV search across all open displays - A plugin interface for site-specific objects and data sources\n\nDownloads: https://github.com/rtsoliday/medm/releases\n\nManual: https://ops.aps.anl.gov/manuals/QtEDM/index.html\n\nThanks,\n\n--Bob Soliday\n\nFrom: Tech-talk <tech-talk-bounces at aps.anl.gov> on behalf of Xiaoqiang Wang via Tech-talk <tech-talk at aps.anl.gov>\n\nSent: Wednesday, December 23, 2026 2:20 PM\n\nTo: tech-talk at aps.anl.gov <tech-talk at aps.anl.gov>\n\nSubject: MEDM ported to GTK4\n\nHi,\n\nYou guessed it: There is no way to make such a port without AI in 5 days.\n\nMEDM and its ADL file format are the common denominator across the\n\nvarious EPICS display managers, so preserving that compatibility is\n\ncentral. The port was developed incrementally against the original\n\nMotif source, which served as the behavioral and visual specification.\n\nEach widget was compared with legacy MEDM for geometry, defaults,\n\ninteraction behavior, and edge cases, with parity mismatches fixed as\n\nthey were found. GTK4 was a natural choice because both MEDM and GTK\n\nare written in C, allowing a direct, incremental port of the Motif/Xt\n\ncode while preserving MEDM’s C architecture and build system.\n\nThe goal is 100% fidelity: no intentional behavioral or visual\n\nregressions. Where exact parity is not possible because of platform or\n\ntoolkit differences, the original behavior is matched as closely as\n\npossible and the difference is documented.\n\nBut there are a few additions without breaking parity:\n\n* PVAccess support via pvxs, selectable at runtime with -pvBackend pva\n\n* In design mode\n\n* It shows smart guides while resizing and moving.\n\n* Unlimited Undo/Redo operations.\n\n* Polyline/Polygon vertex can be repositioned after creation.\n\nPortable builds are available for macOS arm64, Linux x86_64 (AppImage\n\nbuilt on AlmaLinux 9), and Windows x64.\n\nhttps://gcc02.safelinks.protection.outlook.com/?url=\"\">\n\nBest\n\nXiaoqiang",
+    "summary_no_ai": "Hi Xiaoqiang,\n\nNice work. It's good to see more interest in moving MEDM ADL displays beyond Motif.",
+    "tags": [
+      "AreaDetector",
+      "PVA/CA"
+    ],
+    "title": "Re: MEDM ported to GTK4"
   },
   "DU0PR10MB932513C0A751B8364247F1EF974E2@DU0PR10MB9325.EURPRD10.PROD.OUTLOOK.COM": {
     "author": "Gabriel Fedel via Tech-talk",
