@@ -530,6 +530,65 @@
       "zh": "设备驱动报告"
     }
   },
+  "7830d3e93d52609c00cec9020d9efe9697f47affbd5d998e0bed244a1fa91688": {
+    "category": "Question",
+    "generated_at": "2026-12-28T21:11:22.293512+00:00",
+    "message_summaries": {
+      "PA3P190MB2469BC210E09263BE54AF3A99822A@PA3P190MB2469.EURP190.PROD.OUTLOOK.COM": {
+        "de": "Antonio Moschini fragt, ob es außer dem auf Python 2.7 basierenden adPython weitere Python-basierte areaDetector-Plugins für NDArray und NDAttributes von Sensoren gibt.",
+        "en": "Antonio Moschini asks whether any Python-based areaDetector plugins other than the Python 2.7-based adPython exist for handling NDArray and NDAttributes from sensors.",
+        "fr": "Antonio Moschini demande s'il existe d'autres plugins areaDetector basés sur Python que adPython (basé sur Python 2.7) pour gérer les NDArray et NDAttributes issus des capteurs.",
+        "ja": "Antonio Moschini 氏は、Python 2.7 ベースの adPython 以外に、センサーからの NDArray と NDAttributes を扱う Python ベースの areaDetector プラグインがあるか尋ねています。",
+        "ko": "Antonio Moschini는 Python 2.7 기반 adPython 외에 센서의 NDArray와 NDAttributes를 처리할 수 있는 Python 기반 areaDetector 플러그인이 있는지 묻습니다.",
+        "ru": "Antonio Moschini спрашивает, существуют ли помимо основанного на Python 2.7 adPython другие Python-плагины areaDetector для работы с NDArray и NDAttributes от датчиков.",
+        "zh": "Antonio Moschini 询问除了基于 Python 2.7 的 adPython 之外，是否还有其他基于 Python 的 areaDetector 插件可用于处理来自传感器的 NDArray 和 NDAttributes。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "In diesem Thread werden keine Antwort oder Schlussfolgerung genannt.",
+      "en": "No replies or conclusions are stated in the thread.",
+      "fr": "Aucune réponse ni conclusion n'est indiquée dans ce fil.",
+      "ja": "このスレッドでは返信や結論は示されていません。",
+      "ko": "이 스레드에는 답변이나 결론이 제시되지 않았습니다.",
+      "ru": "В этой ветке ответ или вывод не указаны.",
+      "zh": "线程中没有给出回复或结论。"
+    },
+    "provider": "sandbase",
+    "status": "open",
+    "summary": {
+      "de": "Antonio Moschini fragt, wie sich Python-Skripte zu areaDetector hinzufügen lassen, um NDArray und NDAttributes von Sensoren neben vorhandenen Plugins wie statistics und ROI zu verwalten. Er merkt an, dass das adPython-Plugin verfügbar ist, aber auf dem Python-2.7-Framework basiert, und fragt, ob es weitere Python-basierte Plugins gibt, die in areaDetector eingebracht werden können. In diesem Thread werden keine Antwort oder Schlussfolgerung genannt.",
+      "en": "Antonio Moschini asks how to add Python scripts to areaDetector to manage NDArray and NDAttributes from sensors alongside existing plugins such as statistics and ROI. He notes that the adPython plugin is available but based on the Python 2.7 framework, and asks whether other Python-based plugins exist that can be introduced into areaDetector. No replies or conclusions are stated in the thread.",
+      "fr": "Antonio Moschini demande comment ajouter des scripts Python à areaDetector pour gérer les NDArray et NDAttributes issus des capteurs, en complément des plugins existants comme statistics et ROI. Il note que le plugin adPython est disponible mais repose sur le framework Python 2.7, et demande s'il existe d'autres plugins basés sur Python pouvant être introduits dans areaDetector. Aucune réponse ni conclusion n'est indiquée dans ce fil.",
+      "ja": "Antonio Moschini 氏は、statistics や ROI などの既存プラグインに加えて、センサーから取得した NDArray と NDAttributes を扱う Python スクリプトを areaDetector に追加する方法を尋ねています。adPython プラグインは利用可能だが Python 2.7 フレームワークに基づいていると指摘し、areaDetector に導入できる他の Python ベースのプラグインが Web 上にあるか質問しています。このスレッドでは返信や結論は示されていません。",
+      "ko": "Antonio Moschini는 statistics, ROI 등 기존 플러그인과 함께 센서에서 얻은 NDArray와 NDAttributes를 처리하기 위해 areaDetector에 Python 스크립트를 추가하는 방법을 묻습니다. 그는 adPython 플러그인이 있지만 Python 2.7 프레임워크 기반이라고 언급하며, areaDetector에 도입할 수 있는 다른 Python 기반 플러그인이 웹에 있는지 질문합니다. 이 스레드에는 답변이나 결론이 제시되지 않았습니다.",
+      "ru": "Antonio Moschini спрашивает, как добавить Python-скрипты в areaDetector для работы с NDArray и NDAttributes от датчиков наряду с существующими плагинами, такими как statistics и ROI. Он отмечает, что плагин adPython доступен, но основан на фреймворке Python 2.7, и спрашивает, существуют ли другие плагины на основе Python, которые можно внедрить в areaDetector. В этой ветке ответ или вывод не указаны.",
+      "zh": "Antonio Moschini 询问如何向 areaDetector 添加 Python 脚本，以处理来自传感器的 NDArray 和 NDAttributes，并与 statistics、ROI 等现有插件配合使用。他指出 adPython 插件可用，但基于 Python 2.7 框架，并询问网上是否有其他可引入 areaDetector 的基于 Python 的插件。线程中没有给出回复或结论。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "areaDetector",
+      "Python",
+      "adPython",
+      "NDArray",
+      "NDAttributes"
+    ],
+    "title": {
+      "de": "Python-Plugin für areaDetector",
+      "en": "Python plugin for areaDetector",
+      "fr": "Plugin Python pour areaDetector",
+      "ja": "areaDetector 用の Python プラグイン",
+      "ko": "areaDetector용 Python 플러그인",
+      "ru": "Python-плагин для areaDetector",
+      "zh": "areaDetector 的 Python 插件"
+    }
+  },
   "7a22f9b1db1c2865faf27edb8f451af511aa0b5690a9b8ff60434e9384086a04": {
     "category": "Question",
     "generated_at": "2026-12-17T02:54:33.296128+00:00",
