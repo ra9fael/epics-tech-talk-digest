@@ -75,6 +75,19 @@
     "tags": [],
     "title": "Device driver reporting"
   },
+  "2F6A0FE7-230F-4265-A937-8A027A29D3B4@cars.uchicago.edu": {
+    "author": "Mark Rivers via Tech-talk",
+    "category": "Release",
+    "date": "Wed, 30 Dec 2026 14:41:33 GMT",
+    "id": "2F6A0FE7-230F-4265-A937-8A027A29D3B4@cars.uchicago.edu",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01145.php",
+    "new_content": "Hi Sanjay,\n\nHave you followed the instructions in section 4.2 of the Users Guide? Can you successfully run the HEPAK_test.exe?\n\nNormally when a vendor provides a file line HEPAK.dll they also provide a library file named HEPAK.lib. That file is needed to link your C application. Do you have a .lib file? If not you should be able to create one using the tools in Visual Studio.\n\nMark\n\nSent from my iPhone\n\nOn Dec 30, 2026, at 5:08 AM, Sanjay via Tech-talk <tech-talk at aps.anl.gov> wrote:\n\n﻿\n\nDear All,\n\nWe are working in Cryogenic Field. We need to interface Hepak package (which provided Helium gas properties) with EPICS. Hepak provides HEPAK.dll (version 3.4-Excel Add-In and ActiveX DLL). Need assistance to interface with EPICS so as to extract properties of Helium gas.\n\nसस्नेह, With Regards,\n\nसंजय कुमार जैन Sanjay Kumar Jain\n\nवैज्ञानिक अधिकारी Scientific Officer G\n\nइलेक्ट्रॉनिक्स प्रभाग Electronics Division\n\nभाभा परमाणु अनुसंधान केंद्र Bhabha Atomic Research Centre\n\nट्रॉम्बे, मुंबई Trombay, Mumbai – 400085\n\nTel : 022 25591825/1419(o) 8779250478(M)9869273784 (W)\n\n<image001.png>\n\n<Interface Procedures.pdf>\n\n<UsersGuide_HEPAK.PDF>",
+    "summary_no_ai": "Hi Sanjay,\n\nHave you followed the instructions in section 4.2 of the Users Guide? Can you successfully run the HEPAK_test.exe?",
+    "tags": [
+      "AreaDetector"
+    ],
+    "title": "Re: Interfacing EPICS with HEPAK dll"
+  },
   "3b5da1ae-5104-4080-8e75-11b501dd0bfe@tpg.com.au": {
     "author": "Mark Clift via Tech-talk",
     "category": "Discussion",
@@ -169,6 +182,21 @@
       "Motor"
     ],
     "title": "Re: GALIL motor homing?"
+  },
+  "CAGJXJ2G19x0ONHAtcOWsfVMruyyehTgG7e7QiEqtU7F=hq-r-A@mail.gmail.com": {
+    "author": "Ralph Lange via Tech-talk",
+    "category": "Release",
+    "date": "Wed, 30 Dec 2026 14:53:33 GMT",
+    "id": "CAGJXJ2G19x0ONHAtcOWsfVMruyyehTgG7e7QiEqtU7F=hq-r-A@mail.gmail.com",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01146.php",
+    "new_content": "Dear all,\n\nRelease 0.12.0 of the OPC UA Device Support module is available: https://github.com/epics-modules/opcua/releases/tag/v0.12.0\n\nWhat's new: - Nodes can be addressed by browse path (BrowseNames) instead of NodeId. - Large structures are processed much faster with the UA SDK client (50 times or more in benchmarks with 100,000 elements). - The open62541 low-level client also supports the v1.4 and v1.5 release series. - OPC UA methods can be called through a new record type. This is a technical preview: details may still change, and your feedback is very welcome. - Many bugfixes, including crashes on connection loss and on invalid timestamps, and a number of fixes for OPC UA security. - New documentation: https://epics-modules.github.io/opcua Please note when updating: Records connected to structure elements are now only processed when their value or status changes. If you rely on them being processed for every update (e.g., heartbeats), set the new link option \"update=always\". See the release notes for this and other changes in behavior: https://epics-modules.github.io/opcua/release_notes.html\n\nPlease test the support for OPC UA Methods! I included a preview version of support for OPC UA Methods, i.e. calls to functions on your controller, with argument data taken from the IOC and result data delivered to the IOC. If your controller provides OPC UA Methods, please start testing this and give feedback on missing parts and possible interface improvements. Your help is important to get it right!\n\nThanks a lot to Karl Vestin (ESS) for the new end-to-end test suite, to Dirk Zimoch (PSI) for his contributions, and to Han Lee and everyone else who reported issues and prepared Pull Requests!\n\nhttps://github.com/epics-modules/opcua\n\nCheers, ~Ralph",
+    "summary_no_ai": "Dear all,\n\nRelease 0.12.0 of the OPC UA Device Support module is available: https://github.com/epics-modules/opcua/releases/tag/v0.12.0\n\nWhat's new: - Nodes can be addressed by browse path (BrowseNames) instead of NodeId. - Large structures are processed much faster with the UA SDK client (50 times or more in benchmarks with 100,000 elements).",
+    "tags": [
+      "AreaDetector",
+      "IOC",
+      "Security"
+    ],
+    "title": "OPCUA v0.12: browse paths, faster structures, method calls (preview)"
   },
   "CAGJXJ2G86wH3wQAKMCB+4UjqZ_esX_sVzW3KxX+7DKhOX=hG6w@mail.gmail.com": {
     "author": "Ralph Lange via Tech-talk",

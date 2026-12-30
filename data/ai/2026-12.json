@@ -122,65 +122,6 @@
       "zh": "调查——加速器中 AI/ML 的挑战"
     }
   },
-  "09e39a929c8bf266270ce81ff6e7b98b33fef922ed45f19d0b23cac8d270015b": {
-    "category": "Question",
-    "generated_at": "2026-12-30T12:02:15.079475+00:00",
-    "message_summaries": {
-      "000001dd9812$315302e0$93f908a0$@barc.gov.in": {
-        "de": "Erste Anfrage zur Unterstützung beim Einbinden der HEPAK DLL in EPICS zur Extraktion von Helium-Eigenschaften.",
-        "en": "Initial request for help interfacing HEPAK DLL with EPICS for helium property extraction.",
-        "fr": "Demande initiale d'aide pour l'interface de la DLL HEPAK avec EPICS afin d'extraire les propriétés de l'hélium.",
-        "ja": "HEPAK DLL を EPICS と連携させ、ヘリウム特性を抽出するための支援を最初に要請。",
-        "ko": "HEPAK DLL을 EPICS와 연동하여 헬륨 특성을 추출하기 위한 최초 도움 요청.",
-        "ru": "Первичный запрос помощи по интеграции HEPAK DLL с EPICS для извлечения свойств гелия.",
-        "zh": "首次请求协助将 HEPAK DLL 与 EPICS 对接以提取氦气属性。"
-      }
-    },
-    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "outcome": {
-      "de": "nicht angegeben",
-      "en": "not stated",
-      "fr": "non indiqué",
-      "ja": "記載なし",
-      "ko": "언급되지 않음",
-      "ru": "не указано",
-      "zh": "未说明"
-    },
-    "provider": "openrouter/nemotron-3-ultra",
-    "status": "open",
-    "summary": {
-      "de": "Sanjay Kumar Jain vom BARC bittet um Unterstützung beim Einbinden der HEPAK DLL (Version 3.4) in EPICS, um Helium-Gaseigenschaften für kryogene Anwendungen zu erhalten. Er liefert zwei PDFs: Schnittstellenverfahren und Benutzerhandbuch. Der Thread enthält keine Antwort oder Ergebnis.",
-      "en": "Sanjay Kumar Jain from BARC requests help interfacing the HEPAK DLL (version 3.4) with EPICS to obtain helium gas properties for cryogenic applications. He provides two PDF attachments: interface procedures and user guide. No response or outcome is included in the thread.",
-      "fr": "Sanjay Kumar Jain du BARC demande de l'aide pour interfacer la DLL HEPAK (version 3.4) avec EPICS afin d'obtenir les propriétés de l'hélium pour des applications cryogéniques. Il fournit deux PDF : procédures d'interface et guide utilisateur. Aucune réponse ni conclusion n'est présente dans le fil.",
-      "ja": "BARC の Sanjay Kumar Jain 氏が、HEPAK DLL（バージョン 3.4）を EPICS と連携させ、低温用途向けのヘリウムガス特性を取得するための支援を要請しています。インターフェース手順とユーザーガイドの 2 つの PDF が添付されています。スレッドには返信や結論が含まれていません。",
-      "ko": "BARC의 Sanjay Kumar Jain 씨가 HEPAK DLL(버전 3.4)을 EPICS와 연동하여 극저온 응용 분야의 헬륨 가스 특성을 얻기 위한 도움을 요청합니다. 인터페이스 절차와 사용자 가이드 두 개의 PDF가 첨부되어 있습니다. 스레드에는 답변이나 결론이 없습니다.",
-      "ru": "Санджай Кумар Джайн из BARC просит помощи в интеграции HEPAK DLL (версия 3.4) с EPICS для получения свойств гелия в криогенных приложениях. Он прилагает два PDF: процедуры интерфейса и руководство пользователя. В треде нет ответа или итога.",
-      "zh": "来自巴巴原子能研究中心的 Sanjay Kumar Jain 请求协助将 HEPAK DLL（版本 3.4）与 EPICS 对接，以获取低温应用中的氦气属性。他提供了两份 PDF 附件：接口步骤和用户指南。线程中未包含回复或结果。"
-    },
-    "summary_mt_languages": [
-      "ja",
-      "ko",
-      "fr",
-      "de",
-      "ru"
-    ],
-    "tags": [
-      "HEPAK",
-      "DLL",
-      "cryogenics",
-      "helium",
-      "interfacing"
-    ],
-    "title": {
-      "de": "Schnittstelle zwischen EPICS und HEPAK DLL",
-      "en": "Interfacing EPICS with HEPAK dll",
-      "fr": "Interface entre EPICS et la DLL HEPAK",
-      "ja": "EPICS と HEPAK DLL のインターフェース接続",
-      "ko": "EPICS와 HEPAK DLL 인터페이스 연결",
-      "ru": "Интерфейс EPICS с HEPAK DLL",
-      "zh": "将 EPICS 与 HEPAK DLL 进行接口对接"
-    }
-  },
   "1008d1007165b1b7418ce86256a264ff10ac752949cf97af3138e0708cd5404c": {
     "category": "Question",
     "generated_at": "2026-12-14T18:51:43.261802+00:00",
@@ -238,6 +179,74 @@
       "ko": "Re: mrfioc2 evr-mtca-300u.uv.db UnivIn 구성 도움 요청",
       "ru": "Re: помощь по настройке mrfioc2 evr-mtca-300u.uv.db UnivIn",
       "zh": "回复：mrfioc2 evr-mtca-300u.uv.db UnivIn 配置求助"
+    }
+  },
+  "105f12536e82f0b1bc7ce2c6efcd3b607519c92066ad180447940cbad1979078": {
+    "category": "Question",
+    "generated_at": "2026-12-30T18:05:00.256578+00:00",
+    "message_summaries": {
+      "000001dd9812$315302e0$93f908a0$@barc.gov.in": {
+        "de": "Sanjay bittet um Unterstützung beim Einbinden von HEPAK.dll (Version 3.4) in EPICS zur Extraktion von Helium-Gaseigenschaften und fügt zwei PDF-Anhänge bei.",
+        "en": "Sanjay asks for assistance interfacing HEPAK.dll (version 3.4) with EPICS to extract helium gas properties, providing two PDF attachments.",
+        "fr": "Sanjay demande de l'aide pour interfacer HEPAK.dll (version 3.4) avec EPICS afin d'extraire les propriétés de l'hélium, en fournissant deux pièces jointes PDF.",
+        "ja": "Sanjay氏がHEPAK.dll（バージョン3.4）をEPICSと連携させヘリウムガス特性を取得する支援を要請し、2つのPDFを添付。",
+        "ko": "Sanjay가 HEPAK.dll(버전 3.4)을 EPICS와 연동하여 헬륨 가스 특성을 추출하는 도움을 요청하며 PDF 2개를 첨부함.",
+        "ru": "Санджай просит помощи в подключении HEPAK.dll (версия 3.4) к EPICS для получения свойств гелия, прикладывая два PDF-файла.",
+        "zh": "Sanjay 请求协助将 HEPAK.dll（版本 3.4）与 EPICS 连接以提取氦气属性，并提供了两个 PDF 附件。"
+      },
+      "2F6A0FE7-230F-4265-A937-8A027A29D3B4@cars.uchicago.edu": {
+        "de": "Mark Rivers rät, Abschnitt 4.2 des Benutzerhandbuchs zu prüfen, HEPAK_test.exe zu testen und eine .lib-Datei für das C-Linking mit Visual Studio zu beschaffen oder zu erstellen.",
+        "en": "Mark Rivers advises checking user guide section 4.2, testing HEPAK_test.exe, and obtaining or creating a .lib file for C linking with Visual Studio.",
+        "fr": "Mark Rivers conseille de vérifier la section 4.2 du guide utilisateur, de tester HEPAK_test.exe, et d'obtenir ou créer un fichier .lib pour l'édition de liens C avec Visual Studio.",
+        "ja": "Mark Rivers氏がユーザーガイド4.2節の確認、HEPAK_test.exeのテスト、Visual StudioでのC言語リンク用に.libファイルの取得または作成を助言。",
+        "ko": "Mark Rivers가 사용자 가이드 4.2절 확인, HEPAK_test.exe 테스트, Visual Studio에서 C 링크를 위한 .lib 파일 확보 또는 생성을 조언함.",
+        "ru": "Марк Риверс советует проверить раздел 4.2 руководства, протестировать HEPAK_test.exe и получить или создать файл .lib для линковки C в Visual Studio.",
+        "zh": "Mark Rivers 建议检查用户指南第 4.2 节，测试 HEPAK_test.exe，并获取或创建 .lib 文件以便在 Visual Studio 中进行 C 语言链接。"
+      }
+    },
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "outcome": {
+      "de": "Kein Ergebnis angegeben; Thread bleibt offen mit Vorschlägen, aber ohne bestätigte Lösung.",
+      "en": "No outcome stated; thread remains open with suggestions but no confirmed resolution.",
+      "fr": "Aucun résultat indiqué ; le fil reste ouvert avec des suggestions mais aucune résolution confirmée.",
+      "ja": "結果は述べられておらず、スレッドはオープンのまま、提案のみで解決は確認されていない。",
+      "ko": "결과가 명시되지 않음; 스레드는 제안만 있고 확인된 해결책 없이 열린 상태로 유지됨.",
+      "ru": "Результат не указан; тема остается открытой с предложениями, но без подтвержденного решения.",
+      "zh": "未说明结果；线程保持开放，有建议但无确认的解决方案。"
+    },
+    "provider": "openrouter/nemotron-3-ultra",
+    "status": "open",
+    "summary": {
+      "de": "Sanjay bittet um Hilfe beim Einbinden von HEPAK.dll (Version 3.4) in EPICS, um Helium-Gaseigenschaften für kryogene Anwendungen zu extrahieren. Mark Rivers empfiehlt, Abschnitt 4.2 des Benutzerhandbuchs zu befolgen, HEPAK_test.exe zu testen und eine .lib-Datei für das Linken mit Visual Studio zu beschaffen oder zu erstellen.",
+      "en": "Sanjay requests help interfacing HEPAK.dll (version 3.4) with EPICS to extract helium gas properties for cryogenic work. Mark Rivers suggests following section 4.2 of the user guide, verifying HEPAK_test.exe runs, and obtaining or creating a .lib file for linking with Visual Studio.",
+      "fr": "Sanjay demande de l'aide pour interfacer HEPAK.dll (version 3.4) avec EPICS afin d'extraire les propriétés de l'hélium pour le travail cryogénique. Mark Rivers suggère de suivre la section 4.2 du guide utilisateur, de vérifier que HEPAK_test.exe s'exécute, et d'obtenir ou créer un fichier .lib pour l'édition de liens avec Visual Studio.",
+      "ja": "Sanjay氏がHEPAK.dll（バージョン3.4）をEPICSと連携させ、低温工学用のヘリウムガス特性を取得する支援を要請。Mark Rivers氏はユーザーガイド4.2節に従い、HEPAK_test.exeの動作確認と、Visual Studioでのリンク用に.libファイルの取得または作成を提案。",
+      "ko": "Sanjay가 극저온 작업을 위해 HEPAK.dll(버전 3.4)을 EPICS와 연동하여 헬륨 가스 특성을 추출하는 도움을 요청함. Mark Rivers는 사용자 가이드 4.2절을 따르고, HEPAK_test.exe 실행 확인, Visual Studio 링크를 위한 .lib 파일 확보 또는 생성을 제안함.",
+      "ru": "Санджай просит помощи в подключении HEPAK.dll (версия 3.4) к EPICS для получения свойств гелия в криогенике. Марк Риверс советует следовать разделу 4.2 руководства пользователя, проверить запуск HEPAK_test.exe и получить или создать файл .lib для линковки в Visual Studio.",
+      "zh": "Sanjay 请求帮助将 HEPAK.dll（版本 3.4）与 EPICS 连接，以提取低温工作所需的氦气属性。Mark Rivers 建议遵循用户指南第 4.2 节，验证 HEPAK_test.exe 能否运行，并获取或创建 .lib 文件以便在 Visual Studio 中链接。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "HEPAK",
+      "DLL",
+      "cryogenics",
+      "interfacing",
+      "Visual Studio"
+    ],
+    "title": {
+      "de": "EPICS mit HEPAK dll verbinden",
+      "en": "Interfacing EPICS with HEPAK dll",
+      "fr": "Interfaçage d'EPICS avec HEPAK dll",
+      "ja": "EPICS と HEPAK dll のインターフェース",
+      "ko": "EPICS와 HEPAK dll 연동",
+      "ru": "Интерфейс EPICS с HEPAK dll",
+      "zh": "将 EPICS 与 HEPAK dll 连接"
     }
   },
   "1c063e0892211754810ca579add765bd44632908c57f9b588c30addb7531aa59": {
@@ -802,6 +811,66 @@
       "ko": "areaDetector용 Python 플러그인",
       "ru": "Python-плагин для areaDetector",
       "zh": "areaDetector 的 Python 插件"
+    }
+  },
+  "79b4bebea6894b3c68294376cb77c3a29ddbac532cba015ba01dc52d8d5c8486": {
+    "category": "Release",
+    "generated_at": "2026-12-30T18:04:21.125355+00:00",
+    "message_summaries": {
+      "CAGJXJ2G19x0ONHAtcOWsfVMruyyehTgG7e7QiEqtU7F=hq-r-A@mail.gmail.com": {
+        "de": "Kündigt die Veröffentlichung von OPCUA v0.12.0 mit neuen Funktionen an und bittet um Feedback zur Methodenaufruf-Vorschau.",
+        "en": "Announces OPCUA v0.12.0 release with new features and requests feedback on method call preview.",
+        "fr": "Annonce la sortie d'OPCUA v0.12.0 avec de nouvelles fonctionnalités et demande des retours sur l'aperçu des appels de méthodes.",
+        "ja": "OPCUA v0.12.0 のリリースを発表し、新機能を紹介するとともに、メソッド呼び出しプレビューへのフィードバックを要請しています。",
+        "ko": "OPCUA v0.12.0 출시를 발표하고 새 기능을 소개하며, 메서드 호출 미리보기에 대한 피드백을 요청합니다.",
+        "ru": "Объявляет о выпуске OPCUA v0.12.0 с новыми функциями и просит отзывов о предварительной версии вызовов методов.",
+        "zh": "宣布 OPCUA v0.12.0 发布，包含新功能，并请求对方法调用预览的反馈。"
+      }
+    },
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "outcome": {
+      "de": "nicht angegeben",
+      "en": "not stated",
+      "fr": "non indiqué",
+      "ja": "記載なし",
+      "ko": "언급되지 않음",
+      "ru": "не указано",
+      "zh": "未说明"
+    },
+    "provider": "openrouter/nemotron-3-ultra",
+    "status": "announced",
+    "summary": {
+      "de": "Ralph Lange kündigt die Veröffentlichung des OPC UA Device Support Moduls v0.12.0 an, mit Browse-Pfad-Adressierung, deutlich schnellerer Verarbeitung großer Strukturen, Unterstützung für open62541 v1.4/v1.5, einem neuen Record-Typ für OPC UA Methodenaufrufe (Vorschau), Fehlerbehebungen und aktualisierter Dokumentation. Nutzer werden ermutigt, die Methodenaufruf-Vorschau zu testen und Feedback zu geben.",
+      "en": "Ralph Lange announces the release of OPC UA Device Support module v0.12.0, featuring browse path addressing, significantly faster large structure processing, support for open62541 v1.4/v1.5, a new record type for OPC UA method calls (preview), bug fixes, and updated documentation. Users are encouraged to test the method call preview and provide feedback.",
+      "fr": "Ralph Lange annonce la sortie du module de support de périphérique OPC UA v0.12.0, avec adressage par chemin de navigation, traitement des grandes structures beaucoup plus rapide, prise en charge d'open62541 v1.4/v1.5, un nouveau type d'enregistrement pour les appels de méthodes OPC UA (aperçu), des corrections de bogues et une documentation mise à jour. Les utilisateurs sont invités à tester l'aperçu des appels de méthodes et à donner leur avis.",
+      "ja": "Ralph Lange が OPC UA デバイスサポートモジュール v0.12.0 のリリースを発表しました。ブラウズパスによるアドレス指定、大規模構造体の処理高速化、open62541 v1.4/v1.5 対応、OPC UA メソッド呼び出し用の新レコードタイプ（プレビュー）、バグ修正、ドキュメント更新が含まれます。ユーザーはメソッド呼び出しプレビューのテストとフィードバックを推奨されています。",
+      "ko": "Ralph Lange가 OPC UA 장치 지원 모듈 v0.12.0 출시를 발표했습니다. 찾아보기 경로 주소 지정, 대용량 구조체 처리 속도 대폭 향상, open62541 v1.4/v1.5 지원, OPC UA 메서드 호출용 새 레코드 타입(미리보기), 버그 수정, 문서 업데이트가 포함됩니다. 사용자는 메서드 호출 미리보기를 테스트하고 피드백을 제공하도록 권장됩니다.",
+      "ru": "Ralph Lange объявляет о выпуске модуля поддержки устройств OPC UA v0.12.0, включающего адресацию по путям просмотра, значительно ускоренную обработку больших структур, поддержку open62541 v1.4/v1.5, новый тип записи для вызовов методов OPC UA (предварительная версия), исправления ошибок и обновленную документацию. Пользователям рекомендуется протестировать предварительную версию вызовов методов и предоставить отзывы.",
+      "zh": "Ralph Lange 宣布发布 OPC UA 设备支持模块 v0.12.0，新增浏览路径寻址、大幅加速大型结构处理、支持 open62541 v1.4/v1.5、用于 OPC UA 方法调用的新记录类型（预览）、错误修复和更新文档。鼓励用户测试方法调用预览并提供反馈。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "OPCUA",
+      "v0.12",
+      "EPICS",
+      "device support",
+      "preview",
+      "method calls"
+    ],
+    "title": {
+      "de": "OPCUA v0.12: Browse-Pfade, schnellere Strukturen, Methodenaufrufe (Vorschau)",
+      "en": "OPCUA v0.12: browse paths, faster structures, method calls (preview)",
+      "fr": "OPCUA v0.12 : chemins de navigation, structures plus rapides, appels de méthodes (aperçu)",
+      "ja": "OPCUA v0.12：ブラウズパス、高速化された構造、メソッド呼び出し（プレビュー）",
+      "ko": "OPCUA v0.12: 찾아보기 경로, 더 빠른 구조체, 메서드 호출(미리보기)",
+      "ru": "OPCUA v0.12: пути просмотра, более быстрые структуры, вызовы методов (предварительная версия)",
+      "zh": "OPCUA v0.12：浏览路径、更快的结构处理、方法调用（预览）"
     }
   },
   "7a22f9b1db1c2865faf27edb8f451af511aa0b5690a9b8ff60434e9384086a04": {
