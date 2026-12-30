@@ -6,12 +6,14 @@ import type { SortMode } from "../lib/time";
 
 defineProps<{
   strings: UiStrings;
+  query: string;
   tags: string[];
   selStatus: string | null;
   selTag: string | null;
   selSort: SortMode;
 }>();
 const emit = defineEmits<{
+  "update:query": [query: string];
   "update:selStatus": [status: string | null];
   "update:selTag": [tag: string | null];
   "update:selSort": [mode: SortMode];
@@ -34,6 +36,13 @@ function statusLabel(s: UiStrings, status: string): string {
 
 <template>
   <div class="filterbar">
+    <input
+      id="search"
+      type="search"
+      :placeholder="strings.search"
+      :value="query"
+      @input="emit('update:query', ($event.target as HTMLInputElement).value)"
+    />
     <div class="row">
       <button :class="{ on: !selStatus }" @click="emit('update:selStatus', null)">
         {{ strings.filterAll }}
@@ -58,7 +67,7 @@ function statusLabel(s: UiStrings, status: string): string {
         {{ strings.sortReplies }}
       </button>
     </div>
-    <div v-if="tags.length" class="row tagrow">
+    <div v-if="tags.length" class="row tagrow" :class="{ open: tagsOpen }">
       <button class="tagtoggle" :aria-expanded="tagsOpen" @click="tagsOpen = !tagsOpen">
         {{ tagsOpen ? "▾" : "▸" }} {{ strings.tagsLabel }} ({{ tags.length }})
       </button>
@@ -87,7 +96,17 @@ function statusLabel(s: UiStrings, status: string): string {
 </template>
 
 <style scoped>
-.filterbar { margin: 0 0 14px; }
+.filterbar { position: sticky; top: var(--toolbar-h, 0px); z-index: 20;
+  background: var(--bg); padding: 2px 0 8px; margin: 0 0 6px; }
+/* Expanded tags (75+) scroll internally instead of eating the
+   viewport while the filterbar is stuck. */
+.tagrow.open { max-height: 168px; overflow-y: auto; align-content: flex-start;
+  background: var(--surface); border: 1px dashed var(--border);
+  border-radius: 8px; padding: 8px; }
+#search { width: 100%; box-sizing: border-box; padding: 7px 16px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: inherit; margin: 2px 0 10px;
+  font-size: .95rem; }
 .row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
 .row button { padding: 2px 11px; border: 1px solid var(--border);
   border-radius: 999px; background: var(--surface); color: var(--muted);

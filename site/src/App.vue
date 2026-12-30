@@ -152,6 +152,22 @@ const rows = computed<Row[]>(() => {
   }
   return out;
 });
+// Group rows into per-day sections so each date divider can stick
+// within its own day and be pushed out by the next day (three-layer
+// sticky stack, Ren 2026-12-31). Flat lists (search/filter/other
+// sorts) become one section without a divider.
+type Section = { divider?: Row; hits: NonNullable<Row["hit"]>[] };
+const sections = computed<Section[]>(() => {
+  const out: Section[] = [];
+  for (const row of rows.value) {
+    if (row.divider) out.push({ divider: row, hits: [] });
+    else if (row.hit) {
+      if (!out.length) out.push({ hits: [] });
+      out[out.length - 1].hits.push(row.hit);
+    }
+  }
+  return out;
+});
 const subtitle = computed(() => {
   if (!index.value) return loaded.value ? s.value.noData : s.value.loading;
   const d = index.value;
@@ -205,7 +221,9 @@ function scrollBelowToolbar(el: HTMLElement | null, withDayDivider = false) {
   const prev = el.previousElementSibling as HTMLElement | null;
   if (withDayDivider && prev?.classList.contains("datedivider")) el = prev;
   const bar = document.querySelector(".toolbar");
-  const offset = (bar?.getBoundingClientRect().height || 0) + 8;
+  const filter = document.querySelector(".filterbar");
+  const offset = (bar?.getBoundingClientRect().height || 0)
+    + (filter?.getBoundingClientRect().height || 0) + 8;
   const rect = el.getBoundingClientRect();
   const cardTop = withDayDivider
     ? (el.nextElementSibling?.getBoundingClientRect().top ?? rect.bottom)
@@ -311,6 +329,23 @@ function onKeydown(e: KeyboardEvent) {
 }
 
 onMounted(async () => {
+  // Publish sticky layer heights as CSS variables: toolbar and
+  // filterbar heights change with wrapping / expanded tags, and the
+  // layers below stick at calc() offsets from these.
+  const publishHeights = () => {
+    const bar = document.querySelector(".toolbar");
+    const filter = document.querySelector(".filterbar");
+    document.documentElement.style.setProperty(
+      "--toolbar-h", `${bar?.getBoundingClientRect().height || 0}px`);
+    document.documentElement.style.setProperty(
+      "--filter-h", `${filter?.getBoundingClientRect().height || 0}px`);
+  };
+  publishHeights();
+  const ro = new ResizeObserver(publishHeights);
+  for (const sel of [".toolbar", ".filterbar"]) {
+    const el = document.querySelector(sel);
+    if (el) ro.observe(el);
+  }
   lastVisit.value = parseLastVisit(localStorage.getItem(LAST_VISIT_KEY));
   localStorage.setItem(LAST_VISIT_KEY, new Date().toISOString());
   themeChoice.value = applyTheme();
@@ -353,7 +388,6 @@ onMounted(async () => {
   <Toolbar
     v-model:lang="lang"
     v-model:sel-month="selMonth"
-    v-model:query="query"
     :months="months"
     :theme-icon="themeIcon"
     :strings="s"
@@ -361,6 +395,7 @@ onMounted(async () => {
    :days="dayList" @jump-day="jumpToDay"
     @expand-all="setAllDays(true)" @fold-all="setAllDays(false)" />
   <FilterBar
+    v-model:query="query"
     v-model:sel-status="selStatus"
     v-model:sel-tag="selTag"
     v-model:sel-sort="selSort"
@@ -371,32 +406,36 @@ onMounted(async () => {
     <p v-if="readingId">
       <button class="backbtn" @click="exitReading">{{ s.back }}</button>
     </p>
-    <template v-for="(row, i) in rows" :key="i">
-      <h3 v-if="row.divider" class="datedivider" :id="`day-${row.dayKey}`">
-        <button class="daytoggle" :aria-expanded="!row.collapsed"
-          @click="row.dayKey && toggleDay(row.dayKey)">
-          {{ row.collapsed ? "▸" : "▾" }} {{ row.divider }}
-          <span class="daycount">({{ row.count }})</span>
+    <section v-for="(section, i) in sections" :key="i" class="daygroup">
+      <h3 v-if="section.divider" class="datedivider"
+        :id="`day-${section.divider.dayKey}`">
+        <button class="daytoggle" :aria-expanded="!section.divider.collapsed"
+          @click="section.divider.dayKey && toggleDay(section.divider.dayKey)">
+          {{ section.divider.collapsed ? "▸" : "▾" }} {{ section.divider.divider }}
+          <span class="daycount">({{ section.divider.count }})</span>
         </button>
-        <span v-if="row.collapsed && row.titles?.length" class="daypreview">
-          {{ row.titles.slice(0, 3).join(" · ")
-             }}{{ row.titles.length > 3 ? ` · +${row.titles.length - 3}` : "" }}
+        <span v-if="section.divider.collapsed && section.divider.titles?.length"
+          class="daypreview">
+          {{ section.divider.titles.slice(0, 3).join(" · ")
+             }}{{ section.divider.titles.length > 3
+               ? ` · +${section.divider.titles.length - 3}` : "" }}
         </span>
       </h3>
       <ThreadCard
-        v-else-if="row.hit"
-        :thread="row.hit.thread"
-        :highlights="row.hit.highlights"
+        v-for="hit in section.hits"
+        :key="hit.thread.messages[0]?.id"
+        :thread="hit.thread"
+        :highlights="hit.highlights"
         :lang="lang"
         :strings="s"
         :reading="!!readingId"
-        :flash="!!flashSlug && threadMatchesSlug(row.hit.thread, flashSlug)"
-        :focused="focusedSlug === threadSlug(row.hit.thread)"
-        :is-new="isNewThread(row.hit.thread, lastVisit)"
+        :flash="!!flashSlug && threadMatchesSlug(hit.thread, flashSlug)"
+        :focused="focusedSlug === threadSlug(hit.thread)"
+        :is-new="isNewThread(hit.thread, lastVisit)"
         @read="onRead"
         @filter-tag="selTag = $event"
       />
-    </template>
+    </section>
     <p v-if="loaded && index && !visible.length">{{ query.trim() || filterActive(threadFilter) ? s.noResults : s.empty }}</p>
   </main>
   <LinkNav :strings="s" />
@@ -432,8 +471,13 @@ body.reading footer { display: none; }
   cursor: pointer; font-size: .85rem; }
 .widthsel button.on { font-weight: 700; border-color: var(--accent);
   color: var(--accent); }
+.daygroup { position: relative; }
 .datedivider { font-size: .95rem; color: var(--muted); margin: 22px 0 12px;
-  border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  border-bottom: 1px solid var(--border); padding: 6px 0 4px;
+  position: sticky; z-index: 10; background: var(--bg);
+  top: calc(var(--toolbar-h, 0px) + var(--filter-h, 0px)); }
+body.reading .datedivider { position: static; }
+@media print { .datedivider { position: static; } }
 .daytoggle { border: none; background: none; color: inherit; font: inherit;
   cursor: pointer; padding: 0; }
 .daytoggle:hover { color: var(--accent); }

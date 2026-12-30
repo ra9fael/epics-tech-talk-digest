@@ -6,7 +6,6 @@ defineProps<{
   lang: Lang;
   months: string[];
   selMonth: string | null;
-  query: string;
   themeIcon: string;
   strings: UiStrings;
   days: Array<{ key: string; count: number; day: number }>;
@@ -14,7 +13,6 @@ defineProps<{
 const emit = defineEmits<{
   "update:lang": [lang: Lang];
   "update:selMonth": [month: string];
-  "update:query": [query: string];
   "cycle-theme": [];
   "jump-day": [key: string];
   "expand-all": [];
@@ -54,24 +52,17 @@ const emit = defineEmits<{
       <button class="daychip" @click="emit('expand-all')">{{ strings.expandAll }}</button>
       <button class="daychip" @click="emit('fold-all')">{{ strings.foldAll }}</button>
     </div>
-    <input
-      id="search"
-      type="search"
-      :placeholder="strings.search"
-      :value="query"
-      @input="emit('update:query', ($event.target as HTMLInputElement).value)"
-    />
   </div>
 </template>
 
 <style scoped>
-.toolbar { position: sticky; top: 0; background: var(--bg); padding: 10px 0 4px; z-index: 5; }
+.toolbar { position: sticky; top: 0; background: var(--bg); padding: 10px 0 4px; z-index: 30; }
 .langs button { margin: 0 6px 8px 0; padding: 3px 12px; border: 1px solid var(--border);
   border-radius: 999px; background: var(--surface); color: inherit; cursor: pointer;
   font-size: .9rem; }
 .langs button.on { font-weight: 700; border-color: var(--accent); color: var(--accent); }
-.dayjump { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap;
-  overflow-x: auto; padding: 0 0 8px; scrollbar-width: thin; }
+.dayjump { display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+  padding: 0 0 8px; }
 .daychip { flex: none; padding: 2px 10px; border: 1px solid var(--border);
   border-radius: 999px; background: var(--surface); color: var(--muted);
   cursor: pointer; font-size: .85rem; }
@@ -79,8 +70,6 @@ const emit = defineEmits<{
 .daycount { font-size: .85em; }
 .dayjump-sep { flex: none; width: 1px; height: 16px;
   background: var(--border); margin: 0 2px; }
-#search { width: 100%; max-width: 420px; padding: 6px 14px; border: 1px solid var(--border);
-  border-radius: 999px; background: var(--surface); color: inherit; margin: 2px 0 14px; }
 body.reading .toolbar { display: none; }
 @media print { .toolbar { display: none; } }
 </style>
