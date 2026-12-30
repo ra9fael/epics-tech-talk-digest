@@ -122,6 +122,65 @@
       "zh": "调查——加速器中 AI/ML 的挑战"
     }
   },
+  "09e39a929c8bf266270ce81ff6e7b98b33fef922ed45f19d0b23cac8d270015b": {
+    "category": "Question",
+    "generated_at": "2026-12-30T12:02:15.079475+00:00",
+    "message_summaries": {
+      "000001dd9812$315302e0$93f908a0$@barc.gov.in": {
+        "de": "Erste Anfrage zur Unterstützung beim Einbinden der HEPAK DLL in EPICS zur Extraktion von Helium-Eigenschaften.",
+        "en": "Initial request for help interfacing HEPAK DLL with EPICS for helium property extraction.",
+        "fr": "Demande initiale d'aide pour l'interface de la DLL HEPAK avec EPICS afin d'extraire les propriétés de l'hélium.",
+        "ja": "HEPAK DLL を EPICS と連携させ、ヘリウム特性を抽出するための支援を最初に要請。",
+        "ko": "HEPAK DLL을 EPICS와 연동하여 헬륨 특성을 추출하기 위한 최초 도움 요청.",
+        "ru": "Первичный запрос помощи по интеграции HEPAK DLL с EPICS для извлечения свойств гелия.",
+        "zh": "首次请求协助将 HEPAK DLL 与 EPICS 对接以提取氦气属性。"
+      }
+    },
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "outcome": {
+      "de": "nicht angegeben",
+      "en": "not stated",
+      "fr": "non indiqué",
+      "ja": "記載なし",
+      "ko": "언급되지 않음",
+      "ru": "не указано",
+      "zh": "未说明"
+    },
+    "provider": "openrouter/nemotron-3-ultra",
+    "status": "open",
+    "summary": {
+      "de": "Sanjay Kumar Jain vom BARC bittet um Unterstützung beim Einbinden der HEPAK DLL (Version 3.4) in EPICS, um Helium-Gaseigenschaften für kryogene Anwendungen zu erhalten. Er liefert zwei PDFs: Schnittstellenverfahren und Benutzerhandbuch. Der Thread enthält keine Antwort oder Ergebnis.",
+      "en": "Sanjay Kumar Jain from BARC requests help interfacing the HEPAK DLL (version 3.4) with EPICS to obtain helium gas properties for cryogenic applications. He provides two PDF attachments: interface procedures and user guide. No response or outcome is included in the thread.",
+      "fr": "Sanjay Kumar Jain du BARC demande de l'aide pour interfacer la DLL HEPAK (version 3.4) avec EPICS afin d'obtenir les propriétés de l'hélium pour des applications cryogéniques. Il fournit deux PDF : procédures d'interface et guide utilisateur. Aucune réponse ni conclusion n'est présente dans le fil.",
+      "ja": "BARC の Sanjay Kumar Jain 氏が、HEPAK DLL（バージョン 3.4）を EPICS と連携させ、低温用途向けのヘリウムガス特性を取得するための支援を要請しています。インターフェース手順とユーザーガイドの 2 つの PDF が添付されています。スレッドには返信や結論が含まれていません。",
+      "ko": "BARC의 Sanjay Kumar Jain 씨가 HEPAK DLL(버전 3.4)을 EPICS와 연동하여 극저온 응용 분야의 헬륨 가스 특성을 얻기 위한 도움을 요청합니다. 인터페이스 절차와 사용자 가이드 두 개의 PDF가 첨부되어 있습니다. 스레드에는 답변이나 결론이 없습니다.",
+      "ru": "Санджай Кумар Джайн из BARC просит помощи в интеграции HEPAK DLL (версия 3.4) с EPICS для получения свойств гелия в криогенных приложениях. Он прилагает два PDF: процедуры интерфейса и руководство пользователя. В треде нет ответа или итога.",
+      "zh": "来自巴巴原子能研究中心的 Sanjay Kumar Jain 请求协助将 HEPAK DLL（版本 3.4）与 EPICS 对接，以获取低温应用中的氦气属性。他提供了两份 PDF 附件：接口步骤和用户指南。线程中未包含回复或结果。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "HEPAK",
+      "DLL",
+      "cryogenics",
+      "helium",
+      "interfacing"
+    ],
+    "title": {
+      "de": "Schnittstelle zwischen EPICS und HEPAK DLL",
+      "en": "Interfacing EPICS with HEPAK dll",
+      "fr": "Interface entre EPICS et la DLL HEPAK",
+      "ja": "EPICS と HEPAK DLL のインターフェース接続",
+      "ko": "EPICS와 HEPAK DLL 인터페이스 연결",
+      "ru": "Интерфейс EPICS с HEPAK DLL",
+      "zh": "将 EPICS 与 HEPAK DLL 进行接口对接"
+    }
+  },
   "1008d1007165b1b7418ce86256a264ff10ac752949cf97af3138e0708cd5404c": {
     "category": "Question",
     "generated_at": "2026-12-14T18:51:43.261802+00:00",

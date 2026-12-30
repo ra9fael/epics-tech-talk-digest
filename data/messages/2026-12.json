@@ -1,4 +1,17 @@
 {
+  "000001dd9812$315302e0$93f908a0$@barc.gov.in": {
+    "author": "Sanjay via Tech-talk",
+    "category": "Release",
+    "date": "Wed, 30 Dec 2026 03:59:38 GMT",
+    "id": "000001dd9812$315302e0$93f908a0$@barc.gov.in",
+    "link": "https://epics.anl.gov/tech-talk/2026/msg01144.php",
+    "new_content": "Dear All,\n\nWe are working in Cryogenic Field. We need to interface Hepak package (which provided Helium gas properties) with EPICS. Hepak provides HEPAK.dll (version 3.4-Excel Add-In and ActiveX DLL). Need assistance to interface with EPICS so as to extract properties of Helium gas.\n\nसस्नेह, With Regards, संजय कुमार जैन Sanjay Kumar Jain वैज्ञानिक अधिकारी Scientific Officer G इलेक्ट्रॉनिक्स प्रभाग Electronics Division भाभा परमाणु अनुसंधान केंद्र Bhabha Atomic Research Centre ट्रॉम्बे, मुंबई Trombay, Mumbai – 400085\n\nTel : 022 25591825/1419(o) 8779250478(M)9869273784 (W)\n\nAttachment: Interface Procedures.pdf\n\nDescription: Adobe PDF document\n\nAttachment: UsersGuide_HEPAK.PDF\n\nDescription: Adobe PDF document",
+    "summary_no_ai": "Dear All,\n\nWe are working in Cryogenic Field. We need to interface Hepak package (which provided Helium gas properties) with EPICS.",
+    "tags": [
+      "AreaDetector"
+    ],
+    "title": "Interfacing EPICS with HEPAK dll"
+  },
   "037609b0-f963-4ea2-a08b-7b48aaa1565a.dwy101@aliyun.com": {
     "author": "dwy101 via Tech-talk",
     "category": "Release",
