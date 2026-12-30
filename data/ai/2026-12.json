@@ -181,6 +181,162 @@
       "zh": "回复：mrfioc2 evr-mtca-300u.uv.db UnivIn 配置求助"
     }
   },
+  "1c063e0892211754810ca579add765bd44632908c57f9b588c30addb7531aa59": {
+    "category": "Release",
+    "generated_at": "2026-12-30T06:14:20.919378+00:00",
+    "message_summaries": {
+      "CAGJXJ2Gf7PHx4M3s11R3X3d95t30mJZ1JR7b9eVaOH-7Kd7+Aw@mail.gmail.com": {
+        "de": "Kündigt die Veröffentlichung von PCAS 4.13.4 an, listet Robustheits- und Fehlerbehebungen auf und empfiehlt CA-Gateway-Benutzern, neu zu bauen/zu linken und neu bereitzustellen, wobei IOCs nicht betroffen sind.",
+        "en": "Announces PCAS 4.13.4, lists robustness and bug fixes, and advises CA Gateway users to rebuild/relink and redeploy, noting IOCs are unaffected.",
+        "fr": "Annonce la sortie de PCAS 4.13.4, énumère les corrections de robustesse et de bogues, et conseille aux utilisateurs de CA Gateway de reconstruire/relier et redéployer, en précisant que les IOC ne sont pas concernés.",
+        "ja": "PCAS 4.13.4 のリリースを告知し、堅牢性とバグ修正の内容を列挙して、CA Gateway ユーザーに再ビルド/再リンクと再デプロイを勧め、IOC は影響を受けないと述べています。",
+        "ko": "PCAS 4.13.4 출시를 알리고 견고성 및 버그 수정 내용을 나열하며, CA Gateway 사용자에게 다시 빌드/다시 링크 및 재배포를 권고하고 IOC는 영향을 받지 않는다고 밝힙니다.",
+        "ru": "Объявляет о выпуске PCAS 4.13.4, перечисляет исправления устойчивости и ошибок и рекомендует пользователям CA Gateway пересобрать/перелинковать и повторно развернуть, отмечая, что IOC не затронуты.",
+        "zh": "宣布 PCAS 4.13.4 发布，列出健壮性和错误修复内容，并建议 CA Gateway 用户重新构建/重新链接并重新部署，同时指出 IOC 不受影响。"
+      }
+    },
+    "model": "deepseek/deepseek-v4.1-flash:free",
+    "outcome": {
+      "de": "PCAS 4.13.4 ist veröffentlicht, und CA-Gateway-Benutzern wird empfohlen, ihre Gateways dagegen neu zu bauen/zu linken und neu bereitzustellen, ohne Änderungen am Gateway-Code.",
+      "en": "PCAS 4.13.4 is released, and CA Gateway users are advised to rebuild/relink and redeploy their Gateways against it; no Gateway code changes are required.",
+      "fr": "PCAS 4.13.4 est disponible et les utilisateurs de CA Gateway sont invités à reconstruire/relier et redéployer leurs Gateways avec cette version, sans modification du code Gateway.",
+      "ja": "PCAS 4.13.4 がリリースされ、CA Gateway ユーザーはこのバージョンに対して Gateway を再ビルド/再リンクして再デプロイすることが推奨されており、Gateway コードの変更は不要です。",
+      "ko": "PCAS 4.13.4가 출시되었으며, CA Gateway 사용자는 이 버전으로 Gateway를 다시 빌드/다시 링크하고 재배포할 것을 권장하며 Gateway 코드 변경은 필요하지 않습니다.",
+      "ru": "PCAS 4.13.4 выпущен, и пользователям CA Gateway рекомендуется пересобрать/перелинковать и повторно развернуть свои Gateway с этой версией, без изменений кода Gateway.",
+      "zh": "PCAS 4.13.4 已发布，建议 CA Gateway 用户基于该版本重新构建/重新链接并重新部署其 Gateway；无需修改 Gateway 代码。"
+    },
+    "provider": "sandbase",
+    "status": "action_required",
+    "summary": {
+      "de": "PCAS 4.13.4 ist ein Fehlerbehebungsrelease, das den Portable Channel Access Server robuster gegen ungültige Netzwerknachrichten macht. CA-Gateway-Benutzern wird empfohlen, ihre Gateways gegen diese Version neu zu bauen/neu zu linken, insbesondere Instanzen, die von außerhalb der Steuernetze erreichbar sind; Änderungen am Gateway-Code sind nicht erforderlich. IOCs sind nicht betroffen, da der CA-Server im IOC (rsrv) eine andere Implementierung ist.",
+      "en": "PCAS 4.13.4 is a bugfix release that hardens the Portable Channel Access Server against invalid network messages. CA Gateway users are advised to rebuild/relink their Gateways against this version, especially instances reachable from outside controls networks, with no Gateway code changes required. IOCs are not affected because the IOC CA server (rsrv) is a different implementation.",
+      "fr": "PCAS 4.13.4 est une version corrective qui renforce le Portable Channel Access Server face aux messages réseau invalides. Les utilisateurs de CA Gateway sont invités à reconstruire/relier leurs Gateways avec cette version, en particulier les instances accessibles depuis l'extérieur des réseaux de contrôle, sans modification du code Gateway. Les IOC ne sont pas concernés, car le serveur CA de l'IOC (rsrv) est une implémentation différente.",
+      "ja": "PCAS 4.13.4 は、Portable Channel Access Server を不正なネットワークメッセージに対して強化するバグ修正リリースです。CA Gateway ユーザーは、特に制御ネットワーク外から到達可能なインスタンスについて、このバージョンに対して Gateway を再ビルド/再リンクすることを推奨されており、Gateway コードの変更は不要です。IOC の CA サーバー（rsrv）は別の実装であるため、IOC は影響を受けません。",
+      "ko": "PCAS 4.13.4는 Portable Channel Access Server를 잘못된 네트워크 메시지에 대해 더 견고하게 만드는 버그 수정 릴리스입니다. CA Gateway 사용자는 특히 제어 네트워크 외부에서 접근 가능한 인스턴스에 대해 이 버전으로 Gateway를 다시 빌드/다시 링크할 것을 권장하며, Gateway 코드 변경은 필요하지 않습니다. IOC의 CA 서버(rsrv)는 다른 구현이므로 IOC는 영향을 받지 않습니다.",
+      "ru": "PCAS 4.13.4 — это выпуск с исправлениями ошибок, повышающий устойчивость Portable Channel Access Server к некорректным сетевым сообщениям. Пользователям CA Gateway рекомендуется пересобрать/перелинковать свои Gateway с этой версией, особенно экземпляры, доступные извне сетей управления; изменения кода Gateway не требуются. IOC не затронуты, поскольку CA-сервер в IOC (rsrv) является другой реализацией.",
+      "zh": "PCAS 4.13.4 是一个错误修复版本，增强了 Portable Channel Access Server 对无效网络消息的防护能力。建议 CA Gateway 用户基于此版本重新构建/重新链接其 Gateway，尤其是可从控制网络外部访问的实例；无需修改 Gateway 代码。IOC 不受影响，因为 IOC 中的 CA 服务器（rsrv）是另一种实现。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "PCAS",
+      "CA Gateway",
+      "release",
+      "bugfix"
+    ],
+    "title": {
+      "de": "PCAS 4.13.4 veröffentlicht – bitte bauen Sie Ihre CA Gateways neu",
+      "en": "PCAS 4.13.4 released – please rebuild your CA Gateways",
+      "fr": "PCAS 4.13.4 est disponible – veuillez reconstruire vos CA Gateways",
+      "ja": "PCAS 4.13.4 リリース – CA Gateway を再ビルドしてください",
+      "ko": "PCAS 4.13.4 출시 – CA Gateway를 다시 빌드하세요",
+      "ru": "Выпущен PCAS 4.13.4 — пожалуйста, пересоберите свои CA Gateway",
+      "zh": "PCAS 4.13.4 已发布——请重新构建您的 CA Gateway"
+    }
+  },
+  "1ddba30d5f1346c9036bbb64a0aec109dbc72cbe8744ee11b49237fe4e357d59": {
+    "category": "Announcement",
+    "generated_at": "2026-12-30T06:13:43.941311+00:00",
+    "message_summaries": {
+      "CAOGo-dfPH1jeYiGen-ZBFuP3v_kYkL340vX-Ky119n10fb3bow@mail.gmail.com": {
+        "de": "Xiaoqiang Wang kündigt MEDM v4.0.0 an, das auf GTK4 portiert wurde mit dem Ziel 100%iger Treue, PVAccess-Unterstützung über pvxs, Design-Modus-Erweiterungen und portablen Builds für drei Plattformen.",
+        "en": "Xiaoqiang Wang announces MEDM v4.0.0 ported to GTK4 with 100% fidelity goal, PVAccess support via pvxs, design-mode enhancements, and portable builds for three platforms.",
+        "fr": "Xiaoqiang Wang annonce MEDM v4.0.0 porté vers GTK4 avec objectif de fidélité à 100 %, support PVAccess via pvxs, améliorations du mode design et builds portables pour trois plateformes.",
+        "ja": "Xiaoqiang Wang が MEDM v4.0.0 を GTK4 に移植し、100% の忠実性を目指し、pvxs 経由で PVAccess をサポートし、設計モードを拡張し、3 プラットフォーム向けのポータブルビルドを提供しました。",
+        "ko": "Xiaoqiang Wang이 100% 충실도를 목표로 MEDM v4.0.0을 GTK4로 포팅하고, pvxs를 통한 PVAccess 지원, 디자인 모드 개선, 3개 플랫폼용 휴대용 빌드를 제공했습니다.",
+        "ru": "Xiaoqiang Wang анонсировал перенос MEDM v4.0.0 на GTK4 с целью 100% совместимости, поддержкой PVAccess через pvxs, улучшениями режима дизайна и портативными сборками для трёх платформ.",
+        "zh": "Xiaoqiang Wang 发布了移植到 GTK4 的 MEDM v4.0.0，目标是 100% 保真，通过 pvxs 支持 PVAccess，增强设计模式，并提供三大平台的便携构建。"
+      },
+      "CY5PR11MB65360087C9068D5B7E557D7A9921A@CY5PR11MB6536.namprd11.prod.outlook.com": {
+        "de": "Mark Rivers bestätigt erfolgreichen Download, Installation und Test von QtEDM unter RHEL 9 und Windows, hebt hervor: kein X11 nötig, Tab-Displays, NTNDArray-Widget, benannte Sitzungen, ADL-Schriftkompatibilität.",
+        "en": "Mark Rivers confirms successful download, installation, and testing of QtEDM on RHEL 9 and Windows, highlighting features like no X11 requirement, tabbed displays, NTNDArray widget, named sessions, and ADL font compatibility.",
+        "fr": "Mark Rivers confirme le téléchargement, l'installation et les tests réussis de QtEDM sur RHEL 9 et Windows, soulignant l'absence de besoin de X11, les onglets, le widget NTNDArray, les sessions nommées et la compatibilité des polices ADL.",
+        "ja": "Mark Rivers が RHEL 9 と Windows で QtEDM のダウンロード、インストール、テストに成功したことを確認し、X11 不要、タブ表示、NTNDArray ウィジェット、名前付きセッション、ADL フォント互換性などの機能を強調しました。",
+        "ko": "Mark Rivers가 RHEL 9와 Windows에서 QtEDM 다운로드, 설치, 테스트 성공을 확인하며, X11 불필요, 탭 디스플레이, NTNDArray 위젯, 명명된 세션, ADL 폰트 호환성 등의 기능을 강조했습니다.",
+        "ru": "Mark Rivers подтверждает успешное скачивание, установку и тестирование QtEDM на RHEL 9 и Windows, подчеркивая такие функции, как отсутствие необходимости в X11, вкладки, виджет NTNDArray, именованные сессии и совместимость шрифтов ADL.",
+        "zh": "Mark Rivers 确认在 RHEL 9 和 Windows 上成功下载、安装和测试 QtEDM，强调无需 X11、标签页显示、NTNDArray 控件、命名会话和 ADL 字体兼容性等特性。"
+      },
+      "CY5PR11MB6536F133D6C0C777AC34EE9F9921A@CY5PR11MB6536.namprd11.prod.outlook.com": {
+        "de": "Mark Rivers meldet, dass QtEDM-Binärdateien von ops.aps.anl.gov nicht heruntergeladen werden können, obwohl Ping funktioniert, mit 'No route to host'-Fehler, und fragt, ob APS-Netzwerkwartung die Ursache ist oder GitHub-Hosting möglich wäre.",
+        "en": "Mark Rivers reports inability to download QtEDM binaries from ops.aps.anl.gov due to 'No route to host' error, despite successful ping, and asks if APS network maintenance is the cause or if GitHub hosting is possible.",
+        "fr": "Mark Rivers signale l'impossibilité de télécharger les binaires QtEDM depuis ops.aps.anl.gov malgré un ping réussi, avec une erreur 'No route to host', et demande si la maintenance réseau de l'APS en est la cause ou si un hébergement sur GitHub est possible.",
+        "ja": "Mark Rivers が ops.aps.anl.gov から QtEDM バイナリをダウンロードできず、ping は成功するが 'No route to host' エラーが発生すると報告し、APS のネットワークメンテナンスが原因か、GitHub ホスティングが可能かを質問しました。",
+        "ko": "Mark Rivers가 ops.aps.anl.gov에서 QtEDM 바이너리 다운로드 실패를 보고했습니다. ping은 성공하지만 'No route to host' 오류가 발생하며, APS 네트워크 유지보수 때문인지 또는 GitHub 호스팅 가능 여부를 물었습니다.",
+        "ru": "Mark Rivers сообщает, что не может скачать бинарные файлы QtEDM с ops.aps.anl.gov, хотя ping проходит, с ошибкой 'No route to host', и спрашивает, является ли причиной техническое обслуживание сети APS или возможно ли размещение на GitHub.",
+        "zh": "Mark Rivers 报告无法从 ops.aps.anl.gov 下载 QtEDM 二进制文件，尽管 ping 成功但出现 'No route to host' 错误，询问是否因 APS 网络维护或能否托管到 GitHub。"
+      },
+      "DM6PR09MB51901116982038C93203D595AC21A@DM6PR09MB5190.namprd09.prod.outlook.com": {
+        "de": "Robert Soliday antwortet, dass Netzwerkwartung während der APS-Jahresendabschaltung intermittierend auftritt und die Seite wieder online ist.",
+        "en": "Robert Soliday replies that network maintenance is intermittent during APS end-of-year shutdown and indicates the site is back online.",
+        "fr": "Robert Soliday répond que la maintenance réseau est intermittente pendant l'arrêt de fin d'année de l'APS et indique que le site est de nouveau en ligne.",
+        "ja": "Robert Soliday が APS の年末年始シャットダウン中にネットワークメンテナンスが断続的に行われており、サイトが再びオンラインになったことを伝えました。",
+        "ko": "Robert Soliday는 APS 연말 종료 기간 동안 네트워크 유지보수가 간헐적으로 진행 중이며 사이트가 다시 온라인 상태라고 답변했습니다.",
+        "ru": "Robert Soliday ответил, что техническое обслуживание сети периодически проводится во время годовой остановки APS, и сайт снова в сети.",
+        "zh": "Robert Soliday 回复称 APS 年底关机期间网络维护时断时续，并表示网站已恢复在线。"
+      },
+      "DM6PR09MB5190A0A75CBBD7BA900790E9AC27A@DM6PR09MB5190.namprd09.prod.outlook.com": {
+        "de": "Robert Soliday stellt QtEDM v1.2.0 vor, eine Qt5/Qt6-Neuimplementierung von MEDM mit ADL-Kompatibilität und zusätzlichen Funktionen wie gemischtem CA/PVA, Beobachten-Modus, Schreib-Logging, Snapshots, benannten Sitzungen, Archiv-Plots, neuen Widgets und Plugin-Schnittstelle.",
+        "en": "Robert Soliday introduces QtEDM v1.2.0, a Qt5/Qt6 reimplementation of MEDM with ADL compatibility and additional features like mixed CA/PVA, observe-only mode, write logging, snapshots, named sessions, archive plots, new widgets, and plugin interface.",
+        "fr": "Robert Soliday présente QtEDM v1.2.0, une réimplémentation Qt5/Qt6 de MEDM compatible ADL avec des fonctionnalités supplémentaires : CA/PVA mélangés, mode observation seule, journal des écritures, instantanés, sessions nommées, graphiques d'archive, nouveaux widgets et interface de plugins.",
+        "ja": "Robert Soliday が QtEDM v1.2.0 を紹介し、Qt5/Qt6 で MEDM を再実装し、ADL 互換性を持ち、CA/PVA 混在、オブザーブオンリーモード、書き込みログ、スナップショット、名前付きセッション、アーカイブプロット、新ウィジェット、プラグインインターフェースなどの追加機能を備えています。",
+        "ko": "Robert Soliday가 QtEDM v1.2.0을 소개했습니다. 이는 Qt5/Qt6 기반 MEDM 재구현으로 ADL 호환성을 가지며, 혼합 CA/PVA, 관전 전용 모드, 쓰기 로깅, 스냅샷, 명명된 세션, 아카이브 플롯, 새 위젯, 플러그인 인터페이스 등의 추가 기능이 있습니다.",
+        "ru": "Robert Soliday представил QtEDM v1.2.0 — переработку MEDM на Qt5/Qt6 с совместимостью ADL и дополнительными функциями: смешанный CA/PVA, режим только наблюдения, логирование записей, снимки, именованные сессии, архивные графики, новые виджеты и интерфейс плагинов.",
+        "zh": "Robert Soliday 介绍了 QtEDM v1.2.0，一个基于 Qt5/Qt6 的 MEDM 重新实现，兼容 ADL 并增加了混合 CA/PVA、只读模式、写入日志、快照、命名会话、归档绘图、新控件和插件接口等功能。"
+      }
+    },
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "outcome": {
+      "de": "MEDM GTK4-Port v4.0.0 veröffentlicht; QtEDM v1.2.0 veröffentlicht und nach vorübergehenden APS-Netzwerkproblemen erfolgreich getestet.",
+      "en": "MEDM GTK4 port v4.0.0 released; QtEDM v1.2.0 released and tested successfully after temporary APS network issues.",
+      "fr": "Portage MEDM GTK4 v4.0.0 publié ; QtEDM v1.2.0 publié et testé avec succès après résolution des problèmes réseau temporaires de l'APS.",
+      "ja": "MEDM GTK4 移植版 v4.0.0 がリリースされ、QtEDM v1.2.0 がリリースされ、一時的な APS ネットワーク問題解決後にテスト成功。",
+      "ko": "MEDM GTK4 포팅 v4.0.0 출시; QtEDM v1.2.0 출시 및 일시적 APS 네트워크 문제 해결 후 성공적 테스트.",
+      "ru": "Выпущен порт MEDM на GTK4 v4.0.0; QtEDM v1.2.0 выпущен и успешно протестирован после устранения временных сетевых проблем APS.",
+      "zh": "发布了 MEDM GTK4 移植版 v4.0.0；QtEDM v1.2.0 发布并在临时 APS 网络问题解决后成功测试。"
+    },
+    "provider": "openrouter/nemotron-3-ultra",
+    "status": "answered",
+    "summary": {
+      "de": "Xiaoqiang Wang kündigt MEDM v4.0.0 an, das auf GTK4 portiert wurde mit PVAccess-Unterstützung und Design-Modus-Erweiterungen, mit portablen Builds für macOS, Linux und Windows. Robert Soliday stellt QtEDM v1.2.0 vor, eine Qt-basierte MEDM-Neuimplementierung mit zusätzlichen Funktionen. Mark Rivers meldet Download-Probleme wegen APS-Netzwerkwartung, die behoben sind, und bestätigt erfolgreiche Tests von QtEDM unter RHEL 9 und Windows.",
+      "en": "Xiaoqiang Wang announces MEDM v4.0.0 ported to GTK4 with PVAccess support and design-mode enhancements, providing portable builds for macOS, Linux, and Windows. Robert Soliday introduces QtEDM v1.2.0, a Qt-based MEDM reimplementation with additional features. Mark Rivers reports download issues due to APS network maintenance, which is resolved, and confirms successful testing of QtEDM on RHEL 9 and Windows.",
+      "fr": "Xiaoqiang Wang annonce le portage de MEDM v4.0.0 vers GTK4 avec support PVAccess et améliorations du mode design, avec des builds portables pour macOS, Linux et Windows. Robert Soliday présente QtEDM v1.2.0, une réimplémentation Qt de MEDM avec des fonctionnalités supplémentaires. Mark Rivers signale des problèmes de téléchargement dus à la maintenance réseau de l'APS, résolus, et confirme les tests réussis de QtEDM sur RHEL 9 et Windows.",
+      "ja": "Xiaoqiang Wang が MEDM v4.0.0 を GTK4 に移植し、PVAccess サポートと設計モードの拡張を追加し、macOS、Linux、Windows 向けのポータブルビルドを提供しました。Robert Soliday は Qt ベースの MEDM 再実装である QtEDM v1.2.0 を紹介し、追加機能を列挙しました。Mark Rivers は APS のネットワークメンテナンスによるダウンロード問題を報告し、解決後に RHEL 9 と Windows で QtEDM のテストに成功したことを確認しました。",
+      "ko": "Xiaoqiang Wang이 PVAccess 지원과 디자인 모드 개선을 포함한 MEDM v4.0.0을 GTK4로 포팅하여 macOS, Linux, Windows용 휴대용 빌드를 제공했습니다. Robert Soliday는 추가 기능이 있는 Qt 기반 MEDM 재구현인 QtEDM v1.2.0을 소개했습니다. Mark Rivers는 APS 네트워크 유지보수로 인한 다운로드 문제를 보고했으며, 해결 후 RHEL 9와 Windows에서 QtEDM 테스트에 성공했습니다.",
+      "ru": "Xiaoqiang Wang анонсировал перенос MEDM v4.0.0 на GTK4 с поддержкой PVAccess и улучшениями режима дизайна, предоставляя портативные сборки для macOS, Linux и Windows. Robert Soliday представил QtEDM v1.2.0 — переработку MEDM на Qt с дополнительными функциями. Mark Rivers сообщил о проблемах со скачиванием из-за технического обслуживания сети APS, которые были решены, и подтвердил успешное тестирование QtEDM на RHEL 9 и Windows.",
+      "zh": "Xiaoqiang Wang 发布了移植到 GTK4 的 MEDM v4.0.0，支持 PVAccess 并增强了设计模式，提供 macOS、Linux 和 Windows 的便携构建。Robert Soliday 介绍了基于 Qt 的 MEDM 重新实现 QtEDM v1.2.0，具有额外功能。Mark Rivers 报告因 APS 网络维护导致下载问题，问题已解决，并确认在 RHEL 9 和 Windows 上成功测试 QtEDM。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "MEDM",
+      "GTK4",
+      "QtEDM",
+      "ADL",
+      "EPICS display",
+      "PVAccess",
+      "Qt",
+      "release"
+    ],
+    "title": {
+      "de": "MEDM auf GTK4 portiert",
+      "en": "MEDM ported to GTK4",
+      "fr": "MEDM porté vers GTK4",
+      "ja": "MEDM を GTK4 に移植",
+      "ko": "MEDM을 GTK4로 포팅",
+      "ru": "MEDM перенесен на GTK4",
+      "zh": "MEDM 移植到 GTK4"
+    }
+  },
   "42ecbf13631b0fe3d23248b309a92549114103d8083e5adf2ce39e16f4587d60": {
     "category": "Discussion",
     "generated_at": "2026-12-18T05:16:19.480833+00:00",
@@ -655,74 +811,6 @@
       "ko": "장치 드라이버 보고 루틴",
       "ru": "Подпрограммы отчетов драйвера устройства",
       "zh": "设备驱动报告例程"
-    }
-  },
-  "7d6ed5d4f9b9a3053a7fe037da1429d64a6ec3dceb75ef08defa2253a48ec2be": {
-    "category": "Announcement",
-    "generated_at": "2026-12-24T02:34:01.558860+00:00",
-    "message_summaries": {
-      "CAOGo-dfPH1jeYiGen-ZBFuP3v_kYkL340vX-Ky119n10fb3bow@mail.gmail.com": {
-        "de": "Xiaoqiang Wang kündigte die GTK4-Portierung von MEDM an und beschrieb den Ansatz für Motif-Parität, die PVAccess-Unterstützung über pvxs, Ergänzungen im Designmodus und portable Builds.",
-        "en": "Xiaoqiang Wang announced the GTK4 MEDM port, describing its Motif-parity approach, PVAccess support via pvxs, design-mode additions, and portable builds.",
-        "fr": "Xiaoqiang Wang a annoncé le portage de MEDM sur GTK4 en décrivant son approche de parité avec Motif, la prise en charge de PVAccess via pvxs, les ajouts en mode conception et les builds portables.",
-        "ja": "Xiaoqiang Wang 氏は MEDM の GTK4 移植版を発表し、Motif との同等性を目指す手法、pvxs による PVAccess サポート、デザインモードの追加機能、ポータブルビルドについて説明しました。",
-        "ko": "Xiaoqiang Wang은 MEDM의 GTK4 포팅을 발표하며 Motif 동등성을 위한 접근 방식, pvxs를 통한 PVAccess 지원, 디자인 모드 추가 기능, 포터블 빌드를 설명했습니다.",
-        "ru": "Xiaoqiang Wang объявил о портировании MEDM на GTK4, описав подход к паритету с Motif, поддержку PVAccess через pvxs, дополнения в режиме проектирования и переносимые сборки.",
-        "zh": "王晓强宣布了 MEDM 的 GTK4 移植版，介绍了其与 Motif 保持一致的方法、通过 pvxs 支持 PVAccess、设计模式新增功能以及可移植构建。"
-      },
-      "DM6PR09MB5190A0A75CBBD7BA900790E9AC27A@DM6PR09MB5190.namprd09.prod.outlook.com": {
-        "de": "Robert Soliday stellte QtEDM vor, eine Qt5/Qt6-Neuimplementierung von MEDM mit Unterstützung für das Lesen, Bearbeiten und Schreiben von ADL sowie zusätzlichen Funktionen für Anzeigen, PVs, Protokollierung, Sitzungen, Plots und Objekte.",
-        "en": "Robert Soliday highlighted QtEDM, a Qt5/Qt6 MEDM reimplementation with ADL read/edit/write support and additional display, PV, logging, session, plotting, and object features.",
-        "fr": "Robert Soliday a présenté QtEDM, une réimplémentation de MEDM en Qt5/Qt6 prenant en charge la lecture, l’édition et l’écriture des ADL et ajoutant des fonctions d’affichage, de PV, de journalisation, de sessions, de tracés et d’objets.",
-        "ja": "Robert Soliday 氏は、ADL の読み取り・編集・書き込みをサポートし、表示、PV、ログ、セッション、プロット、オブジェクトなどの機能を追加した MEDM の Qt5/Qt6 再実装である QtEDM を紹介しました。",
-        "ko": "Robert Soliday는 ADL 읽기·편집·쓰기를 지원하고 디스플레이, PV, 로그, 세션, 플롯, 객체 등의 기능을 추가한 MEDM의 Qt5/Qt6 재구현인 QtEDM을 소개했습니다.",
-        "ru": "Robert Soliday представил QtEDM — реализацию MEDM на Qt5/Qt6 с поддержкой чтения, редактирования и записи ADL и дополнительными функциями для отображений, PV, журналирования, сеансов, графиков и объектов.",
-        "zh": "Robert Soliday 介绍了 QtEDM，这是 MEDM 的 Qt5/Qt6 重新实现，支持 ADL 读取、编辑和写入，并增加了显示、PV、日志、会话、绘图和对象等功能。"
-      }
-    },
-    "model": "deepseek/deepseek-v4.1-flash:free",
-    "outcome": {
-      "de": "Es wird kein Ergebnis und keine Schlussfolgerung genannt; der Thread besteht aus zwei Projektankündigungen.",
-      "en": "No outcome or conclusion is stated; the thread consists of two project announcements.",
-      "fr": "Aucun résultat ni conclusion n’est indiqué ; le fil consiste en deux annonces de projets.",
-      "ja": "結果や結論は示されておらず、スレッドは 2 つのプロジェクト発表で構成されています。",
-      "ko": "결과나 결론은 언급되지 않았으며, 스레드는 두 프로젝트 발표로 구성되어 있습니다.",
-      "ru": "Результат или вывод не указаны; ветка состоит из двух анонсов проектов.",
-      "zh": "未说明结果或结论；该线程包含两个项目公告。"
-    },
-    "provider": "sandbase",
-    "status": "announced",
-    "summary": {
-      "de": "Xiaoqiang Wang kündigte eine GTK4-Portierung von MEDM an, die die ADL-Kompatibilität und das Verhalten des alten Motif bewahrt, PVAccess über pvxs unterstützt und portable Builds für macOS arm64, Linux x86_64 und Windows x64 bietet. Robert Soliday antwortete mit einem Hinweis auf QtEDM, eine Qt5/Qt6-Neuimplementierung von MEDM, die ADL-Dateien liest, bearbeitet und schreibt und unter anderem CA- und PVAccess-PVs in derselben Anzeige, einen Nur-Beobachtungsmodus, Schreibprotokollierung, Snapshots, Sitzungen, Archivplots und neue Objekte hinzufügt. Eine Entscheidung oder Schlussfolgerung zwischen den beiden Projekten wurde nicht genannt.",
-      "en": "Xiaoqiang Wang announced a GTK4 port of MEDM preserving ADL compatibility and legacy Motif behavior, with PVAccess support via pvxs and portable builds for macOS arm64, Linux x86_64, and Windows x64. Robert Soliday replied highlighting QtEDM, a Qt5/Qt6 reimplementation of MEDM that reads, edits, and writes ADL files and adds features such as CA and PVAccess PVs in one display, observe-only mode, write logging, snapshots, sessions, archive plots, and new objects. No decision or conclusion between the two projects was stated.",
-      "fr": "Xiaoqiang Wang a annoncé un portage de MEDM sur GTK4 préservant la compatibilité ADL et le comportement de l’ancien Motif, avec la prise en charge de PVAccess via pvxs et des builds portables pour macOS arm64, Linux x86_64 et Windows x64. Robert Soliday a répondu en présentant QtEDM, une réimplémentation de MEDM en Qt5/Qt6 qui lit, modifie et écrit les fichiers ADL et ajoute notamment des PV CA et PVAccess dans un même affichage, un mode observation seule, la journalisation des écritures, des instantanés, des sessions, des tracés d’archive et de nouveaux objets. Aucune décision ni conclusion entre les deux projets n’a été indiquée.",
-      "ja": "Xiaoqiang Wang 氏は、ADL 互換性と従来の Motif の動作を維持し、pvxs による PVAccess サポートを備え、macOS arm64、Linux x86_64、Windows x64 向けのポータブルビルドを提供する MEDM の GTK4 移植版を発表しました。Robert Soliday 氏は返信で、ADL ファイルの読み取り・編集・書き込みができ、同一ディスプレイ内での CA と PVAccess PV、観察専用モード、書き込みログ、スナップショット、セッション、アーカイブプロット、新しいオブジェクトなどを追加した MEDM の Qt5/Qt6 再実装である QtEDM を紹介しました。2 つのプロジェクト間の決定や結論は示されていません。",
-      "ko": "Xiaoqiang Wang은 ADL 호환성과 기존 Motif 동작을 유지하고 pvxs를 통한 PVAccess 지원과 macOS arm64, Linux x86_64, Windows x64용 포터블 빌드를 제공하는 MEDM의 GTK4 포팅을 발표했습니다. Robert Soliday는 답장에서 ADL 파일을 읽고 편집하고 쓰며, 한 디스플레이에서 CA와 PVAccess PV, 관찰 전용 모드, 쓰기 로그, 스냅샷, 세션, 아카이브 플롯, 새 객체 등을 추가한 MEDM의 Qt5/Qt6 재구현인 QtEDM을 소개했습니다. 두 프로젝트 사이의 결정이나 결론은 언급되지 않았습니다.",
-      "ru": "Xiaoqiang Wang объявил о портировании MEDM на GTK4 с сохранением совместимости с ADL и поведения старого Motif, поддержкой PVAccess через pvxs и переносимыми сборками для macOS arm64, Linux x86_64 и Windows x64. Robert Soliday в ответ представил QtEDM — реализацию MEDM на Qt5/Qt6, которая читает, редактирует и записывает файлы ADL и добавляет, в частности, PV CA и PVAccess в одном окне, режим только наблюдения, журналирование записей, снимки, сеансы, архивные графики и новые объекты. Решение или вывод относительно двух проектов не указаны.",
-      "zh": "王晓强（Xiaoqiang Wang）宣布了 MEDM 的 GTK4 移植版，保留 ADL 兼容性和旧版 Motif 行为，并通过 pvxs 支持 PVAccess，提供 macOS arm64、Linux x86_64 和 Windows x64 的可移植构建。Robert Soliday 回复介绍了 QtEDM，这是 MEDM 的 Qt5/Qt6 重新实现，可读取、编辑和写入 ADL 文件，并增加了在同一显示中使用 CA 和 PVAccess PV、仅观察模式、写入日志、快照、会话、归档绘图和新对象等功能。未说明两个项目之间的决定或结论。"
-    },
-    "summary_mt_languages": [
-      "ja",
-      "ko",
-      "fr",
-      "de",
-      "ru"
-    ],
-    "tags": [
-      "MEDM",
-      "GTK4",
-      "QtEDM",
-      "ADL",
-      "PVAccess"
-    ],
-    "title": {
-      "de": "MEDM auf GTK4 portiert",
-      "en": "MEDM ported to GTK4",
-      "fr": "MEDM porté sur GTK4",
-      "ja": "MEDM が GTK4 に移植されました",
-      "ko": "MEDM이 GTK4로 포팅됨",
-      "ru": "MEDM портирован на GTK4",
-      "zh": "MEDM 已移植到 GTK4"
     }
   },
   "95e466f8f9b0cbe5c8cc04ced65f34907a17073d27ca1eabd9cb1fea935bdbcc": {
