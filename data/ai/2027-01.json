@@ -1,0 +1,64 @@
+{
+  "796100a763a592e68f90e343b27ba06d2ee2613aced7e04d835dac99c8d331ae": {
+    "category": "Announcement",
+    "generated_at": "2027-01-01T18:34:24.331350+00:00",
+    "message_summaries": {
+      "CAGJXJ2H3icXucFYQ=6kP16=y1N5jOB1LwwQAUNihPaw1bO2UUw@mail.gmail.com": {
+        "de": "Kündigt CA Gateway v3.0.0~a1 Alpha an, hebt neue Architektur, Leistungszuwächse hervor und sucht Tester.",
+        "en": "Announces CA Gateway v3.0.0~a1 alpha release, highlights new architecture, performance gains, and calls for testers.",
+        "fr": "Annonce la version alpha CA Gateway v3.0.0~a1, met en avant la nouvelle architecture, les gains de performance et appelle aux testeurs.",
+        "ja": "CA Gateway v3.0.0~a1 アルファ版のリリースを発表し、新アーキテクチャ、性能向上を強調し、テスターを募集しています。",
+        "ko": "CA Gateway v3.0.0~a1 알파 버전 출시를 알리고, 새 아키텍처와 성능 향상을 강조하며 테스터를 모집합니다.",
+        "ru": "Объявляет альфа-релиз CA Gateway v3.0.0~a1, подчеркивает новую архитектуру, прирост производительности и призывает к тестированию.",
+        "zh": "宣布 CA Gateway v3.0.0~a1 alpha 版本发布，强调新架构、性能提升，并招募测试人员。"
+      }
+    },
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "outcome": {
+      "de": "Nicht angegeben",
+      "en": "Not stated",
+      "fr": "Non indiqué",
+      "ja": "記載なし",
+      "ko": "언급되지 않음",
+      "ru": "Не указано",
+      "zh": "未说明"
+    },
+    "provider": "openrouter/nemotron-3-ultra",
+    "status": "announced",
+    "summary": {
+      "de": "Ralph Lange kündigt das erste Alpha-Release von CA Gateway v3 an, eine Neuentwicklung auf Basis von rsrv, die PCAS und gdd überflüssig macht, eine Konsole für Live-Debugging bietet, mehrere Netzwerke per JSON-Konfiguration unterstützt und bei der Weiterleitung großer Arrays deutlich bessere Leistung zeigt. Die Alpha-Version ist nicht für den Produktionseinsatz gedacht; Tester sollen sie parallel zu bestehenden Gateways betreiben und Probleme melden. Version 2.2.0 bleibt die Produktionsversion.",
+      "en": "Ralph Lange announces the first alpha release of CA Gateway v3, a new implementation built on rsrv that eliminates PCAS and gdd, offers a console for live debugging, supports multiple networks via JSON configuration, and shows significantly better performance for large array forwarding. The alpha is not for production; testers are needed to run it in parallel with existing gateways and report issues. Version 2.2.0 remains the production release.",
+      "fr": "Ralph Lange annonce la première version alpha de CA Gateway v3, une nouvelle implémentation basée sur rsrv qui supprime PCAS et gdd, offre une console pour le débogage en direct, prend en charge plusieurs réseaux via une configuration JSON et montre des performances bien meilleures pour le transfert de grands tableaux. Cette version alpha n'est pas destinée à la production ; des testeurs sont nécessaires pour l'exécuter en parallèle avec les passerelles existantes et signaler les problèmes. La version 2.2.0 reste la version de production.",
+      "ja": "Ralph Lange氏がCA Gateway v3の最初のアルファ版をリリースしました。これはrsrv上に構築された新実装で、PCASとgddが不要になり、ライブデバッグ用コンソール、JSON設定による複数ネットワーク対応、大規模配列転送の大幅な性能向上を実現しています。アルファ版は本番利用非推奨であり、既存ゲートウェイと並行運用して問題報告を求めています。バージョン2.2.0が本番用として継続されます。",
+      "ko": "Ralph Lange가 CA Gateway v3의 첫 알파 버전을 발표했습니다. 이는 rsrv 기반의 새로운 구현으로 PCAS와 gdd가 필요 없으며, 라이브 디버깅용 콘솔, JSON 설정을 통한 다중 네트워크 지원, 대용량 배열 전달 성능 대폭 향상을 제공합니다. 알파 버전은 프로덕션용이 아니며, 기존 게이트웨이와 병렬 실행하여 이슈 보고가 필요합니다. 버전 2.2.0이 여전히 프로덕션 버전입니다.",
+      "ru": "Ralph Lange объявляет первый альфа-релиз CA Gateway v3 — новую реализацию на базе rsrv, которая устраняет необходимость в PCAS и gdd, предоставляет консоль для отладки в реальном времени, поддерживает несколько сетей через JSON-конфигурацию и демонстрирует значительно лучшую производительность при передаче больших массивов. Альфа-версия не предназначена для продакшена; нужны тестировщики для параллельного запуска с существующими шлюзами и сообщения об ошибках. Версия 2.2.0 остается продакшен-версией.",
+      "zh": "Ralph Lange 宣布 CA Gateway v3 首个 alpha 版本发布，这是一个基于 rsrv 的新实现，移除了 PCAS 和 gdd，提供用于实时调试的控制台，支持通过 JSON 配置多网络，并在大数组转发方面显著提升性能。该 alpha 版本不建议用于生产环境；需要测试人员并行运行并报告问题。版本 2.2.0 仍为生产版本。"
+    },
+    "summary_mt_languages": [
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "ru"
+    ],
+    "tags": [
+      "CA Gateway",
+      "alpha",
+      "testing",
+      "rsrv",
+      "JSON configuration",
+      "EPICS Base 3.15",
+      "EPICS Base 7.0",
+      "PCRE2"
+    ],
+    "title": {
+      "de": "CA Gateway 3.0.0~a1 (Alpha): Tester gesucht",
+      "en": "CA Gateway 3.0.0~a1 (alpha): testers wanted",
+      "fr": "CA Gateway 3.0.0~a1 (alpha) : testeurs recherchés",
+      "ja": "CA Gateway 3.0.0~a1 (アルファ版)：テスター募集",
+      "ko": "CA Gateway 3.0.0~a1 (알파): 테스터 모집",
+      "ru": "CA Gateway 3.0.0~a1 (альфа): ищутся тестировщики",
+      "zh": "CA Gateway 3.0.0~a1 (alpha)：招募测试人员"
+    }
+  }
+}

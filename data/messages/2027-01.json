@@ -1,0 +1,18 @@
+{
+  "CAGJXJ2H3icXucFYQ=6kP16=y1N5jOB1LwwQAUNihPaw1bO2UUw@mail.gmail.com": {
+    "author": "Ralph Lange via Tech-talk",
+    "category": "Release",
+    "date": "Fri, 01 Jan 2027 13:12:51 GMT",
+    "id": "CAGJXJ2H3icXucFYQ=6kP16=y1N5jOB1LwwQAUNihPaw1bO2UUw@mail.gmail.com",
+    "link": "https://epics.anl.gov/tech-talk/2027/msg00000.php",
+    "new_content": "Dear all,\n\nThe first alpha version of CA Gateway v3 is available for testing.\n\nVersion 3 is a new implementation. It is built on rsrv, the Channel Access server of EPICS Base that every IOC uses, and no longer needs PCAS and gdd.It has a console (like the IOC) that allows debugging and even changing configuration without interrupting a running gateway. One gateway can serve several networks, and is configured with a JSON file in the format of the pvAccess gateway of p4p.\n\nFirst tests show significantly better performance/bandwidth than the v2 Gateway and none of its known problems. Forwarding large arrays (images) no longer clogs the entire Gateway as it used to. Other side effects include a smaller codebase and better tests and coverage. (Without Ken Lauer's test suite I would have never dared to start this development.)\n\nExisting pvlist and access security files can be used with few changes, and the \"gateway-v2\" wrapper runs the new gateway using the old one's command line. (If your version 2 was built with PCRE, add the option \"--pcre\".)\n\nThis is an alpha version. Please don't use it in production: the configuration format and commands may still change. What's needed most is experience from real networks and use cases: your pvlists, clients, IOCs and load. (Maybe run it in parallel to an existing one on a different port, so you can switch clients between them easily.)\n\nDocumentation (new and improved): https://epics-extensions.github.io/ca-gateway/ Release: https://github.com/epics-extensions/ca-gateway/releases/tag/v3.0.0-a1 Issues: https://github.com/epics-extensions/ca-gateway/issues\n\nTo build it, check out the tag v3.0.0-a1; the documentation describes the build process. It needs EPICS Base 3.15 or 7.0 and PCRE2, and has been tested on Linux only. Known limitations are listed in the release notes. For the time being, version 2.2.0 remains the version for production.\n\nPlease report what works and what doesn't in the issue tracker, along with the output of the gateway's \"gateVersion\" command.\n\nHappy New Year! ~Ralph",
+    "summary_no_ai": "Dear all,\n\nThe first alpha version of CA Gateway v3 is available for testing. Version 3 is a new implementation.",
+    "tags": [
+      "AreaDetector",
+      "IOC",
+      "PVA/CA",
+      "Security"
+    ],
+    "title": "CA Gateway 3.0.0~a1 (alpha): testers wanted"
+  }
+}
